@@ -1,6 +1,6 @@
 # Webkosh Technologies
 
-Official marketing website for **Webkosh Technologies** — a tech studio in India building business websites, CRM systems, WhatsApp Business API workflows, and AI automations for growing businesses.
+Official marketing website for **Webkosh Technologies** — a tech studio in Assam, India building business websites, CRM systems, WhatsApp Business API workflows, and AI automations for growing businesses.
 
 **Website:** [webkoshtechnologies.com](https://webkoshtechnologies.com/)
 
@@ -18,7 +18,7 @@ This repository contains the production static website for Webkosh Technologies.
 - **Dedicated Industry Landing Pages:** Tailored pages for Clinics & Hospitals, Coaching Institutes, Real Estate, and CA & Tax Firms.
 - **Resources & SEO Guides:** Playbooks on 60-second WhatsApp lead response, Indian SMB CRM comparisons, and official WhatsApp Business API setup.
 - **INR / USD Pricing Toggle:** Instant currency switcher across Launch, Growth, and AI Custom plans.
-- **SEO & Legal Readiness:** `sitemap.xml`, `robots.txt`, JSON-LD `ProfessionalService` schema, Open Graph/X tags, Privacy Policy, and Terms of Service.
+- **SEO, GEO & Legal Readiness:** `sitemap.xml`, `robots.txt` (Googlebot, Bingbot & AI crawlers), `llms.txt`, `llms-full.txt`, rich JSON-LD (`Organization`, `WebSite`, `FAQPage`, `Service`, `Article`, `BreadcrumbList`), Open Graph/X image cards, Privacy Policy, and Terms of Service.
 - **Optional Analytics Hooks:** Clean slot in `assets/app.js` for GA4, Meta Pixel, and LinkedIn Insight Tag IDs.
 
 ---
@@ -40,10 +40,14 @@ This repository contains the production static website for Webkosh Technologies.
 ├── privacy-policy.html                            # Privacy policy
 ├── terms.html                                     # Terms of service
 ├── sitemap.xml                                    # XML sitemap for Search Console
-├── robots.txt                                     # Crawler directives
+├── robots.txt                                     # Search & AI crawler directives
+├── llms.txt                                       # Concise AI assistant index
+├── llms-full.txt                                  # Detailed AI search business profile
 ├── assets/
 │   ├── styles.css                                 # Shared responsive stylesheet
-│   └── app.js                                     # Interactive bot, form, and analytics config
+│   ├── app.js                                     # Interactive bot, form, and analytics config
+│   ├── logo.png                                   # Brand icon for structured data
+│   └── og-image.png                               # Open Graph / social preview image
 ├── industries/
 │   ├── clinics.html                               # Clinics & Hospitals landing page
 │   ├── coaching-institutes.html                   # Coaching Institutes landing page
@@ -112,6 +116,7 @@ Because the site is completely static, it can be deployed directly to any static
 - **Website:** [https://webkoshtechnologies.com/](https://webkoshtechnologies.com/)
 - **Email:** [info@webkoshtechnologies.com](mailto:info@webkoshtechnologies.com)
 - **WhatsApp / Phone:** +91 93959 71997
+- **Location:** Assam, India (Serving Northeast India, Pan-India, UAE, UK, US & Europe)
 - **Hours:** Mon – Sat, 10:00 AM – 7:00 PM IST
 - **Social:** [LinkedIn](https://www.linkedin.com/company/webkoshtechnologies) · [Instagram (@webkoshtech)](https://www.instagram.com/webkoshtech/) · [X (@webkoshtech)](https://x.com/webkoshtech) · [Facebook (@webkoshtech)](https://www.facebook.com/webkoshtech)
 

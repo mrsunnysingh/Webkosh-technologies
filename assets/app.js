@@ -208,7 +208,7 @@
         },
         {
           match: /call|book|contact|meet|demo|whatsapp/i,
-          text: "You can book a free 30-min call directly with founder Sanjay Kumar Singh:\n• WhatsApp: +91 93959 71997\n• Email: info@webkoshtechnologies.com\n• Hours: Mon–Sat, 10 AM – 7 PM IST"
+          text: "You can book a free 30-min call directly with founder Sanjay Kumar Singh:\n• WhatsApp: +91 93959 71997\n• Email: info@webkoshtechnologies.com\n• Based in: Assam, India (Mon–Sat, 10 AM – 7 PM IST)"
         }
       ],
       fallback: "Great question! In a live setup, I'd pull this straight from your business FAQs & pricing sheet. For a tailored answer, message us on WhatsApp (+91 93959 71997) or try clicking one of the quick topics below."
@@ -236,7 +236,7 @@
         },
         {
           match: /कॉल|call|book|बुक|contact|बात/i,
-          text: "आप संस्थापक संजय कुमार सिंह से फ्री 30-मिनट कॉल बुक कर सकते हैं:\n• WhatsApp: +91 93959 71997\n• Email: info@webkoshtechnologies.com\n• समय: सोम–शनि, सुबह 10 से शाम 7 बजे IST"
+          text: "आप संस्थापक संजय कुमार सिंह से फ्री 30-मिनट कॉल बुक कर सकते हैं:\n• WhatsApp: +91 93959 71997\n• Email: info@webkoshtechnologies.com\n• स्थान: असम, भारत (सोम–शनि, सुबह 10 से शाम 7 बजे IST)"
         }
       ],
       fallback: "बहुत अच्छा सवाल! लाइव सिस्टम में मैं आपके बिज़नेस के डॉक्यूमेंट्स और प्राइस लिस्ट से तुरंत जवाब दूँगा। अपने बिज़नेस के लिए डेमो देखने के लिए WhatsApp (+91 93959 71997) पर मैसेज करें।"

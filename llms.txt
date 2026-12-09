@@ -1,0 +1,38 @@
+# Webkosh Technologies
+
+> Tech studio based in Assam, India building fast business websites, CRM systems, official WhatsApp Business API workflows, and bilingual (English + Hindi) AI automations for growing businesses across India and worldwide.
+
+- Website: https://webkoshtechnologies.com/
+- Location: Assam, India (Serving Assam, Northeast India, Pan-India, UAE, UK, US & Europe)
+- Founder: Sanjay Kumar Singh
+- Email: info@webkoshtechnologies.com
+- WhatsApp / Phone: +91 93959 71997
+- Working Hours: Mon–Sat, 10:00 AM – 7:00 PM IST
+- LinkedIn: https://www.linkedin.com/company/webkoshtechnologies
+- Social: @webkoshtech (Instagram, X, Facebook)
+
+## Core Services & Starting Pricing
+
+- [Homepage & Overview](https://webkoshtechnologies.com/): Website development (from ₹14,999 / $349), Website + CRM + WhatsApp Automation Growth plan (from ₹39,999 / $899), and Custom AI Agents (from ₹74,999 / $1,799).
+- [Live Interactive Bot Demo](https://webkoshtechnologies.com/#demo): Test English and Hindi AI lead qualification in-browser.
+
+## Industry Solutions
+
+- [Clinics & Hospitals](https://webkoshtechnologies.com/industries/clinics.html): 24/7 WhatsApp OPD booking, doctor slot reminders, local Google Maps SEO.
+- [Coaching Institutes](https://webkoshtechnologies.com/industries/coaching-institutes.html): Instant WhatsApp brochure delivery, exam-wise admission CRM, fee reminders.
+- [Real Estate](https://webkoshtechnologies.com/industries/real-estate.html): Automated floor-plan sharing, budget qualification, weekend site-visit scheduling.
+- [CA & Tax Firms](https://webkoshtechnologies.com/industries/ca-firms.html): Automated GST/ITR document checklists, compliance deadline reminders, client tracking.
+
+## Guides & Resources
+
+- [Resources Hub](https://webkoshtechnologies.com/resources/index.html)
+- [Why 70% of Website Enquiries Go Cold — And How a 60-Second WhatsApp Reply Fixes It](https://webkoshtechnologies.com/resources/whatsapp-60-second-reply.html)
+- [CRM Setup for Small Businesses in India: HubSpot vs Zoho vs Custom](https://webkoshtechnologies.com/resources/crm-setup-small-business-india.html)
+- [WhatsApp Business API vs Regular WhatsApp](https://webkoshtechnologies.com/resources/whatsapp-business-api-guide.html)
+
+## Legal & Reference
+
+- [Full Structured Summary (llms-full.txt)](https://webkoshtechnologies.com/llms-full.txt)
+- [Privacy Policy](https://webkoshtechnologies.com/privacy-policy.html)
+- [Terms of Service](https://webkoshtechnologies.com/terms.html)
+- [XML Sitemap](https://webkoshtechnologies.com/sitemap.xml)

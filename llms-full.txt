@@ -1,0 +1,33 @@
+# Webkosh Technologies — Complete Business & Service Profile
+
+## Overview
+Webkosh Technologies is a technology studio headquartered in Assam, India, founded by Sanjay Kumar Singh. We help small and growing businesses convert late-night and daytime enquiries into booked customers by connecting fast websites, CRM pipelines (HubSpot, Zoho CRM, or custom Supabase/Airtable setups), and official WhatsApp Business API + AI automation.
+
+## Contact & Geographic Coverage
+- **Headquarters:** Assam, India
+- **Regions Served:** Assam & Northeast India (Guwahati, Dibrugarh, Silchar, Jorhat, Tezpur), Pan-India, United Arab Emirates, United Kingdom, United States, and Europe
+- **Email:** info@webkoshtechnologies.com
+- **Phone / WhatsApp:** +91 93959 71997
+- **Working Hours:** Monday to Saturday, 10:00 AM – 7:00 PM IST
+- **LinkedIn:** https://www.linkedin.com/company/webkoshtechnologies
+- **Instagram / X / Facebook:** @webkoshtech
+
+## Services
+1. **AI Automation & AI Agents:** English and Hindi (Hinglish supported) WhatsApp chatbots, lead qualification, document Q&A, voice agents, and n8n/Make/Zapier workflow automation.
+2. **CRM Setup:** HubSpot, Zoho CRM, and custom lightweight CRMs tailored around sales pipelines, automatic lead capture, and daily follow-up tasks.
+3. **Website Development:** Mobile-first, high-PageSpeed static and dynamic websites, landing pages, and e-commerce builds.
+4. **WhatsApp Marketing:** Official WhatsApp Business API onboarding, approved templates, broadcast campaigns, auto-replies, and product catalogues.
+5. **SEO & Google Presence:** Google Business Profile optimization, structured schema markup, and local SEO for Assam and pan-India searches.
+6. **Care & Maintenance:** Monthly updates, backups, security checks, and priority edits.
+
+## Transparent Pricing
+- **Launch (₹14,999 / $349 onwards):** 5–7 page mobile-first website, WhatsApp & enquiry form, Google Business Profile setup, basic SEO, 1 month free support.
+- **Growth (₹39,999 / $899 onwards):** Website + CRM pipeline + automated WhatsApp/email follow-ups + AI FAQ bot + team training + 2 months free support.
+- **AI Custom (₹74,999 / $1,799 onwards):** Custom AI agent trained on company documents and FAQs, English + Hindi support, reporting dashboard, priority support.
+- *Payment Terms:* Typically 50% advance, 40% upon staging approval, 10% at launch. Full code, domain, and data ownership transfers to the client upon final payment.
+
+## Frequently Asked Questions
+- **How long does a website take?** Standard business websites take 7 to 14 working days once content is provided.
+- **What does AI automation mean for a small business?** Automating repetitive enquiry replies, lead qualification, appointment booking, document checklists, and CRM updates so staff focus on closing customers.
+- **Do you work outside Assam and India?** Yes, we serve clients across India, the Gulf/UAE, UK, US, and Europe over video calls, email, and WhatsApp.
+- **Who owns the website and data?** The client owns 100% of the website, domain, and data upon final payment.
