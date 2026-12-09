@@ -192,7 +192,10 @@ def chat_shell(compact=False, title="Webkosh AI Assistant"):
 
 
 def drawer():
-    return f'''<button class="fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatDrawer">{icon("whatsapp", 20)}<span>Chat with AI</span></button>
+    return f'''<div class="fab-stack">
+ <a href="{wa_link("Hi Webkosh, I would like to discuss a project.")}" target="_blank" rel="noopener" class="fab fab-wa" aria-label="Chat on WhatsApp">{icon("whatsapp", 20)}<span>WhatsApp Chat</span></a>
+ <button class="fab fab-ai" id="chatFab" type="button" aria-expanded="false" aria-controls="chatDrawer">{icon("bot", 20)}<span>Chat with AI</span></button>
+</div>
 <div class="drawer" id="chatDrawer" role="dialog" aria-label="Webkosh AI assistant">{chat_shell(compact=True, title="Webkosh AI Bot")}</div>'''
 
 
@@ -382,7 +385,10 @@ def contact_form(fid="form", source="Website"):
  <label class="fld"><span>What do you need?</span><select name="service">{opts}</select></label>
  <label class="fld"><span>Tell us about your business</span><textarea name="msg" maxlength="2000" placeholder="What does your business do, and what would you like to fix?"></textarea></label>
  <label class="consent"><input type="checkbox" name="consent" checked /> <span>You can contact me on WhatsApp or email about this enquiry. See our <a href="/privacy-policy/">privacy policy</a>.</span></label>
- <button class="btn btn-p" type="submit">Send enquiry {icon("arrow", 18)}</button>
+ <div class="form-actions">
+  <button class="btn btn-p" type="submit">Send enquiry {icon("arrow", 18)}</button>
+  <a href="{wa_link("Hi Webkosh, I would like to discuss a project.")}" target="_blank" rel="noopener" class="btn btn-wa">{icon("whatsapp", 18)} Chat on WhatsApp</a>
+ </div>
  <p class="fmsg" role="status" aria-live="polite"></p>
 </form>'''
 

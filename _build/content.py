@@ -12,7 +12,7 @@ from icons import icon
 SITE = "https://www.webkoshtechnologies.com"
 BUILD_DATE = "2026-12-10"
 PUBLISHED_DATE = "2026-12-09"
-ASSET_V = "20261209"
+ASSET_V = "20261210"
 WHATSAPP = "919395971997"
 EMAIL = "info@webkoshtechnologies.com"
 ORG_DESC = ("Tech studio in Assam, India building business websites, CRM systems, official WhatsApp Business API "
@@ -129,6 +129,7 @@ def build_home(g):
   <p class="lead rv">Webkosh Technologies is a tech studio in Assam, India. We build business websites, set up CRMs and create WhatsApp + AI automations that reply to enquiries within a minute, remind your team to follow up and keep every customer in one place.</p>
   <div class="cta-row rv">
    <a href="/contact/" class="btn btn-p">Get a free strategy call {icon("arrow", 18)}</a>
+   <a href="{g["wa_link"]("Hi Webkosh, I would like to discuss a project.")}" target="_blank" rel="noopener" class="btn btn-wa">{icon("whatsapp", 18)} Chat on WhatsApp</a>
    <a href="#demo" class="btn btn-g">{icon("bot", 18)} Try the live AI bot</a>
   </div>
   <ul class="trust rv"><li>{icon("check", 16)} Fixed written quotes</li><li>{icon("check", 16)} Official WhatsApp API</li><li>{icon("check", 16)} You own your site &amp; data</li><li>{icon("check", 16)} English + Hindi</li></ul>
