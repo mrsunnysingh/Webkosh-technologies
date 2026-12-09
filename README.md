@@ -1,6 +1,6 @@
 # Webkosh Technologies
 
-Official marketing website for **Webkosh Technologies** — a family-run tech studio in India building business websites, CRM systems, WhatsApp Business API workflows, and AI automations for growing businesses.
+Official marketing website for **Webkosh Technologies** — a tech studio in India building business websites, CRM systems, WhatsApp Business API workflows, and AI automations for growing businesses.
 
 **Website:** [webkoshtechnologies.com](https://webkoshtechnologies.com/)
 
