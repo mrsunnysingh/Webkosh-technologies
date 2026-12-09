@@ -1,0 +1,18 @@
+# Local notes & deployment files
+Website deployment.txt
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment & logs
+.env
+.env.*
+*.log
