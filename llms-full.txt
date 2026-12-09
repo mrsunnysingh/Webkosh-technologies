@@ -1,33 +1,170 @@
 # Webkosh Technologies — Complete Business & Service Profile
 
 ## Overview
-Webkosh Technologies is a technology studio headquartered in Assam, India, founded by Sanjay Kumar Singh. We help small and growing businesses convert late-night and daytime enquiries into booked customers by connecting fast websites, CRM pipelines (HubSpot, Zoho CRM, or custom Supabase/Airtable setups), and official WhatsApp Business API + AI automation.
+Tech studio in Assam, India building business websites, CRM systems, official WhatsApp Business API automation and English/Hindi AI assistants for growing businesses. Founded by Sanjay Kumar Singh. Website: https://www.webkoshtechnologies.com/
 
-## Contact & Geographic Coverage
-- **Headquarters:** Assam, India
-- **Regions Served:** Assam & Northeast India (Guwahati, Dibrugarh, Silchar, Jorhat, Tezpur), Pan-India, United Arab Emirates, United Kingdom, United States, and Europe
-- **Email:** info@webkoshtechnologies.com
-- **Phone / WhatsApp:** +91 93959 71997
-- **Working Hours:** Monday to Saturday, 10:00 AM – 7:00 PM IST
-- **LinkedIn:** https://www.linkedin.com/company/webkoshtechnologies
-- **Instagram / X / Facebook:** @webkoshtech
+## Contact
+- Email: info@webkoshtechnologies.com
+- Phone / WhatsApp: +91 93959 71997
+- Hours: Mon–Sat, 10:00 AM – 7:00 PM IST
+- Location: Assam, India (serving Guwahati, Dibrugarh, Silchar, Jorhat, Tezpur, pan-India, UAE, UK, US and Europe)
 
-## Services
-1. **AI Automation & AI Agents:** English and Hindi (Hinglish supported) WhatsApp chatbots, lead qualification, document Q&A, voice agents, and n8n/Make/Zapier workflow automation.
-2. **CRM Setup:** HubSpot, Zoho CRM, and custom lightweight CRMs tailored around sales pipelines, automatic lead capture, and daily follow-up tasks.
-3. **Website Development:** Mobile-first, high-PageSpeed static and dynamic websites, landing pages, and e-commerce builds.
-4. **WhatsApp Marketing:** Official WhatsApp Business API onboarding, approved templates, broadcast campaigns, auto-replies, and product catalogues.
-5. **SEO & Google Presence:** Google Business Profile optimization, structured schema markup, and local SEO for Assam and pan-India searches.
-6. **Care & Maintenance:** Monthly updates, backups, security checks, and priority edits.
+## Pricing
+- Launch (₹14,999 / $349 onwards): Modern 5–7 page website, Mobile-first, fast loading, WhatsApp button & enquiry form, Google Business Profile setup, Basic SEO setup, 1 month free support
+- Growth (₹39,999 / $899 onwards): Everything in Launch, CRM with your sales pipeline, Website leads go straight into the CRM, WhatsApp & email auto follow-ups, Simple AI chatbot for common questions, Training session for your team, 2 months free support
+- AI Custom (₹74,999 / $1,799 onwards): Custom AI agent or workflow, Trained on your documents & FAQs, Connected to the tools you already use, English + Hindi support, Dashboard & reports, Priority support
+- Payment terms: typically 50% advance, 40% on staging approval, 10% at launch. The client owns code, domain and data after final payment.
 
-## Transparent Pricing
-- **Launch (₹14,999 / $349 onwards):** 5–7 page mobile-first website, WhatsApp & enquiry form, Google Business Profile setup, basic SEO, 1 month free support.
-- **Growth (₹39,999 / $899 onwards):** Website + CRM pipeline + automated WhatsApp/email follow-ups + AI FAQ bot + team training + 2 months free support.
-- **AI Custom (₹74,999 / $1,799 onwards):** Custom AI agent trained on company documents and FAQs, English + Hindi support, reporting dashboard, priority support.
-- *Payment Terms:* Typically 50% advance, 40% upon staging approval, 10% at launch. Full code, domain, and data ownership transfers to the client upon final payment.
+## Service: Website Development
+URL: https://www.webkoshtechnologies.com/services/website-development/
+Most visitors see your website on a mid-range phone over mobile data. We design for that first: pages that open in a couple of seconds, say clearly what you do, and make it one tap to call or WhatsApp you.
+- Built for speed: Lightweight code, compressed images and no heavy page builders, so pages stay fast even on 4G.
+- One-tap WhatsApp & call: Sticky contact buttons and short enquiry forms that go straight to your phone and CRM.
+- SEO from day one: Clean URLs, titles, meta descriptions, schema markup, sitemap and Google Search Console setup.
+- Pages that sell: Clear service pages, pricing or packages, FAQs and real photos of your work, written in plain language.
+- E-commerce when needed: Product catalogue, payments, COD confirmation and order alerts on WhatsApp for online stores.
+- Care & maintenance: Optional monthly plan for updates, backups, security checks and small edits.
+Q: How long does a business website take?
+A: A standard 5–7 page website takes about 7 to 14 working days once we have your text, photos and logo. Bigger sites or online stores get their own timeline in the proposal.
+Q: Do you write the website content?
+A: Yes. We can write the copy from a short interview with you, or polish what you already have. You approve every page before launch.
+Q: Can I edit the website myself later?
+A: Yes. If you want to make regular edits we build on WordPress or give you a simple editing setup. Otherwise you can send changes on WhatsApp under a care plan.
+Q: Who owns the website and domain?
+A: You do. After the final payment, the code, domain and all content belong to your business.
 
-## Frequently Asked Questions
-- **How long does a website take?** Standard business websites take 7 to 14 working days once content is provided.
-- **What does AI automation mean for a small business?** Automating repetitive enquiry replies, lead qualification, appointment booking, document checklists, and CRM updates so staff focus on closing customers.
-- **Do you work outside Assam and India?** Yes, we serve clients across India, the Gulf/UAE, UK, US, and Europe over video calls, email, and WhatsApp.
-- **Who owns the website and data?** The client owns 100% of the website, domain, and data upon final payment.
+## Service: AI Automation & Chatbots
+URL: https://www.webkoshtechnologies.com/services/ai-automation/
+We build AI assistants that know your prices, timings and policies, reply on WhatsApp or your website in English, Hindi or Hinglish, and hand serious leads to your team with the full conversation attached.
+- AI chat assistant: Answers FAQs from your own documents, price lists and policies — on WhatsApp, website chat or Instagram.
+- Lead qualification: Asks the right questions (budget, timeline, location) and scores each lead before your team calls.
+- Booking & reminders: Offers available slots, confirms bookings and sends reminders to cut no-shows.
+- English, Hindi & Hinglish: Understands mixed-language messages and replies in the customer's language.
+- Document AI: Reads invoices, forms and PDFs, pulls out the key fields and files them where they belong.
+- Human handover: Tricky or high-value conversations are passed to a real person with a summary, not a cold transfer.
+Q: Will the AI give wrong answers to my customers?
+A: We limit the assistant to your approved information and tell it to hand over when it is unsure. You review real conversations during the first weeks, and we tighten the rules wherever an answer is off.
+Q: Does it work in Hindi?
+A: Yes. It understands English, Hindi in Devanagari and Hinglish typed in Roman script, and replies in the same style the customer uses.
+Q: What are the running costs?
+A: AI model usage and WhatsApp message charges are billed at actual cost by the providers. For most small businesses this is a modest monthly amount, and we estimate it for you before you commit.
+Q: Can it connect to my existing software?
+A: Usually yes. We connect to CRMs, Google Sheets, booking tools and most software with an API, using n8n, Make or custom code.
+
+## Service: WhatsApp Business API
+URL: https://www.webkoshtechnologies.com/services/whatsapp-business-api/
+Your customers already live on WhatsApp. We set up the official WhatsApp Business API so you can auto-reply to every enquiry, send reminders and broadcasts, and let your whole team answer from one verified number.
+- Official Meta setup: Business verification, display name, number migration and approved message templates.
+- Instant auto-replies: Form, ad or website chat enquiries get a personal WhatsApp reply within seconds.
+- Shared team inbox: Several staff reply from one number, with assignment, tags and notes.
+- Broadcasts that stay compliant: Opt-in lists, segmented campaigns and templates that follow Meta's rules.
+- Catalogues & buttons: Product catalogues, quick-reply buttons and lists so customers tap instead of type.
+- CRM sync: Every chat saved against the contact in Zoho, HubSpot or your custom CRM.
+Q: Can I keep using my current WhatsApp number?
+A: A number can be on the regular WhatsApp app or on the API, not both at once. You can migrate your current number (its chat history stays on the phone) or use a new dedicated number. We help you choose.
+Q: How much do WhatsApp messages cost?
+A: Meta charges per message based on the template category (marketing, utility or authentication) and the customer's country. Replies inside an open customer-service window are generally free. We share the current Meta rate card and an estimate before you start.
+Q: Will my number get blocked?
+A: The official API with opt-in lists and approved templates is the safe route. Numbers get restricted mainly when people send cold bulk messages or get many spam reports, which our setup is designed to avoid.
+Q: Can I get the green tick?
+A: The verified badge is decided by Meta based on brand notability. We prepare a complete, verified profile and submit the request, but no one can guarantee approval.
+
+## Service: CRM Setup
+URL: https://www.webkoshtechnologies.com/services/crm-setup/
+We set up Zoho, HubSpot or a lightweight custom CRM around your real sales steps — so every lead from your website, ads and WhatsApp lands in one place, gets a follow-up task and shows up in a report you will read.
+- Right CRM for your size: Honest advice on Zoho, HubSpot or a custom build based on team size and budget.
+- Pipeline that fits: Stages that match how you sell — not 40 fields nobody fills.
+- Automatic lead capture: Website forms, Meta and Google ad leads and WhatsApp chats create contacts automatically.
+- Follow-up tasks: Each new lead gets an owner and a due task, with reminders when it slips.
+- Simple daily report: A short report or dashboard: new leads, follow-ups due, deals won, by source.
+- Team training: Short, practical training and a one-page guide so the CRM gets used from week one.
+Q: Which CRM is best for a small business in India?
+A: For most 3–20 person teams, Zoho CRM is the best value and bills in INR. HubSpot's free tier is excellent for simple pipelines. If you only need a few stages, a custom CRM avoids per-user fees. We recommend based on your actual needs.
+Q: Can you move my existing data from Excel?
+A: Yes. We clean and import your existing contacts and deals so you start with your history, not an empty system.
+Q: Do I pay the CRM licence through you?
+A: No. CRM licences are billed directly by Zoho or HubSpot to your account at their prices, so you stay in control.
+Q: How long does CRM setup take?
+A: A typical setup with lead capture and WhatsApp follow-ups takes 2–3 weeks, including training.
+
+## Service: SEO & Google Business Profile
+URL: https://www.webkoshtechnologies.com/services/seo-google-business-profile/
+When someone searches “clinic near me” or “coaching in Guwahati”, the businesses with a complete Google Business Profile and a clear website get the calls. We set both up properly and keep them working.
+- Google Business Profile: Categories, services, hours, photos, posts and Q&A set up completely and correctly.
+- On-page SEO: Titles, headings, internal links and service pages written around real searches.
+- Schema markup: Structured data for your business, services, FAQs and articles so search engines understand you.
+- Review system: An easy WhatsApp review request after each visit or sale, plus reply templates.
+- Local content: Useful articles and city or area pages that answer what your customers ask.
+- Search Console reports: Monthly view of the searches, clicks and pages that bring you customers.
+Q: How long does SEO take to show results?
+A: Profile fixes can show results in a few weeks. Website rankings usually take a few months and depend on how competitive your field and city are. Anyone promising the first position on day one is not being honest.
+Q: Do you buy reviews or backlinks?
+A: No. Fake reviews and paid link schemes break Google's rules and can get your profile suspended. We help you ask real customers for reviews at the right moment.
+Q: Can you help if my profile is suspended or a duplicate exists?
+A: Yes. We help you file reinstatement or duplicate-removal requests with the right documents, though the final decision is Google's.
+Q: Is SEO included in the website plan?
+A: The Launch plan includes basic SEO and Google Business Profile setup. Ongoing SEO and content is available as a monthly plan.
+
+## Industry: Clinics & Hospitals
+URL: https://www.webkoshtechnologies.com/industries/clinics/
+Patients message clinics late at night and during busy OPD hours. We connect your clinic website, Google Business Profile and a WhatsApp assistant so patients book slots, get reminders and leave reviews — without extra reception work.
+- English/Hindi WhatsApp assistant shares doctor timings and fees
+- Patients pick an available slot and get instant confirmation
+- Automatic WhatsApp reminder 2 hours before the visit
+- Post-visit thank-you message with a direct Google review link
+
+## Industry: Coaching Institutes
+URL: https://www.webkoshtechnologies.com/industries/coaching-institutes/
+Students and parents compare three or four coaching centres at once. The institute that sends the brochure, batch timings and a callback first usually gets the demo class. We make sure that is you.
+- WhatsApp assistant sends the course brochure and test dates in seconds
+- Leads tagged by exam, class and city inside Zoho or HubSpot
+- Counsellors get morning follow-up tasks for hot leads
+- Automatic fee-instalment and batch-start reminders
+
+## Industry: Real Estate
+URL: https://www.webkoshtechnologies.com/industries/real-estate/
+Stop your sales team spending hours calling people who only wanted the price sheet. A WhatsApp assistant sends floor plans and prices instantly, checks budget and timeline, and books site visits for serious buyers.
+- Instant WhatsApp reply with brochure, floor plan and RERA details
+- Assistant asks configuration, budget range and visit day
+- Hot leads assigned to reps with the full conversation
+- Automatic location pin and reminder on site-visit day
+
+## Industry: CA & Tax Firms
+URL: https://www.webkoshtechnologies.com/industries/ca-firms/
+Every filing deadline brings a flood of WhatsApp messages and missing PDFs. We set up a professional firm website, automatic document checklists and due-date reminders that save your team hours every week.
+- Scheduled WhatsApp reminders before each filing cycle
+- Service-wise checklists (ITR, GST, ROC, audit) sent automatically
+- Pending-document tracker inside a clean client CRM
+- Consultation booking and onboarding form on your website
+
+## Case study (sample project): 24/7 WhatsApp appointment booking for a multi-doctor dental clinic
+URL: https://www.webkoshtechnologies.com/case-studies/dental-clinic-whatsapp-booking/
+Missed evening calls and no-shows were costing appointments. The build: a bilingual WhatsApp booking assistant, automatic reminders and a review request after each visit.
+
+## Case study (sample project): Admission CRM and brochure bot for a JEE/NEET coaching institute
+URL: https://www.webkoshtechnologies.com/case-studies/coaching-admission-crm/
+Enquiries from the website, Instagram and walk-ins lived in three different spreadsheets. The build: one admission pipeline, an instant brochure on WhatsApp and daily follow-up tasks.
+
+## Case study (sample project): Lead qualification and site-visit booking for a residential project
+URL: https://www.webkoshtechnologies.com/case-studies/real-estate-site-visit-bot/
+Sales reps were calling every ad lead, most of whom only wanted the price. The build: instant brochure and floor plans, budget qualification and calendar-booked site visits.
+
+## Case study (sample project): COD order confirmation and cart recovery on WhatsApp for a D2C store
+URL: https://www.webkoshtechnologies.com/case-studies/d2c-store-cod-confirmation/
+Unconfirmed cash-on-delivery orders led to returns and wasted shipping. The build: WhatsApp COD confirmation, address checks and polite cart-recovery messages.
+
+## FAQ
+Q: How long does a website take?
+A: A normal business website takes about 7 to 14 working days once we have your content (text, photos, logo). Bigger projects get their own timeline in the proposal.
+Q: What does “AI automation” actually mean for my business?
+A: It means letting software handle the repetitive work: answering the same customer questions, sorting new leads, sending reminders, reading documents and updating records. Your team gets that time back for the work only people can do.
+Q: Will my website show up on Google?
+A: We set up everything Google needs to find and understand your site, plus your Google Business Profile. Ranking takes time, usually a few months, and depends on how competitive your field is. Anyone who promises the first position on day one is not being honest with you.
+Q: Do I need to know anything technical?
+A: No. We handle the technical side, explain things in plain language and train your team on whatever we set up.
+Q: How do payments work?
+A: Usually 50% to start, 40% when you approve the work and 10% at launch. International clients can pay by bank transfer or an international payment platform.
+Q: Do you work with clients outside India?
+A: Yes. We work over video calls, email and WhatsApp, and quote in USD for international clients.
+Q: Who owns the website and data?
+A: You do. Once the final payment is made, the website, domain and all your data belong to you.

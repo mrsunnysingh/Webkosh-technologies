@@ -34,53 +34,33 @@ This repository contains the production static website for Webkosh Technologies.
 
 ## Repository Structure
 
+Pages are generated as `folder/index.html`, so every URL is clean (no `.html`):
+
 ```text
-.
-├── index.html                                     # Main landing page
-├── privacy-policy.html                            # Privacy policy
-├── terms.html                                     # Terms of service
-├── sitemap.xml                                    # XML sitemap for Search Console
-├── robots.txt                                     # Search & AI crawler directives
-├── llms.txt                                       # Concise AI assistant index
-├── llms-full.txt                                  # Detailed AI search business profile
-├── assets/
-│   ├── styles.css                                 # Shared responsive stylesheet
-│   ├── app.js                                     # Interactive bot, form, and analytics config
-│   ├── logo.png                                   # Brand icon for structured data
-│   └── og-image.png                               # Open Graph / social preview image
-├── industries/
-│   ├── clinics.html                               # Clinics & Hospitals landing page
-│   ├── coaching-institutes.html                   # Coaching Institutes landing page
-│   ├── real-estate.html                           # Real Estate landing page
-│   └── ca-firms.html                              # CA & Tax Firms landing page
-├── resources/
-│   ├── index.html                                 # Resources & guides hub
-│   ├── whatsapp-60-second-reply.html              # Guide: 60-second lead response
-│   ├── crm-setup-small-business-india.html        # Guide: HubSpot vs Zoho vs Custom
-│   └── whatsapp-business-api-guide.html           # Guide: Official WhatsApp Business API
-├── .gitignore                                     # Excludes local notes, OS artifacts, and editor configs
-├── .gitattributes                                 # Enforces consistent LF line endings
-└── README.md                                      # Project documentation
+/                         Homepage (services, case studies, live AI bot, pricing, blog, contact)
+/services/<slug>/         5 service pages
+/industries/<slug>/       4 industry pages
+/case-studies/<slug>/     4 case studies
+/blog/<slug>/             8 blog articles
+/about/  /contact/  /privacy-policy/  /terms/  /404.html
 ```
 
----
+Old `.html` URLs (e.g. `/resources/whatsapp-60-second-reply.html`) redirect to the new clean URLs via
+`.htaccess` (Apache/Hostinger/cPanel), `_redirects` (Netlify/Cloudflare Pages) and small redirect files
+that work on any static host.
 
-## Local Development
+## Editing content
 
-No build step or package installation is required.
+All pages are generated from `_build/`:
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/mrsunnysingh/Webkosh-technologies.git
-   cd Webkosh-technologies
-   ```
-2. Serve locally (recommended so relative asset paths and scripts behave identically to production):
-   ```bash
-   python -m http.server 8080
-   ```
-   Then open `http://localhost:8080`.
+- `_build/data_services.py` — services and industries
+- `_build/data_cases.py` — case studies
+- `_build/data_posts.py` — blog posts
+- `_build/content.py` — page layouts, homepage, sitemap, robots, llms.txt
+- `_build/icons.py` — SVG icon set (no emojis)
 
----
+After editing, run `python3 _build/build.py` from the repository root and upload the whole folder
+(the `_build/` folder does not need to be uploaded).
 
 ## Configuration
 
@@ -90,7 +70,7 @@ Contact details, FormSubmit endpoints, and analytics IDs are centralized in `ass
 const CONFIG = {
   whatsapp: "919395971997",
   email: "info@webkoshtechnologies.com",
-  formEndpoint: "https://formsubmit.co/ajax/info@webkoshtechnologies.com",
+  formEndpoint: "https://formsubmit.co/ajax/info@webkoshtechnologies.com", // confirm FormSubmit activation email once
   ccEmail: "sunnysinghauli@gmail.com",
   analytics: {
     ga4Id: "",            // e.g. "G-XXXXXXXXXX"
@@ -104,12 +84,22 @@ const CONFIG = {
 
 ## Deployment
 
-Because the site is completely static, it can be deployed directly to any static hosting provider:
+### Vercel (recommended)
 
-- **GitHub Pages** — Serve directly from the `main` branch root.
-- **Cloudflare Pages / Netlify / Vercel** — Deploy with no build command and `.` as the publish directory.
+`vercel.json` already sets trailing-slash URLs, 301 redirects for old `.html` links and cache headers.
+`.vercelignore` keeps `_build/`, `.htaccess` and `_redirects` out of the deployment.
 
----
+1. Push this folder to GitHub.
+2. In Vercel: **Add New → Project → Import** the repository.
+3. Framework Preset: **Other**. Build Command: *empty*. Output Directory: `.` (root). Deploy.
+4. **Settings → Domains:** add `www.webkoshtechnologies.com` and `webkoshtechnologies.com`,
+   and set the apex domain to **redirect to www** (the site's canonical host).
+5. Add the DNS records Vercel shows for each domain at your domain registrar.
+
+### Other hosts
+
+- **Apache / Hostinger / cPanel** — upload the folder; `.htaccess` handles redirects.
+- **Netlify / Cloudflare Pages** — no build command, publish directory `.`; `_redirects` handles redirects.
 
 ## Contact
 

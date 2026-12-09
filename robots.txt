@@ -1,24 +1,24 @@
+# Webkosh Technologies
 User-agent: *
 Allow: /
+Disallow: /_build/
 
-# Major Search Engines
+# Search and AI answer engines are welcome
 User-agent: Googlebot
 Allow: /
+Disallow: /_build/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /_build/
 
-User-agent: DuckDuckBot
-Allow: /
-
-User-agent: Applebot
-Allow: /
-
-# AI Search & Answer Engines
 User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
 Allow: /
 
 User-agent: PerplexityBot
@@ -27,7 +27,13 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://webkoshtechnologies.com/sitemap.xml
+User-agent: Applebot
+Allow: /
+
+Sitemap: https://www.webkoshtechnologies.com/sitemap.xml

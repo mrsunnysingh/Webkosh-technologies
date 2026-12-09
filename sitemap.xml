@@ -1,58 +1,153 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://webkoshtechnologies.com/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://www.webkoshtechnologies.com/</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://webkoshtechnologies.com/industries/clinics.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://webkoshtechnologies.com/industries/coaching-institutes.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://webkoshtechnologies.com/industries/real-estate.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://webkoshtechnologies.com/industries/ca-firms.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://webkoshtechnologies.com/resources/index.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://webkoshtechnologies.com/resources/whatsapp-60-second-reply.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://www.webkoshtechnologies.com/about/</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://webkoshtechnologies.com/resources/crm-setup-small-business-india.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://www.webkoshtechnologies.com/contact/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/services/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/services/website-development/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/services/ai-automation/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/services/whatsapp-business-api/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/services/crm-setup/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/services/seo-google-business-profile/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/industries/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/industries/clinics/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/industries/coaching-institutes/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/industries/real-estate/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/industries/ca-firms/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/case-studies/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/case-studies/dental-clinic-whatsapp-booking/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/case-studies/coaching-admission-crm/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/case-studies/real-estate-site-visit-bot/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/case-studies/d2c-store-cod-confirmation/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/blog/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/blog/whatsapp-60-second-reply/</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://webkoshtechnologies.com/resources/whatsapp-business-api-guide.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://www.webkoshtechnologies.com/blog/crm-setup-small-business-india/</loc>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://webkoshtechnologies.com/privacy-policy.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <priority>0.4</priority>
+    <loc>https://www.webkoshtechnologies.com/blog/whatsapp-business-api-guide/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://webkoshtechnologies.com/terms.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <priority>0.4</priority>
+    <loc>https://www.webkoshtechnologies.com/blog/website-cost-india/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/blog/google-business-profile-checklist/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/blog/tasks-to-automate-with-ai/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/blog/hindi-english-chatbot/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/blog/admission-season-lead-follow-up/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/privacy-policy/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.webkoshtechnologies.com/terms/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.3</priority>
   </url>
 </urlset>

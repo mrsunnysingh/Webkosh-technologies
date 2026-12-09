@@ -1,0 +1,91 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": false,
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy.html",
+      "destination": "/privacy-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/industries/clinics.html",
+      "destination": "/industries/clinics/",
+      "permanent": true
+    },
+    {
+      "source": "/industries/coaching-institutes.html",
+      "destination": "/industries/coaching-institutes/",
+      "permanent": true
+    },
+    {
+      "source": "/industries/real-estate.html",
+      "destination": "/industries/real-estate/",
+      "permanent": true
+    },
+    {
+      "source": "/industries/ca-firms.html",
+      "destination": "/industries/ca-firms/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/index.html",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/whatsapp-60-second-reply.html",
+      "destination": "/blog/whatsapp-60-second-reply/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/crm-setup-small-business-india.html",
+      "destination": "/blog/crm-setup-small-business-india/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/whatsapp-business-api-guide.html",
+      "destination": "/blog/whatsapp-business-api-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/resources",
+      "destination": "/blog/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}
