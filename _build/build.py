@@ -250,6 +250,12 @@ def page(path, title, desc, body, crumbs=None, active="", graph=None, og_type="w
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WVT2ZNS7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+</script>
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}" />
 <meta name="robots" content="{robots}" />
