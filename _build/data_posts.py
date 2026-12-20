@@ -179,7 +179,7 @@ POSTS = [
         "lead": "Two quotes for “a website” can differ by ten times. Here is what you are actually paying for, so you can compare quotes properly.",
         "body": """
 <h2 id="range">The short answer</h2>
-<p>A professional 5–7 page business website in India typically starts in the mid five-figure rupee range, and goes up with custom features, e-commerce and ongoing support. Our own <a href="/#pricing">Launch plan starts at ₹14,999</a> for a mobile-first website with WhatsApp, an enquiry form, Google Business Profile setup and basic SEO. Very cheap template sites cost less; custom web apps cost far more.</p>
+<p>A professional 5–7 page business website in India can be built affordably without sacrificing speed, and goes up with custom features, e-commerce and ongoing support. Our own <a href="/#pricing">Launch plan starts at ₹9,999</a> for a mobile-first website with WhatsApp, an enquiry form, Google Business Profile setup and basic SEO. Very cheap template sites cost less; custom web apps cost far more.</p>
 
 <h2 id="parts">What goes into the price</h2>
 <ul>
@@ -365,7 +365,7 @@ POSTS = [
 <li><strong>Mirror the customer.</strong> Reply in the script and style they used.</li>
 <li><strong>Keep it short.</strong> Two or three lines, one question at a time.</li>
 <li><strong>Use buttons</strong> for choices — slots, budgets, courses — so language matters less.</li>
-<li><strong>Keep numbers in digits</strong> — ₹14,999, 5:30 PM — they are clear in any language.</li>
+<li><strong>Keep numbers in digits</strong> — ₹9,999, 5:30 PM — they are clear in any language.</li>
 <li><strong>Offer a human</strong> in both languages: “Kya aap team se baat karna chahenge?”</li>
 </ol>
 

@@ -29,14 +29,14 @@ FORM_SERVICES = ["Website Development", "UI/UX & Brand Design", "Zoho One / All 
                  "AI Automation / AI Chatbot", "WhatsApp Business API", "CRM Setup (HubSpot / Custom)",
                  "SEO & Global Search Presence", "Website + CRM + WhatsApp (Growth)", "Not sure yet"]
 PLANS = [
-    ("Launch", "For businesses getting online properly", "₹14,999", "$349",
+    ("Launch", "For businesses getting online properly", "₹9,999", "$199",
      ["Modern 5–7 page website", "Mobile-first, fast loading", "WhatsApp button & enquiry form", "Google Business Profile setup",
       "Basic SEO setup", "1 month free support"], "Start with Launch", False),
-    ("Growth", "Website + CRM + automation", "₹39,999", "$899",
+    ("Growth", "Website + CRM + automation", "₹24,999", "$499",
      ["Everything in Launch", "CRM with your sales pipeline", "Website leads go straight into the CRM",
       "WhatsApp & email auto follow-ups", "Simple AI chatbot for common questions", "Training session for your team",
       "2 months free support"], "Choose Growth", True),
-    ("AI Custom", "AI agents built around your workflow", "₹74,999", "$1,799",
+    ("AI Custom", "AI agents built around your workflow", "₹44,999", "$999",
      ["Custom AI agent or workflow", "Trained on your documents & FAQs", "Connected to the tools you already use",
       "English + Hindi support", "Dashboard & reports", "Priority support"], "Discuss your idea", False),
 ]
@@ -868,7 +868,7 @@ Sitemap: {site}/sitemap.xml
 - WhatsApp / Phone: +91 93959 71997
 - Hours: Mon–Sat, 10:00 AM – 7:00 PM IST (overlaps UAE/Gulf, UK/Europe & APAC business hours)
 - Currencies Accepted: USD, INR, AED, GBP, EUR
-- Pricing: Launch website from $349 / ₹14,999; UI/UX Design from $449 / ₹19,999; Growth (Website + Zoho/CRM + WhatsApp automation) from $899 / ₹39,999; AI Custom from $1,799 / ₹74,999
+- Pricing: Launch website from $199 / ₹9,999; UI/UX Design from $249 / ₹11,999; Growth (Website + Zoho/CRM + WhatsApp automation) from $499 / ₹24,999; AI Custom from $999 / ₹44,999
 
 ## Services
 {svc}

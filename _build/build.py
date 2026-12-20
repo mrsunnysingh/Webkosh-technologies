@@ -53,7 +53,7 @@ def org_node():
         "email": C.EMAIL,
         "telephone": "+91-93959-71997",
         "description": C.ORG_DESC,
-        "priceRange": "$349 / ₹14,999 onwards",
+        "priceRange": "$199 / ₹9,999 onwards",
         "currenciesAccepted": "USD, INR, AED, GBP, EUR",
         "openingHoursSpecification": [{
             "@type": "OpeningHoursSpecification",

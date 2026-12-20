@@ -6,11 +6,11 @@ SERVICES = [
         "short": "Fast, mobile-first business websites",
         "icon": "monitor",
         "title": "Website Development Company | India & Worldwide | Webkosh Technologies",
-        "desc": "Fast, mobile-first business websites from $349 / ₹14,999 built by our web engineering & design teams. High PageSpeed, global SEO, and instant WhatsApp + CRM lead capture.",
+        "desc": "Fast, mobile-first business websites from $199 / ₹9,999 built by our web engineering & design teams. High PageSpeed, global SEO, and instant WhatsApp + CRM lead capture.",
         "eyebrow": "Website Development",
         "h1": 'Business websites that <span class="grad">load fast and bring enquiries.</span>',
         "lead": "Most visitors see your website on a mid-range phone over mobile data. We design for that first: pages that open in a couple of seconds, say clearly what you do, and make it one tap to call or WhatsApp you.",
-        "price": ("₹14,999", "$349", "Launch plan"),
+        "price": ("₹9,999", "$199", "Launch plan"),
         "problems": [
             "Website looks fine on a laptop but breaks or crawls on phones",
             "Visitors cannot find prices, timings or a way to contact you",
@@ -47,11 +47,11 @@ SERVICES = [
         "short": "English + Hindi AI assistants and workflows",
         "icon": "bot",
         "title": "AI Automation & AI Chatbot Development in India | Webkosh Technologies",
-        "desc": "AI chatbots and workflow automation in English and Hindi that answer customers, qualify leads, book appointments and update your CRM 24/7. From ₹74,999.",
+        "desc": "AI chatbots and workflow automation in English and Hindi that answer customers, qualify leads, book appointments and update your CRM 24/7. From ₹44,999.",
         "eyebrow": "AI Automation & AI Agents",
         "h1": 'AI that answers customers <span class="grad">while your team sleeps.</span>',
         "lead": "We build AI assistants that know your prices, timings and policies, reply on WhatsApp or your website in English, Hindi or Hinglish, and hand serious leads to your team with the full conversation attached.",
-        "price": ("₹74,999", "$1,799", "AI Custom plan"),
+        "price": ("₹44,999", "$999", "AI Custom plan"),
         "problems": [
             "The same 20 questions answered by hand every day",
             "Enquiries at night or on Sunday wait until the next working day",
@@ -92,7 +92,7 @@ SERVICES = [
         "eyebrow": "WhatsApp Business API",
         "h1": 'Reply on WhatsApp <span class="grad">in under 60 seconds</span> — automatically.',
         "lead": "Your customers already live on WhatsApp. We set up the official WhatsApp Business API so you can auto-reply to every enquiry, send reminders and broadcasts, and let your whole team answer from one verified number.",
-        "price": ("₹39,999", "$899", "Growth plan, with CRM"),
+        "price": ("₹24,999", "$499", "Growth plan, with CRM"),
         "problems": [
             "One phone passed around the office to reply to customers",
             "Bulk messages from a normal number get the number banned",
@@ -133,7 +133,7 @@ SERVICES = [
         "eyebrow": "CRM Setup",
         "h1": 'A CRM your team <span class="grad">will actually use.</span>',
         "lead": "We set up Zoho, HubSpot or a lightweight custom CRM around your real sales steps — so every lead from your website, ads and WhatsApp lands in one place, gets a follow-up task and shows up in a report you will read.",
-        "price": ("₹39,999", "$899", "Growth plan, with website"),
+        "price": ("₹24,999", "$499", "Growth plan, with website"),
         "problems": [
             "Leads scattered across WhatsApp, Excel, notebooks and email",
             "Follow-ups depend on someone remembering",
@@ -174,7 +174,7 @@ SERVICES = [
         "eyebrow": "SEO & Global Presence",
         "h1": 'Get found on Google <span class="grad">&amp; AI search worldwide.</span>',
         "lead": "Whether a buyer searches locally on Google Maps or asks an AI assistant for a specialist agency across the US, UK, UAE, India or Singapore — clean technical SEO, structured schema and useful content make sure you show up.",
-        "price": ("₹14,999", "$349", "included in Launch plan"),
+        "price": ("₹9,999", "$199", "included in Launch plan"),
         "problems": [
             "Business does not show in Google Maps results",
             "Profile has wrong timings, few photos and unanswered reviews",
@@ -215,7 +215,7 @@ SERVICES = [
         "eyebrow": "Zoho Ecosystem Experts",
         "h1": 'Every <span class="grad">Zoho app</span> connected into one clean operating system.',
         "lead": "Our dedicated Zoho team sets up, customises and connects the entire Zoho suite — Zoho One, CRM, Books, Inventory, Desk, Creator, Projects, People, Campaigns, Flow and Mail — so sales, finance, support and operations stay in sync.",
-        "price": ("₹39,999", "$899", "Growth / Zoho setup"),
+        "price": ("₹24,999", "$499", "Growth / Zoho setup"),
         "problems": [
             "Paying for Zoho One while your team only uses 10% of the apps",
             "Zoho CRM, Zoho Books and support tickets living in separate silos",
@@ -256,7 +256,7 @@ SERVICES = [
         "eyebrow": "Design Studio Team",
         "h1": 'Interfaces and brands designed to <span class="grad">win trust in 3 seconds.</span>',
         "lead": "First impressions decide whether an international buyer books a call or closes the tab. Our dedicated design team crafts clear Figma UI/UX, conversion-focused landing pages, SaaS dashboards and brand systems built to convert.",
-        "price": ("₹19,999", "$449", "Design sprint / website UI"),
+        "price": ("₹11,999", "$249", "Design sprint / website UI"),
         "problems": [
             "Generic template website that looks identical to ten competitors",
             "Confusing user flow where visitors drop off before booking a call",

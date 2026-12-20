@@ -19,9 +19,9 @@ Full-service tech & design studio in Assam, India with specialist teams for UI/U
 - Currencies: USD, INR, AED, GBP, EUR
 
 ## Pricing
-- Launch (₹14,999 / $349 onwards): Modern 5–7 page website, Mobile-first, fast loading, WhatsApp button & enquiry form, Google Business Profile setup, Basic SEO setup, 1 month free support
-- Growth (₹39,999 / $899 onwards): Everything in Launch, CRM with your sales pipeline, Website leads go straight into the CRM, WhatsApp & email auto follow-ups, Simple AI chatbot for common questions, Training session for your team, 2 months free support
-- AI Custom (₹74,999 / $1,799 onwards): Custom AI agent or workflow, Trained on your documents & FAQs, Connected to the tools you already use, English + Hindi support, Dashboard & reports, Priority support
+- Launch (₹9,999 / $199 onwards): Modern 5–7 page website, Mobile-first, fast loading, WhatsApp button & enquiry form, Google Business Profile setup, Basic SEO setup, 1 month free support
+- Growth (₹24,999 / $499 onwards): Everything in Launch, CRM with your sales pipeline, Website leads go straight into the CRM, WhatsApp & email auto follow-ups, Simple AI chatbot for common questions, Training session for your team, 2 months free support
+- AI Custom (₹44,999 / $999 onwards): Custom AI agent or workflow, Trained on your documents & FAQs, Connected to the tools you already use, English + Hindi support, Dashboard & reports, Priority support
 - Payment terms: typically 50% advance, 40% on staging approval, 10% at launch. The client owns code, domain and data after final payment.
 
 ## Service: Website Development

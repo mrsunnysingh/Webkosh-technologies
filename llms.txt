@@ -12,11 +12,11 @@
 - WhatsApp / Phone: +91 93959 71997
 - Hours: Mon–Sat, 10:00 AM – 7:00 PM IST (overlaps UAE/Gulf, UK/Europe & APAC business hours)
 - Currencies Accepted: USD, INR, AED, GBP, EUR
-- Pricing: Launch website from $349 / ₹14,999; UI/UX Design from $449 / ₹19,999; Growth (Website + Zoho/CRM + WhatsApp automation) from $899 / ₹39,999; AI Custom from $1,799 / ₹74,999
+- Pricing: Launch website from $199 / ₹9,999; UI/UX Design from $249 / ₹11,999; Growth (Website + Zoho/CRM + WhatsApp automation) from $499 / ₹24,999; AI Custom from $999 / ₹44,999
 
 ## Services
-- [Website Development](https://www.webkoshtechnologies.com/services/website-development/): Fast, mobile-first business websites from $349 / ₹14,999 built by our web engineering & design teams. High PageSpeed, global SEO, and instant WhatsApp + CRM lead capture.
-- [AI Automation & Chatbots](https://www.webkoshtechnologies.com/services/ai-automation/): AI chatbots and workflow automation in English and Hindi that answer customers, qualify leads, book appointments and update your CRM 24/7. From ₹74,999.
+- [Website Development](https://www.webkoshtechnologies.com/services/website-development/): Fast, mobile-first business websites from $199 / ₹9,999 built by our web engineering & design teams. High PageSpeed, global SEO, and instant WhatsApp + CRM lead capture.
+- [AI Automation & Chatbots](https://www.webkoshtechnologies.com/services/ai-automation/): AI chatbots and workflow automation in English and Hindi that answer customers, qualify leads, book appointments and update your CRM 24/7. From ₹44,999.
 - [WhatsApp Business API](https://www.webkoshtechnologies.com/services/whatsapp-business-api/): Official WhatsApp Business API setup, green-tick-ready profiles, auto-replies, broadcasts, catalogues and CRM sync — without risking your business number.
 - [CRM Setup](https://www.webkoshtechnologies.com/services/crm-setup/): Zoho CRM, HubSpot or a custom CRM set up around how your team sells worldwide — automatic lead capture, pipeline stages, WhatsApp follow-ups and daily reports.
 - [SEO & Google Business Profile](https://www.webkoshtechnologies.com/services/seo-google-business-profile/): Technical SEO, Google Business Profile optimisation, schema markup and AI search (GEO) readiness so customers in India and worldwide find your business first.
