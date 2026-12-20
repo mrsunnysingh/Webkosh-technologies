@@ -53,18 +53,30 @@ def org_node():
         "email": C.EMAIL,
         "telephone": "+91-93959-71997",
         "description": C.ORG_DESC,
-        "priceRange": "₹14,999 onwards",
+        "priceRange": "$349 / ₹14,999 onwards",
+        "currenciesAccepted": "USD, INR, AED, GBP, EUR",
         "openingHoursSpecification": [{
             "@type": "OpeningHoursSpecification",
             "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
             "opens": "10:00", "closes": "19:00"}],
         "address": {"@type": "PostalAddress", "addressRegion": "Assam", "addressCountry": "IN"},
-        "areaServed": ["Assam", "Northeast India", "India", "United Arab Emirates", "United Kingdom", "United States", "Europe"],
+        "areaServed": [
+            {"@type": "Place", "name": "Worldwide"},
+            "India", "United States", "United Kingdom", "United Arab Emirates",
+            "Saudi Arabia", "Qatar", "Singapore", "Australia", "Canada", "Germany", "Europe"
+        ],
         "founder": {"@id": FOUNDER_ID},
-        "knowsAbout": ["Website development", "AI automation", "AI chatbots", "CRM setup", "HubSpot", "Zoho CRM",
-                       "WhatsApp Business API", "Local SEO", "Google Business Profile"],
+        "knowsAbout": [
+            "Website development", "UI/UX design", "Figma web design", "Brand identity design",
+            "Zoho One implementation", "Zoho CRM", "Zoho Books", "Zoho Desk", "Zoho Creator",
+            "Zoho Flow", "Zoho Projects", "Zoho People", "Deluge scripting",
+            "HubSpot CRM", "Custom CRM", "AI automation", "AI agents", "AI chatbots",
+            "WhatsApp Business API", "International SEO", "Technical SEO", "Google Business Profile"
+        ],
         "contactPoint": [{"@type": "ContactPoint", "contactType": "sales", "telephone": "+91-93959-71997",
-                          "email": C.EMAIL, "areaServed": "IN", "availableLanguage": ["English", "Hindi"]}],
+                          "email": C.EMAIL,
+                          "areaServed": ["IN", "US", "GB", "AE", "AU", "CA", "SG"],
+                          "availableLanguage": ["English", "Hindi"]}],
         "sameAs": C.SOCIAL_URLS,
     }
 
@@ -76,7 +88,7 @@ def founder_node():
 
 def website_node():
     return {"@type": "WebSite", "@id": WEBSITE_ID, "url": SITE + "/", "name": "Webkosh Technologies",
-            "inLanguage": "en-IN", "publisher": {"@id": ORG_ID}}
+            "inLanguage": "en", "publisher": {"@id": ORG_ID}}
 
 
 def breadcrumb_node(crumbs):
@@ -235,7 +247,7 @@ def page(path, title, desc, body, crumbs=None, active="", graph=None, og_type="w
     if page_type:
         wp = {"@type": "WebPage", "@id": canonical + "#webpage", "url": canonical, "name": title,
               "description": desc, "isPartOf": {"@id": WEBSITE_ID}, "about": {"@id": ORG_ID},
-              "inLanguage": "en-IN", "dateModified": BUILD_DATE,
+              "inLanguage": "en", "dateModified": BUILD_DATE,
               "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "/assets/og-image.png"}}
         if crumbs:
             wp["breadcrumb"] = {"@id": canonical + "#breadcrumb"}
@@ -246,7 +258,7 @@ def page(path, title, desc, body, crumbs=None, active="", graph=None, og_type="w
     ld = json.dumps({"@context": "https://schema.org", "@graph": nodes}, ensure_ascii=False, indent=1)
     crumb_html = breadcrumbs_html(crumbs) if crumbs and not home else ""
     html = f'''<!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -260,10 +272,13 @@ def page(path, title, desc, body, crumbs=None, active="", graph=None, og_type="w
 <meta name="description" content="{esc(desc)}" />
 <meta name="robots" content="{robots}" />
 <link rel="canonical" href="{canonical}" />
-<link rel="alternate" hreflang="en-in" href="{canonical}" />
+<link rel="alternate" hreflang="en" href="{canonical}" />
 <link rel="alternate" hreflang="x-default" href="{canonical}" />
 <meta property="og:site_name" content="Webkosh Technologies" />
-<meta property="og:locale" content="en_IN" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="en_IN" />
+<meta property="og:locale:alternate" content="en_GB" />
+<meta property="og:locale:alternate" content="en_AE" />
 <meta property="og:type" content="{og_type}" />
 <meta property="og:title" content="{esc(title)}" />
 <meta property="og:description" content="{esc(desc)}" />

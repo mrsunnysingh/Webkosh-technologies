@@ -10,13 +10,14 @@ from data_posts import POSTS
 from icons import icon
 
 SITE = "https://www.webkoshtechnologies.com"
-BUILD_DATE = "2026-12-10"
+BUILD_DATE = "2026-12-20"
 PUBLISHED_DATE = "2026-12-09"
 ASSET_V = "20261210"
 WHATSAPP = "919395971997"
 EMAIL = "info@webkoshtechnologies.com"
-ORG_DESC = ("Tech studio in Assam, India building business websites, CRM systems, official WhatsApp Business API "
-            "automation and English/Hindi AI assistants for growing businesses.")
+ORG_DESC = ("Full-service tech & design studio in Assam, India with specialist teams for UI/UX & web design, "
+            "website development, Zoho One & all Zoho apps implementation, HubSpot/custom CRMs, official WhatsApp "
+            "Business API workflows and bilingual (English + Hindi) AI automation for clients worldwide.")
 SOCIAL = [
     ("LinkedIn", "https://www.linkedin.com/company/webkoshtechnologies", "linkedin"),
     ("Instagram", "https://www.instagram.com/webkoshtech/", "instagram"),
@@ -24,8 +25,9 @@ SOCIAL = [
     ("X (Twitter)", "https://x.com/webkoshtech", "xlogo"),
 ]
 SOCIAL_URLS = [u for _, u, _ in SOCIAL]
-FORM_SERVICES = ["Website Development", "AI Automation / AI Chatbot", "WhatsApp Business API", "CRM Setup",
-                 "SEO & Google Business Profile", "Website + CRM + WhatsApp (Growth)", "Not sure yet"]
+FORM_SERVICES = ["Website Development", "UI/UX & Brand Design", "Zoho One / All Zoho Apps",
+                 "AI Automation / AI Chatbot", "WhatsApp Business API", "CRM Setup (HubSpot / Custom)",
+                 "SEO & Global Search Presence", "Website + CRM + WhatsApp (Growth)", "Not sure yet"]
 PLANS = [
     ("Launch", "For businesses getting online properly", "₹14,999", "$349",
      ["Modern 5–7 page website", "Mobile-first, fast loading", "WhatsApp button & enquiry form", "Google Business Profile setup",
@@ -83,7 +85,7 @@ def svc_cards(g, big_first=True):
         out.append(f'''<a href="/services/{s["slug"]}/" class="card{big} rv"><span class="num">0{i + 1}</span>
  <div class="icon">{icon(s["icon"], 24)}</div><h3>{esc(s["name"])}</h3><p>{esc(s["lead"])}</p>
  {g["tags"](s["stack"][:5])}<span class="read-more">Explore {esc(s["name"])} {icon("arrow", 16)}</span></a>''')
-    out.append(f'''<a href="/contact/" class="card wide rv"><span class="num">06</span>
+    out.append(f'''<a href="/contact/" class="card rv"><span class="num">0{len(SERVICES) + 1}</span>
  <div class="icon">{icon("wrench", 24)}</div><h3>Care &amp; Maintenance</h3><p>Updates, backups, security checks and small edits every month. You send us a message, we fix it.</p>
  {g["tags"](["AMC plans", "Priority support", "Backups"])}<span class="read-more">Ask about care plans {icon("arrow", 16)}</span></a>''')
     return "".join(out)
@@ -108,31 +110,32 @@ def build_home(g):
             ("database", "CRM updated", "Contact saved, follow-up task set for your team"),
             ("whatsapp", "WhatsApp reply", "The customer gets a personal reply in under a minute")]
     flow_html = "".join(f'<div class="node"><div class="ic">{icon(i, 18)}</div><h3>{t}</h3><p>{p}</p></div>' for i, t, p in flow)
-    tools = ["OpenAI", "Claude", "Gemini", "n8n", "Make", "Zapier", "HubSpot", "Zoho CRM", "WhatsApp Business API",
-             "Next.js", "WordPress", "Shopify", "Supabase", "Google Workspace"]
+    tools = ["Zoho One", "Zoho CRM", "Zoho Books", "Zoho Creator", "Zoho Desk", "Zoho Flow", "Figma",
+             "Next.js", "WordPress", "Shopify", "OpenAI", "Claude", "Gemini", "n8n", "HubSpot",
+             "WhatsApp Business API", "Supabase"]
     track = "".join(f"<span>{t}</span>" for t in tools) * 2
-    steps = [("Discover", "A free 30-minute call. We ask where your enquiries come from, who replies to them and where they get lost."),
-             ("Plan", "You get a written proposal: what we'll build, by when, and a fixed price. Nothing starts until you say yes."),
-             ("Build", "We build in small parts and show you progress every week, so changes happen early instead of after launch."),
+    steps = [("Discover", "A free 30-minute call across your timezone. We map your design, website, Zoho/CRM and automation goals."),
+             ("Plan", "You get a written proposal: deliverables, timeline and a fixed quote in USD, INR, AED, GBP or EUR."),
+             ("Build", "Our design, web, Zoho and AI teams build in weekly sprints with staging previews so you review early."),
              ("Launch & support", "We go live, train your staff on a short call and stay reachable after. Monthly care plans are optional.")]
     steps_html = "".join(f'<div class="step rv"><h3>{t}</h3><p>{p}</p></div>' for t, p in steps)
-    why = [("users", "Direct contact, no middlemen", "You deal with the founder directly, not with a sales team passing messages around."),
-           ("file", "Fixed price, written down", "Scope and quote are agreed in writing before work starts. No surprise bills halfway through."),
-           ("shield", "We'll tell you when you don't need something", "If a ₹500-a-month tool solves your problem, we'll say so instead of selling you a custom build."),
-           ("pin", "Based in Assam, easy to reach", "Serving Assam, Northeast India and pan-India, with hours (Mon–Sat, 10 AM – 7 PM IST) that overlap the Gulf, UK and Europe.")]
+    why = [("users", "Dedicated teams, direct founder contact", "Specialist teams for UI/UX design, web engineering, Zoho all-apps and AI — with direct founder accountability."),
+           ("file", "Fixed price, written down", "Scope and quote in USD, INR, AED, GBP or EUR agreed before work starts. No surprise bills halfway through."),
+           ("shield", "Honest tool advice", "If a simple Zoho or off-the-shelf setup solves your problem, we recommend that instead of an expensive custom build."),
+           ("globe", "Global delivery from India", "Serving clients in India, UAE, Saudi Arabia, UK, Europe, US, Canada, Singapore & Australia (Mon–Sat, 10 AM – 7 PM IST).")]
     why_html = "".join(f'<div class="rv">{icon(i, 20)}<div><h3>{t}</h3><p>{p}</p></div></div>' for i, t, p in why)
     faq_items = "".join(f'<details><summary>{esc(q)}</summary><div class="ans"><p>{a}</p></div></details>' for q, a in HOME_FAQS)
     body = f'''<section class="hero">
  <div class="wrap">
-  <span class="pill rv"><b>{icon("sparkles", 13)} LIVE DEMO</b> Try our English + Hindi WhatsApp AI assistant below</span>
-  <h1 class="rv">Websites, CRMs &amp; <span class="grad rot" id="rot">AI automations</span><br/>that stop leads from going cold.</h1>
-  <p class="lead rv">Webkosh Technologies is a tech studio in Assam, India. We build business websites, set up CRMs and create WhatsApp + AI automations that reply to enquiries within a minute, remind your team to follow up and keep every customer in one place.</p>
+  <span class="pill rv"><b>{icon("sparkles", 13)} GLOBAL TECH &amp; DESIGN TEAMS</b> Design · Websites · Zoho All Apps · AI Automation</span>
+  <h1 class="rv">Design, Web, Zoho &amp; <span class="grad rot" id="rot">AI automations</span><br/>built for global growth.</h1>
+  <p class="lead rv">Webkosh Technologies has dedicated specialist teams for UI/UX design, high-speed websites, Zoho One (all Zoho apps), CRMs and WhatsApp + AI automation. Headquartered in Assam, India — delivering for clients across India, UAE, UK, US, Europe, Singapore and Australia.</p>
   <div class="cta-row rv">
    <a href="/contact/" class="btn btn-p">Get a free strategy call {icon("arrow", 18)}</a>
    <a href="{g["wa_link"]("Hi Webkosh, I would like to discuss a project.")}" target="_blank" rel="noopener" class="btn btn-wa">{icon("whatsapp", 18)} Chat on WhatsApp</a>
    <a href="#demo" class="btn btn-g">{icon("bot", 18)} Try the live AI bot</a>
   </div>
-  <ul class="trust rv"><li>{icon("check", 16)} Fixed written quotes</li><li>{icon("check", 16)} Official WhatsApp API</li><li>{icon("check", 16)} You own your site &amp; data</li><li>{icon("check", 16)} English + Hindi</li></ul>
+  <ul class="trust rv"><li>{icon("check", 16)} Design, Web, Zoho &amp; AI teams</li><li>{icon("check", 16)} All Zoho One apps</li><li>{icon("check", 16)} Serving clients worldwide</li><li>{icon("check", 16)} Fixed written quotes</li></ul>
   <div class="flow rv" id="flow">{flow_html}</div>
  </div>
 </section>
@@ -141,7 +144,7 @@ def build_home(g):
 
 <section id="services">
  <div class="wrap">
-  <div class="head rv"><span class="eyebrow">What we do</span><h2>Website, CRM and automation. <span class="grad">One team, one number to call.</span></h2><p>Most businesses we talk to use four or five tools that don't talk to each other. We connect your website, CRM and WhatsApp, so a lead that comes in at night is still there in the morning — sorted and already replied to.</p></div>
+  <div class="head rv"><span class="eyebrow">What we do</span><h2>Design, Website, Zoho &amp; AI. <span class="grad">Specialist teams, one roof.</span></h2><p>Whether you need a high-converting Figma website, the full Zoho One suite (CRM, Books, Desk, Creator, Flow), or 24/7 WhatsApp + AI automation — our teams build and connect everything under one roof.</p></div>
   <div class="svc">{svc_cards(g)}</div>
  </div>
 </section>
@@ -232,8 +235,8 @@ def build_home(g):
  </div>
 </section>'''
     faq = g["faq_node"]("/", HOME_FAQS)
-    g["page"]("/", "Webkosh Technologies | Websites, WhatsApp AI & CRM in Assam, India",
-              "Webkosh Technologies builds fast business websites, CRMs and WhatsApp + AI automations that reply to enquiries in under 60 seconds. Based in Assam, serving India and abroad.",
+    g["page"]("/", "Webkosh Technologies | Websites, UI/UX Design, Zoho All Apps & AI Automation Worldwide",
+              "Webkosh Technologies builds fast websites, Figma UI/UX designs, Zoho One (all Zoho apps), CRMs and WhatsApp + AI automations for businesses in India, UAE, UK, US & worldwide.",
               body, crumbs=None, graph=[faq], priority="1.0", home=True)
 
 
@@ -261,28 +264,29 @@ def hero(eyebrow, h1, lead, ctas=""):
 
 # ---------- ABOUT ----------
 def build_about(g):
-    values = [("target", "Outcomes over features", "We measure success by replies sent, bookings made and hours saved — not by how many features we shipped."),
-              ("file", "Plain language, fixed prices", "Clear written proposals, fixed quotes and no jargon. You always know what you are paying for."),
-              ("shield", "Honest advice", "If a simple tool or a free plan solves your problem, we will tell you — even if it means a smaller project."),
-              ("users", "Long-term partner", "Most clients stay on for care and new automations. We build systems you can grow with.")]
-    vals = "".join(f'<div class="card rv"><div class="icon">{icon(i, 22)}</div><h3>{t}</h3><p>{p}</p></div>' for i, t, p in values)
-    stack = ["OpenAI", "Claude", "Gemini", "n8n", "Make", "Zapier", "Zoho CRM", "HubSpot", "WhatsApp Cloud API", "Supabase",
-             "Next.js", "WordPress", "Shopify", "Cloudflare", "Google Workspace"]
-    body = hero("About us", 'A small team that builds <span class="grad">systems that keep paying back.</span>',
-                "Webkosh Technologies is a tech studio based in Assam, India. We help clinics, coaching institutes, real estate firms, CA practices and growing businesses reply faster, follow up reliably and stop losing customers to slow processes.") + f'''
+    teams = [("palette", "UI/UX & Brand Design Team", "Crafts Figma interfaces, high-converting landing pages, SaaS dashboards, brand identities and marketing creatives."),
+             ("monitor", "Website & App Engineering Team", "Builds fast, responsive Next.js, WordPress, Shopify and custom full-stack web applications engineered for Google speed."),
+             ("grid", "Zoho All-Apps & CRM Team", "Implements Zoho One, Zoho CRM, Books, Desk, Creator, Projects, People, Flow and Deluge alongside HubSpot and custom CRMs."),
+             ("bot", "AI & WhatsApp Automation Team", "Deploys English/Hindi AI assistants, official WhatsApp Business API flows, n8n/Make pipelines and document automation.")]
+    team_cards = "".join(f'<div class="card rv"><div class="icon">{icon(i, 22)}</div><h3>{t}</h3><p>{p}</p></div>' for i, t, p in teams)
+    stack = ["Zoho One", "Zoho CRM", "Zoho Books", "Zoho Creator", "Zoho Desk", "Zoho Flow", "Figma", "OpenAI", "Claude",
+             "Gemini", "n8n", "Make", "Zapier", "HubSpot", "WhatsApp Cloud API", "Supabase", "Next.js", "WordPress",
+             "Shopify", "Cloudflare", "Google Workspace"]
+    body = hero("About us", 'Specialist teams building <span class="grad">systems that keep paying back.</span>',
+                "Webkosh Technologies is a tech &amp; design studio headquartered in Assam, India, serving clients worldwide. Our dedicated design, web, Zoho all-apps and AI teams help businesses across India, UAE, UK, US, Europe, Singapore and Australia launch faster and never lose an enquiry.") + f'''
 <section class="tight">
  <div class="wrap">
   <div class="split">
    <div class="article rv">
     <h2>Why we started Webkosh</h2>
-    <p>Across Assam and Northeast India, we kept seeing the same thing: good businesses with real demand losing customers because enquiries arrived at night, got buried in WhatsApp or sat in a spreadsheet nobody opened. The fix was rarely a bigger budget — it was a faster first reply and a simple system for follow-up.</p>
-    <p>So we built Webkosh around three things that work together: a fast website that brings enquiries, a CRM that keeps them organised, and WhatsApp + AI automation that replies in seconds and reminds your team what to do next.</p>
+    <p>Across India and international markets, we kept seeing the same problem: ambitious businesses with real demand losing customers because their website looked outdated, their Zoho or CRM tools were half-configured, and enquiries arrived at night with nobody replying until the next afternoon.</p>
+    <p>So we assembled specialist teams under one roof: UI/UX &amp; brand designers, full-stack web engineers, Zoho One &amp; CRM specialists, and AI + WhatsApp automation builders — working together so design, software, finance and customer replies move as one system.</p>
     <p>In Hindi, “kosh” means <em>treasury</em>. We want every system we build to keep paying you back long after our invoice is paid.</p>
    </div>
    <div class="facts rv">
-    <div><b>Assam, India</b><span>Head office</span></div>
-    <div><b>EN + HI</b><span>Bilingual automations</span></div>
-    <div><b>7–14 days</b><span>Typical website launch</span></div>
+    <div><b>Worldwide</b><span>India, UAE, UK, US, EU &amp; APAC</span></div>
+    <div><b>4 Teams</b><span>Design, Web, Zoho &amp; AI</span></div>
+    <div><b>Zoho One</b><span>All Zoho apps connected</span></div>
     <div><b>100%</b><span>Your ownership of site &amp; data</span></div>
    </div>
   </div>
@@ -291,8 +295,8 @@ def build_about(g):
 
 <section class="tight">
  <div class="wrap">
-  <div class="head rv"><span class="eyebrow">How we work</span><h2>What you can expect from us.</h2></div>
-  <div class="grid-2">{vals}</div>
+  <div class="head rv"><span class="eyebrow">Our teams</span><h2>Dedicated specialists for every part of your build.</h2></div>
+  <div class="grid-2">{team_cards}</div>
  </div>
 </section>
 
@@ -314,8 +318,8 @@ def build_about(g):
     about = {"@type": "AboutPage", "@id": g["url"]("/about/") + "#webpage", "url": g["url"]("/about/"),
              "name": "About Webkosh Technologies", "isPartOf": {"@id": g["WEBSITE_ID"]}, "about": {"@id": g["ORG_ID"]},
              "mainEntity": {"@id": g["ORG_ID"]}, "breadcrumb": {"@id": g["url"]("/about/") + "#breadcrumb"}}
-    g["page"]("/about/", "About Webkosh Technologies — Tech Studio in Assam, India",
-              "Meet Webkosh Technologies, a tech studio in Assam building websites, CRMs and WhatsApp + AI automation. Founded by Sanjay Kumar Singh. Fixed prices, plain language.",
+    g["page"]("/about/", "About Webkosh Technologies — Design, Web, Zoho & AI Teams Worldwide",
+              "Meet Webkosh Technologies: dedicated UI/UX design, website development, Zoho One (all apps), CRM and AI automation teams serving clients in India and worldwide.",
               body, crumbs=[("Home", "/"), ("About", "/about/")], active="about", graph=[about], priority="0.7")
 
 
@@ -350,16 +354,16 @@ def build_contact(g):
 
 # ---------- SERVICES ----------
 def build_services(g):
-    body = hero("Services", 'Everything you need to <span class="grad">capture, reply and convert.</span>',
-                "Five services that work best together — a fast website, a CRM your team uses, official WhatsApp automation, AI that answers in English and Hindi, and local SEO that brings nearby customers.") + f'''
+    body = hero("Services", 'Design, Websites, Zoho &amp; AI <span class="grad">under one roof.</span>',
+                "Dedicated teams across UI/UX &amp; brand design, fast websites, Zoho One (all Zoho apps), CRMs, official WhatsApp Business API, AI agents and global SEO.") + f'''
 <section class="tight" style="padding-top:0"><div class="wrap"><div class="svc">{svc_cards(g)}</div></div></section>
 {plans_html(g)}
 {g["cta_band"]()}'''
     items = {"@type": "ItemList", "@id": g["url"]("/services/") + "#list", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": g["url"](f"/services/{s['slug']}/"), "name": s["name"]}
         for i, s in enumerate(SERVICES)]}
-    g["page"]("/services/", "Services — Websites, WhatsApp API, AI Chatbots, CRM & SEO | Webkosh",
-              "Website development, WhatsApp Business API, AI chatbots, CRM setup and local SEO for growing businesses in India. Fixed written quotes from ₹14,999.",
+    g["page"]("/services/", "Services — Design, Websites, Zoho All Apps, AI & SEO | Webkosh",
+              "UI/UX design, website development, Zoho One & all Zoho apps, AI chatbots, CRM setup, WhatsApp API and global SEO. Fixed quotes in USD, INR, AED, GBP & EUR.",
               body, crumbs=[("Home", "/"), ("Services", "/services/")], active="services", graph=[items], priority="0.9")
 
     for s in SERVICES:
@@ -411,7 +415,7 @@ def build_services(g):
         num = inr.replace("₹", "").replace(",", "")
         service = {"@type": "Service", "@id": g["url"](path) + "#service", "name": s["name"], "serviceType": s["name"],
                    "description": s["desc"], "provider": {"@id": g["ORG_ID"]}, "url": g["url"](path),
-                   "areaServed": ["Assam", "Northeast India", "India", "United Arab Emirates", "United Kingdom", "United States"],
+                   "areaServed": ["Worldwide", "India", "United States", "United Kingdom", "United Arab Emirates", "Singapore", "Australia", "Canada", "Europe"],
                    "offers": {"@type": "Offer", "priceCurrency": "INR", "price": num,
                               "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "INR", "minPrice": num},
                               "url": g["url"](path), "availability": "https://schema.org/InStock"}}
@@ -479,7 +483,7 @@ def build_industries(g):
         service = {"@type": "Service", "@id": g["url"](path) + "#service", "name": s["title"].split(" | ")[0],
                    "serviceType": "Website, CRM & WhatsApp automation", "description": s["desc"],
                    "provider": {"@id": g["ORG_ID"]}, "audience": {"@type": "BusinessAudience", "name": s["name"]},
-                   "areaServed": ["Assam", "Northeast India", "India"], "url": g["url"](path)}
+                   "areaServed": ["Worldwide", "India", "United Arab Emirates", "United Kingdom", "United States", "Singapore", "Australia"], "url": g["url"](path)}
         g["page"](path, s["title"], s["desc"], body,
                   crumbs=[("Home", "/"), ("Industries", "/industries/"), (s["name"], path)], active="industries",
                   graph=[service, g["faq_node"](path, s["faqs"])], priority="0.8")
@@ -570,7 +574,7 @@ def build_cases(g):
                "image": g["SITE"] + "/assets/og-image.png", "datePublished": g["PUBLISHED_DATE"], "dateModified": g["BUILD_DATE"],
                "author": {"@id": g["ORG_ID"]}, "publisher": {"@id": g["ORG_ID"]},
                "mainEntityOfPage": {"@id": g["url"](path) + "#webpage"}, "articleSection": "Case studies",
-               "about": c["industry"], "inLanguage": "en-IN"}
+               "about": c["industry"], "inLanguage": "en"}
         g["page"](path, c["meta_title"], c["desc"], body,
                   crumbs=[("Home", "/"), ("Case Studies", "/case-studies/"), (c["title"].split(" for ")[0], path)],
                   active="cases", graph=[art], og_type="article", priority="0.8")
@@ -583,8 +587,8 @@ def build_blog(g):
         f'<button type="button" class="chip" data-filter="{esc(c)}">{esc(c)}</button>' for c in cats)
     feat = POSTS[0]
     cards = "".join(g["post_card"](p).replace('class="post-card rv"', f'class="post-card rv" data-cat="{esc(p["category"])}"', 1) for p in POSTS)
-    body = hero("Blog", 'Guides on WhatsApp, CRM, AI <span class="grad">and local SEO.</span>',
-                "Plain-language playbooks for clinics, coaching institutes, real estate firms, CA practices and growing businesses in India.") + f'''
+    body = hero("Blog", 'Guides on Design, Websites, Zoho, <span class="grad">AI &amp; Global SEO.</span>',
+                "Plain-language playbooks for businesses worldwide on Zoho One &amp; all Zoho apps, WhatsApp automation, CRMs, AI chatbots and search visibility.") + f'''
 <section class="tight" style="padding-top:0">
  <div class="wrap">
   <a href="/blog/{feat["slug"]}/" class="featured rv">
@@ -597,7 +601,7 @@ def build_blog(g):
 </section>
 {g["cta_band"]("Prefer to talk it through?", "Send us your question on WhatsApp — we answer in plain language, usually the same day.")}'''
     blog = {"@type": "Blog", "@id": g["url"]("/blog/") + "#blog", "name": "Webkosh Technologies Blog", "url": g["url"]("/blog/"),
-            "publisher": {"@id": g["ORG_ID"]}, "inLanguage": "en-IN",
+            "publisher": {"@id": g["ORG_ID"]}, "inLanguage": "en",
             "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": g["url"](f"/blog/{p['slug']}/"),
                           "datePublished": g["PUBLISHED_DATE"]} for p in POSTS]}
     g["page"]("/blog/", "Blog — WhatsApp Automation, CRM, AI & Local SEO Guides | Webkosh",
@@ -643,7 +647,7 @@ def build_blog(g):
               "image": g["SITE"] + "/assets/og-image.png", "datePublished": g["PUBLISHED_DATE"], "dateModified": g["BUILD_DATE"],
               "author": {"@id": g["FOUNDER_ID"]}, "publisher": {"@id": g["ORG_ID"]},
               "mainEntityOfPage": {"@id": g["url"](path) + "#webpage"}, "articleSection": p["category"],
-              "inLanguage": "en-IN", "isPartOf": {"@id": g["url"]("/blog/") + "#blog"}}
+              "inLanguage": "en", "isPartOf": {"@id": g["url"]("/blog/") + "#blog"}}
         graph = [bp] + ([g["faq_node"](path, faqs)] if faqs else [])
         g["page"](path, p["meta_title"], p["desc"], body,
                   crumbs=[("Home", "/"), ("Blog", "/blog/"), (p["title"], path)], active="blog",
@@ -776,7 +780,14 @@ RedirectMatch 301 ^/resources/?$ /blog/
     write("/_redirects", f"https://webkoshtechnologies.com/*  https://www.webkoshtechnologies.com/:splat  301!\n{nl}\n/resources  /blog/  301\n")
 
     # Vercel
-    vredirects = [{"source": o, "destination": n, "permanent": True} for o, n in REDIRECTS.items() if o != "/resources/"]
+    vredirects = [
+        {
+            "source": "/:path*",
+            "has": [{"type": "host", "value": "webkoshtechnologies.com"}],
+            "destination": "https://www.webkoshtechnologies.com/:path*",
+            "permanent": True,
+        }
+    ] + [{"source": o, "destination": n, "permanent": True} for o, n in REDIRECTS.items() if o != "/resources/"]
     vredirects.append({"source": "/resources", "destination": "/blog/", "permanent": True})
     write("/vercel.json", json.dumps({
         "$schema": "https://openapi.vercel.sh/vercel.json",
@@ -845,15 +856,19 @@ Sitemap: {site}/sitemap.xml
     bl = "\n".join(f"- [{p['title']}]({site}/blog/{p['slug']}/): {p['desc']}" for p in POSTS)
     write("/llms.txt", f'''# Webkosh Technologies
 
-> Tech studio based in Assam, India building fast business websites, CRM systems, official WhatsApp Business API workflows and bilingual (English + Hindi) AI automations for growing businesses across India and worldwide.
+> Full-service tech & design studio headquartered in Assam, India with dedicated teams for UI/UX & web design, fast website development, Zoho One & all Zoho apps implementation, HubSpot/custom CRMs, official WhatsApp Business API workflows and bilingual (English + Hindi) AI automation — serving clients worldwide (India, US, UK, UAE, Saudi Arabia, Europe, Singapore, Australia & Canada).
 
 - Website: {site}/
-- Location: Assam, India (serving Northeast India, pan-India, UAE, UK, US & Europe)
+- Headquarters: Assam, India
+- Global Service Regions: Worldwide — India, United States, United Kingdom, United Arab Emirates, Saudi Arabia, Qatar, Singapore, Australia, Canada, Germany & Europe
+- Teams: UI/UX & Brand Design Team, Website & Full-Stack Engineering Team, Zoho All-Apps & CRM Team, AI & WhatsApp Automation Team, Global & Local SEO Team
+- Zoho Suite Expertise: Zoho One, Zoho CRM, Zoho Bigin, Zoho Books, Zoho Inventory, Zoho Desk, Zoho SalesIQ, Zoho Creator, Zoho Flow, Zoho Projects, Zoho People, Zoho Campaigns, Zoho Mail & Deluge scripting
 - Founder: Sanjay Kumar Singh
 - Email: {EMAIL}
 - WhatsApp / Phone: +91 93959 71997
-- Hours: Mon–Sat, 10:00 AM – 7:00 PM IST
-- Pricing: Launch website from ₹14,999 ($349); Growth (website + CRM + WhatsApp automation) from ₹39,999 ($899); AI Custom from ₹74,999 ($1,799)
+- Hours: Mon–Sat, 10:00 AM – 7:00 PM IST (overlaps UAE/Gulf, UK/Europe & APAC business hours)
+- Currencies Accepted: USD, INR, AED, GBP, EUR
+- Pricing: Launch website from $349 / ₹14,999; UI/UX Design from $449 / ₹19,999; Growth (Website + Zoho/CRM + WhatsApp automation) from $899 / ₹39,999; AI Custom from $1,799 / ₹74,999
 
 ## Services
 {svc}
@@ -877,7 +892,8 @@ Sitemap: {site}/sitemap.xml
 - [Terms of Service]({site}/terms/)
 ''')
     full = [f"# Webkosh Technologies — Complete Business & Service Profile\n\n## Overview\n{ORG_DESC} Founded by Sanjay Kumar Singh. Website: {site}/\n",
-            f"## Contact\n- Email: {EMAIL}\n- Phone / WhatsApp: +91 93959 71997\n- Hours: Mon–Sat, 10:00 AM – 7:00 PM IST\n- Location: Assam, India (serving Guwahati, Dibrugarh, Silchar, Jorhat, Tezpur, pan-India, UAE, UK, US and Europe)\n",
+            f"## Specialist Teams & Global Delivery\n- UI/UX & Brand Design Team: Figma UI/UX, landing pages, SaaS dashboards, brand identity.\n- Website & Full-Stack Engineering Team: Next.js, React, WordPress, Shopify, high-PageSpeed static & web apps.\n- Zoho All-Apps & CRM Team: Full Zoho One ecosystem (Zoho CRM, Bigin, Books, Inventory, Desk, SalesIQ, Creator, Flow, Projects, People, Campaigns, Mail, Deluge scripting), HubSpot & custom CRMs.\n- AI & WhatsApp Automation Team: Custom AI agents, RAG chatbots (English & Hindi), official WhatsApp Business API, n8n/Make workflows.\n- SEO & Growth Team: Technical SEO, International SEO, schema markup, Google Business Profile & AI search (GEO) readiness.\n",
+            f"## Contact & Global Coverage\n- Email: {EMAIL}\n- Phone / WhatsApp: +91 93959 71997\n- Hours: Mon–Sat, 10:00 AM – 7:00 PM IST\n- Headquarters: Assam, India\n- Regions Served: Worldwide — India, United States, United Kingdom, United Arab Emirates, Saudi Arabia, Qatar, Singapore, Australia, Canada, Germany and Europe\n- Currencies: USD, INR, AED, GBP, EUR\n",
             "## Pricing\n" + "\n".join(f"- {n} ({inr} / {usd} onwards): {', '.join(items)}" for n, _, inr, usd, items, _, _ in PLANS) +
             "\n- Payment terms: typically 50% advance, 40% on staging approval, 10% at launch. The client owns code, domain and data after final payment.\n"]
     for s in SERVICES:

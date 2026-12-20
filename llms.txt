@@ -1,21 +1,27 @@
 # Webkosh Technologies
 
-> Tech studio based in Assam, India building fast business websites, CRM systems, official WhatsApp Business API workflows and bilingual (English + Hindi) AI automations for growing businesses across India and worldwide.
+> Full-service tech & design studio headquartered in Assam, India with dedicated teams for UI/UX & web design, fast website development, Zoho One & all Zoho apps implementation, HubSpot/custom CRMs, official WhatsApp Business API workflows and bilingual (English + Hindi) AI automation — serving clients worldwide (India, US, UK, UAE, Saudi Arabia, Europe, Singapore, Australia & Canada).
 
 - Website: https://www.webkoshtechnologies.com/
-- Location: Assam, India (serving Northeast India, pan-India, UAE, UK, US & Europe)
+- Headquarters: Assam, India
+- Global Service Regions: Worldwide — India, United States, United Kingdom, United Arab Emirates, Saudi Arabia, Qatar, Singapore, Australia, Canada, Germany & Europe
+- Teams: UI/UX & Brand Design Team, Website & Full-Stack Engineering Team, Zoho All-Apps & CRM Team, AI & WhatsApp Automation Team, Global & Local SEO Team
+- Zoho Suite Expertise: Zoho One, Zoho CRM, Zoho Bigin, Zoho Books, Zoho Inventory, Zoho Desk, Zoho SalesIQ, Zoho Creator, Zoho Flow, Zoho Projects, Zoho People, Zoho Campaigns, Zoho Mail & Deluge scripting
 - Founder: Sanjay Kumar Singh
 - Email: info@webkoshtechnologies.com
 - WhatsApp / Phone: +91 93959 71997
-- Hours: Mon–Sat, 10:00 AM – 7:00 PM IST
-- Pricing: Launch website from ₹14,999 ($349); Growth (website + CRM + WhatsApp automation) from ₹39,999 ($899); AI Custom from ₹74,999 ($1,799)
+- Hours: Mon–Sat, 10:00 AM – 7:00 PM IST (overlaps UAE/Gulf, UK/Europe & APAC business hours)
+- Currencies Accepted: USD, INR, AED, GBP, EUR
+- Pricing: Launch website from $349 / ₹14,999; UI/UX Design from $449 / ₹19,999; Growth (Website + Zoho/CRM + WhatsApp automation) from $899 / ₹39,999; AI Custom from $1,799 / ₹74,999
 
 ## Services
-- [Website Development](https://www.webkoshtechnologies.com/services/website-development/): Fast, mobile-first business websites from ₹14,999 that load on budget phones, show up on Google and turn visitors into WhatsApp enquiries. Built in Assam, India.
+- [Website Development](https://www.webkoshtechnologies.com/services/website-development/): Fast, mobile-first business websites from $349 / ₹14,999 built by our web engineering & design teams. High PageSpeed, global SEO, and instant WhatsApp + CRM lead capture.
 - [AI Automation & Chatbots](https://www.webkoshtechnologies.com/services/ai-automation/): AI chatbots and workflow automation in English and Hindi that answer customers, qualify leads, book appointments and update your CRM 24/7. From ₹74,999.
 - [WhatsApp Business API](https://www.webkoshtechnologies.com/services/whatsapp-business-api/): Official WhatsApp Business API setup, green-tick-ready profiles, auto-replies, broadcasts, catalogues and CRM sync — without risking your business number.
-- [CRM Setup](https://www.webkoshtechnologies.com/services/crm-setup/): Zoho CRM, HubSpot or a simple custom CRM set up around how your team actually sells — lead capture, pipeline stages, WhatsApp follow-ups and daily reports.
-- [SEO & Google Business Profile](https://www.webkoshtechnologies.com/services/seo-google-business-profile/): Google Business Profile optimisation, on-page SEO, schema markup and useful local content so customers searching nearby find your business first.
+- [CRM Setup](https://www.webkoshtechnologies.com/services/crm-setup/): Zoho CRM, HubSpot or a custom CRM set up around how your team sells worldwide — automatic lead capture, pipeline stages, WhatsApp follow-ups and daily reports.
+- [SEO & Google Business Profile](https://www.webkoshtechnologies.com/services/seo-google-business-profile/): Technical SEO, Google Business Profile optimisation, schema markup and AI search (GEO) readiness so customers in India and worldwide find your business first.
+- [Zoho One & All Zoho Apps](https://www.webkoshtechnologies.com/services/zoho-all-apps/): End-to-end Zoho One and Zoho all-apps implementation for businesses worldwide: Zoho CRM, Books, Desk, Creator, Projects, People, Flow, Campaigns, Deluge & WhatsApp sync.
+- [UI/UX, Web & Brand Design](https://www.webkoshtechnologies.com/services/ui-ux-design/): Dedicated UI/UX and web design team creating high-converting Figma interfaces, SaaS dashboards, brand identities and responsive websites for global clients.
 
 ## Industries
 - [Clinics & Hospitals](https://www.webkoshtechnologies.com/industries/clinics/): WhatsApp appointment booking, OPD slot reminders, patient follow-up CRM and Google Maps SEO for clinics and hospitals in Assam and across India.
@@ -38,6 +44,7 @@
 - [7 Business Tasks Small Teams Should Automate with AI First](https://www.webkoshtechnologies.com/blog/tasks-to-automate-with-ai/): The seven repetitive tasks that give small businesses the fastest return from AI automation — enquiry replies, lead sorting, reminders, document reading and more.
 - [Hindi + English Chatbots: Why Bilingual AI Converts Better in India](https://www.webkoshtechnologies.com/blog/hindi-english-chatbot/): Why Indian customers mix Hindi and English, how a bilingual Hinglish chatbot should handle it, and the practical rules for building one that customers trust.
 - [Admission Season Playbook: Lead Follow-Up for Coaching Institutes](https://www.webkoshtechnologies.com/blog/admission-season-lead-follow-up/): A day-by-day follow-up system for coaching institutes in admission season — instant brochure, counsellor call, demo class, and fee reminders on WhatsApp and CRM.
+- [Zoho One & All Zoho Apps: Connecting CRM, Books, Desk, Creator & WhatsApp](https://www.webkoshtechnologies.com/blog/zoho-one-all-apps-guide/): How growing companies in India, UAE, UK and the US connect Zoho CRM, Zoho Books, Zoho Desk, Zoho Creator, Zoho Projects and WhatsApp Business API into one system.
 
 ## Company
 - [About](https://www.webkoshtechnologies.com/about/)

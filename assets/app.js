@@ -203,10 +203,12 @@
   const params = new URLSearchParams(location.search);
   const SERVICE_FROM_PARAM = {
     "website-development": "Website Development",
+    "ui-ux-design": "UI/UX & Brand Design",
+    "zoho-all-apps": "Zoho One / All Zoho Apps",
     "ai-automation": "AI Automation / AI Chatbot",
     "whatsapp-business-api": "WhatsApp Business API",
-    "crm-setup": "CRM Setup",
-    "seo-google-business-profile": "SEO & Google Business Profile",
+    "crm-setup": "CRM Setup (HubSpot / Custom)",
+    "seo-google-business-profile": "SEO & Global Search Presence",
     "Launch": "Website Development",
     "Growth": "Website + CRM + WhatsApp (Growth)",
     "AI Custom": "AI Automation / AI Chatbot"
@@ -359,10 +361,20 @@
       reply: T("Every plan includes free support after launch (1–2 months). After that, optional **monthly care plans** cover updates, backups, security checks and small edits — you just send us a WhatsApp.",
         "हर प्लान में लॉन्च के बाद 1–2 महीने फ्री सपोर्ट। उसके बाद वैकल्पिक **मंथली केयर प्लान** — अपडेट, बैकअप, सिक्योरिटी और छोटे बदलाव।"),
       qr: ["pricing", "quote"] },
-    { id: "intl", kw: ["usa", "us client", "uk", "uae", "dubai", "abroad", "international", "outside india", "foreign", "europe", "canada", "australia", "nri", "विदेश"],
-      reply: T("Yes — we work with clients in the **UAE, UK, US and Europe** over video calls, email and WhatsApp, and quote in USD. Our hours (Mon–Sat, 10 AM – 7 PM IST) overlap well with the Gulf, UK and Europe.",
-        "हाँ — हम **UAE, UK, US और यूरोप** के क्लाइंट्स के साथ वीडियो कॉल, ईमेल और WhatsApp पर काम करते हैं और USD में कोट देते हैं।"),
-      qr: ["pricing", "quote"] },
+    { id: "zoho", kw: ["zoho", "zoho one", "zoho books", "zoho desk", "zoho creator", "zoho flow", "zoho projects", "zoho people", "zoho mail", "zoho campaigns", "zoho inventory", "deluge", "ज़ोहो", "जोहो"],
+      reply: T("Our **Zoho All-Apps Team** implements the complete Zoho One suite:\n• **Zoho CRM & Bigin** (pipelines, blueprints, WhatsApp capture)\n• **Zoho Books & Inventory** (multi-currency & GST/VAT invoicing)\n• **Zoho Desk & SalesIQ** (support tickets & live chat)\n• **Zoho Creator, Flow, Projects, People & Mail** + custom Deluge scripts",
+        "हमारी **Zoho All-Apps टीम** पूरा Zoho One सूट सेट करती है:\n• **Zoho CRM व Bigin** (पाइपलाइन व WhatsApp कैप्चर)\n• **Zoho Books व Inventory** (GST/मल्टी-करेंसी बिलिंग)\n• **Zoho Desk, Creator, Flow, Projects, People व Mail**",
+        "Hamari **Zoho All-Apps team** poora Zoho One suite set karti hai — **Zoho CRM, Books, Desk, Creator, Flow, Projects, People aur Mail** + Deluge scripts aur WhatsApp sync."),
+      link: ["/services/zoho-all-apps/", "Zoho One & All Apps"], qr: ["crm", "pricing", "quote"] },
+    { id: "design", kw: ["design", "designer", "ui", "ux", "ui/ux", "figma", "logo", "brand", "branding", "redesign", "team", "teams", "डिज़ाइन", "डिजाइन", "टीम"],
+      reply: T("Yes — we have **dedicated specialist teams** under one roof:\n• **UI/UX & Brand Design Team** (Figma interfaces, SaaS dashboards, brand identity)\n• **Web & Full-Stack Team** (Next.js, WordPress, Shopify)\n• **Zoho All-Apps & CRM Team**\n• **AI & WhatsApp Automation Team**",
+        "हाँ — हमारे पास अलग-अलग **स्पेशलिस्ट टीमें** हैं:\n• **UI/UX और ब्रांड डिज़ाइन टीम** (Figma, वेबसाइट और डैशबोर्ड)\n• **वेबसाइट और फुल-स्टैक डेवलपमेंट टीम**\n• **Zoho All-Apps व CRM टीम**\n• **AI व WhatsApp ऑटोमेशन टीम**",
+        "Haan — hamare paas dedicated specialist teams hain: **UI/UX & Brand Design, Website Development, Zoho All-Apps & CRM, aur AI + WhatsApp Automation**."),
+      link: ["/services/ui-ux-design/", "UI/UX & Brand Design"], qr: ["website", "zoho", "quote"] },
+    { id: "intl", kw: ["usa", "us client", "uk", "uae", "dubai", "abroad", "international", "outside india", "foreign", "europe", "canada", "australia", "singapore", "qatar", "saudi", "global", "worldwide", "nri", "विदेश"],
+      reply: T("Yes — we serve clients **worldwide** across India, UAE, Saudi Arabia, UK, Europe, US, Canada, Singapore and Australia over video calls, email and WhatsApp, with quotes in **USD, INR, AED, GBP or EUR**.",
+        "हाँ — हम **भारत, UAE, सऊदी, UK, यूरोप, US, कनाडा, सिंगापुर और ऑस्ट्रेलिया** के क्लाइंट्स के साथ काम करते हैं और USD, INR, AED, GBP व EUR में कोट देते हैं।"),
+      qr: ["design", "zoho", "pricing", "quote"] },
     { id: "where", kw: ["where", "location", "located", "address", "office", "kahan", "kaha", "assam", "guwahati", "hours", "timing", "timings", "open", "कहाँ", "पता", "ऑफिस", "असम"],
       reply: T("We're based in **Assam, India**, working with businesses across Northeast India, pan-India and abroad.\nHours: **Mon–Sat, 10 AM – 7 PM IST**.\nWhatsApp/Call: +91 93959 71997",
         "हम **असम, भारत** में हैं और पूरे नॉर्थईस्ट, भारत और विदेश के बिज़नेस के साथ काम करते हैं।\nसमय: **सोम–शनि, सुबह 10 से शाम 7 बजे**\nWhatsApp/कॉल: +91 93959 71997"),
@@ -390,11 +402,11 @@
       reply: T("", "") }
   ];
   const QR_LABEL = {
-    en: { pricing: "Pricing", ai: "AI chatbot", whatsapp: "WhatsApp API", quote: "Get a quote", timeline: "Timeline", payment: "Payment terms", website: "Website", seo: "Google / SEO", msgcost: "Message charges", clinic: "Clinic demo", realestate: "Real estate demo", coaching: "Coaching demo", crm: "CRM", ownership: "Who owns it?", support: "Support", human: "Talk to a human", wa: "Open WhatsApp" },
-    hi: { pricing: "प्राइसिंग", ai: "AI चैटबॉट", whatsapp: "WhatsApp API", quote: "कोट पाएं", timeline: "कितना समय?", payment: "पेमेंट", website: "वेबसाइट", seo: "Google / SEO", msgcost: "मैसेज चार्ज", clinic: "क्लिनिक डेमो", realestate: "रियल एस्टेट डेमो", coaching: "कोचिंग डेमो", crm: "CRM", ownership: "मालिक कौन?", support: "सपोर्ट", human: "टीम से बात", wa: "WhatsApp खोलें" }
+    en: { pricing: "Pricing", ai: "AI chatbot", whatsapp: "WhatsApp API", zoho: "Zoho All Apps", design: "UI/UX Design", quote: "Get a quote", timeline: "Timeline", payment: "Payment terms", website: "Website", seo: "Google / SEO", msgcost: "Message charges", clinic: "Clinic demo", realestate: "Real estate demo", coaching: "Coaching demo", crm: "CRM", ownership: "Who owns it?", support: "Support", human: "Talk to a human", wa: "Open WhatsApp" },
+    hi: { pricing: "प्राइसिंग", ai: "AI चैटबॉट", whatsapp: "WhatsApp API", zoho: "Zoho सभी ऐप्स", design: "UI/UX डिज़ाइन", quote: "कोट पाएं", timeline: "कितना समय?", payment: "पेमेंट", website: "वेबसाइट", seo: "Google / SEO", msgcost: "मैसेज चार्ज", clinic: "क्लिनिक डेमो", realestate: "रियल एस्टेट डेमो", coaching: "कोचिंग डेमो", crm: "CRM", ownership: "मालिक कौन?", support: "सपोर्ट", human: "टीम से बात", wa: "WhatsApp खोलें" }
   };
-  const QR_QUERY = { pricing: "pricing", ai: "ai chatbot", whatsapp: "whatsapp api", quote: "get a quote", timeline: "how long", payment: "payment", website: "website", seo: "seo", msgcost: "message cost", clinic: "clinic", realestate: "real estate", coaching: "coaching", crm: "crm", ownership: "ownership", support: "support", human: "talk to human" };
-  const MAIN_CHIPS = ["pricing", "clinic", "realestate", "coaching", "whatsapp", "ai", "quote"];
+  const QR_QUERY = { pricing: "pricing", ai: "ai chatbot", whatsapp: "whatsapp api", zoho: "zoho one", design: "ui ux design teams", quote: "get a quote", timeline: "how long", payment: "payment", website: "website", seo: "seo", msgcost: "message cost", clinic: "clinic", realestate: "real estate", coaching: "coaching", crm: "crm", ownership: "ownership", support: "support", human: "talk to human" };
+  const MAIN_CHIPS = ["pricing", "zoho", "design", "clinic", "whatsapp", "ai", "quote"];
 
   const FALLBACK = T(
     "I'm not sure I got that. In a live setup I'd answer from your own FAQs and price list. Try one of these — or tap **Get a quote** and our team will reply personally.",
@@ -411,7 +423,7 @@
     cancel: T("No problem, I've cancelled that. Ask me anything else!", "ठीक है, रद्द कर दिया। कुछ और पूछिए!", "Koi baat nahi, cancel kar diya. Kuch aur poochiye!")
   };
   const BIZ_OPTS = ["Clinic / Hospital", "Coaching / Education", "Real estate", "CA / Tax firm", "E-commerce / D2C", "Restaurant / Café", "Other"];
-  const NEED_OPTS = ["Website", "WhatsApp automation", "AI chatbot", "CRM setup", "SEO / Google", "Full package"];
+  const NEED_OPTS = ["Website", "UI/UX Design", "Zoho One / All Apps", "WhatsApp automation", "AI chatbot", "CRM setup", "SEO / Google", "Full package"];
 
   const HINGLISH = /\b(kya|hai|hain|kitna|kitni|kitne|kaise|kaisa|chahiye|chaiye|mujhe|aap|apka|aapka|karna|karni|krna|kr|nahi|nhi|haan|ji|bhai|sir ji|kab|kahan|kaha|mera|meri|hum|humko|banwana|batao|bataiye|wala|wali|ke liye|ka|ki)\b/i;
   const DEVANAGARI = /[ऀ-ॿ]/;
