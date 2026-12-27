@@ -1,4 +1,4 @@
-/* Webkosh Technologies — site behaviour, lead forms and WhatsApp AI demo assistant */
+/* Webkosh Technologies, site behaviour, lead forms and WhatsApp AI demo assistant */
 (function () {
   "use strict";
 
@@ -82,42 +82,34 @@
     }));
   }
 
-  // Hero rotating text
-  const rot = $("#rot");
-  if (rot && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const words = ["AI automations", "WhatsApp bots", "CRM systems", "lead systems"];
-    let wi = 0;
-    setInterval(() => {
-      rot.classList.add("out");
-      setTimeout(() => { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.classList.remove("out"); }, 350);
-    }, 2600);
+  // Count contact clicks as events in analytics
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    if (a.href.startsWith("https://wa.me/" + CONFIG.whatsapp)) track("whatsapp_click", { page: location.pathname });
+    else if (a.href.startsWith("tel:")) track("call_click", { page: location.pathname });
+  });
+
+  // Homepage sample designs
+  const show = $("[data-showcase]");
+  if (show) {
+    const hero = $("[data-hero]"), desk = $(".sc-desk", show), phone = $(".sc-phone", show);
+    const tabs = $$("[data-sample]", show);
+    const src = (n, m) => `/assets/samples/${n}${m ? "-m" : ""}.webp`;
+    tabs.forEach(b => b.addEventListener("click", () => {
+      const n = b.dataset.sample;
+      tabs.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      hero.className = `hero s-${n}`;
+      desk.src = src(n); phone.src = src(n, true);
+      desk.alt = `Sample website design for ${b.dataset.name}, on a computer`;
+      phone.alt = `Sample website design for ${b.dataset.name}, on a phone`;
+      track("sample_view", { sample: n });
+    }));
+    // Fetch the other designs once the page is idle so switching is instant
+    window.addEventListener("load", () => setTimeout(() => tabs.forEach(b => {
+      new Image().src = src(b.dataset.sample); new Image().src = src(b.dataset.sample, true);
+    }), 1500));
   }
-
-  // Flow nodes
-  const nodes = $$("#flow .node");
-  if (nodes.length) {
-    let ni = 0;
-    setInterval(() => {
-      nodes.forEach((n, i) => n.classList.toggle("on", i <= ni));
-      ni = ni >= nodes.length ? 0 : ni + 1;
-    }, 1100);
-  }
-
-  // Scroll reveal
-  const rvEls = $$(".rv");
-  if (rvEls.length && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    }), { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
-    rvEls.forEach((el, i) => { el.style.transitionDelay = (i % 4) * 60 + "ms"; io.observe(el); });
-  } else rvEls.forEach(el => el.classList.add("in"));
-
-  // Card spotlight
-  $$(".card").forEach(c => c.addEventListener("mousemove", e => {
-    const r = c.getBoundingClientRect();
-    c.style.setProperty("--x", (e.clientX - r.left) + "px");
-    c.style.setProperty("--y", (e.clientY - r.top) + "px");
-  }));
 
   // Currency toggle
   const toggleBtns = $$(".toggle button");
@@ -136,7 +128,6 @@
       filterBtns.forEach(x => x.classList.toggle("act", x === b));
       $$("[data-cat]", postGrid).forEach(card => {
         card.hidden = b.dataset.filter !== "all" && card.dataset.cat !== b.dataset.filter;
-        if (!card.hidden) card.classList.add("in");
       });
     }));
   }
@@ -267,10 +258,10 @@
       if (result.ok) {
         form.reset();
         if (pre && field("service")) field("service").value = pre;
-        msg.innerHTML = `<span class="form-ok"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Thank you, ${esc(data.name.split(" ")[0])}! Your enquiry has reached us. We'll reply within 24 hours — or <a href="${waUrl(leadSummary(data))}" target="_blank" rel="noopener">continue on WhatsApp</a> for a faster answer.</span></span>`;
+        msg.innerHTML = `<span class="form-ok"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Thank you, ${esc(data.name.split(" ")[0])}! Your enquiry has reached us. We'll reply within 24 hours, or <a href="${waUrl(leadSummary(data))}" target="_blank" rel="noopener">continue on WhatsApp</a> for a faster answer.</span></span>`;
       } else {
         msg.classList.add("err");
-        msg.innerHTML = `We couldn't send this right now. Your details are kept here — <a href="${waUrl(leadSummary(data))}" target="_blank" rel="noopener">send them on WhatsApp in one tap</a> or <a href="mailto:${CONFIG.email}?subject=${encodeURIComponent("Website enquiry")}&body=${encodeURIComponent(leadSummary(data))}">email us</a>.`;
+        msg.innerHTML = `We couldn't send this right now. Your details are kept here, <a href="${waUrl(leadSummary(data))}" target="_blank" rel="noopener">send them on WhatsApp in one tap</a> or <a href="mailto:${CONFIG.email}?subject=${encodeURIComponent("Website enquiry")}&body=${encodeURIComponent(leadSummary(data))}">email us</a>.`;
       }
     });
   });
@@ -279,58 +270,63 @@
   const T = (en, hi, hn) => ({ en, hi, hn: hn || en });
   const INTENTS = [
     { id: "greet", kw: ["hi", "hello", "hey", "hii", "namaste", "namaskar", "good morning", "good evening", "नमस्ते", "हेलो", "hlo"],
-      reply: T("Hello! How can I help you today? You can ask about **websites, WhatsApp automation, AI chatbots, CRM or pricing** — in English, हिंदी or Hinglish.",
+      reply: T("Hello! How can I help you today? You can ask about **websites, WhatsApp automation, AI chatbots, CRM or pricing**: in English, हिंदी or Hinglish.",
         "नमस्ते! बताइए, मैं आपकी क्या मदद करूँ? आप **वेबसाइट, WhatsApp ऑटोमेशन, AI चैटबॉट, CRM या प्राइसिंग** के बारे में पूछ सकते हैं।",
         "Namaste! Batayiye, main aapki kya madad karun? Aap **website, WhatsApp automation, AI chatbot, CRM ya pricing** ke baare mein pooch sakte hain."),
       qr: ["pricing", "ai", "whatsapp", "quote"] },
     { id: "pricing", kw: ["price", "pricing", "cost", "charges", "charge", "rate", "rates", "package", "packages", "plan", "plans", "budget", "kitna", "kitne", "kitni", "paisa", "paise", "fees", "fee", "quote price", "प्राइस", "कीमत", "कितना", "कितने", "पैकेज", "खर्च", "रेट", "usd", "inr", "rupee", "rupees", "dollar"],
-      reply: T("Our starting packages (fixed quote after a short call):\n• **Launch** — ₹9,999 ($199): 5–7 page website, WhatsApp button, Google Business Profile, basic SEO\n• **UI/UX Design** — ₹11,999 ($249): Figma web/app UI sprint\n• **Growth** — ₹24,999 ($499): website + Zoho/CRM + WhatsApp auto follow-ups + simple AI bot\n• **AI Custom** — ₹44,999 ($999): AI agent trained on your documents, EN + HI\nDomain, hosting and WhatsApp message charges are billed at actual cost.",
-        "हमारे शुरुआती पैकेज (छोटी कॉल के बाद फिक्स्ड कोट):\n• **Launch** — ₹9,999: 5–7 पेज वेबसाइट, WhatsApp बटन, Google Business Profile, बेसिक SEO\n• **UI/UX Design** — ₹11,999: Figma वेबसाइट/ऐप डिज़ाइन\n• **Growth** — ₹24,999: वेबसाइट + Zoho/CRM + WhatsApp फॉलो-अप + AI बॉट\n• **AI Custom** — ₹44,999: आपके डॉक्यूमेंट्स पर ट्रेन AI एजेंट (हिंदी + English)\nडोमेन, होस्टिंग और WhatsApp मैसेज चार्ज असली लागत पर।",
-        "Hamare starting packages (short call ke baad fixed quote):\n• **Launch** — ₹9,999: 5–7 page website, WhatsApp button, Google Business Profile, basic SEO\n• **UI/UX Design** — ₹11,999: Figma website/app design\n• **Growth** — ₹24,999: website + Zoho/CRM + WhatsApp auto follow-up + AI bot\n• **AI Custom** — ₹44,999: aapke documents par trained AI agent\nDomain, hosting aur WhatsApp message charges actual cost par."),
+      reply: T("Our starting packages (fixed quote after a short call):\n• **Launch**: ₹5,000 ($199): 5–7 page website, WhatsApp button, Google Business Profile, basic SEO\n• **UI/UX Design**: ₹11,999 ($249): Figma web/app UI sprint\n• **Growth**: ₹24,999 ($499): website + Zoho/CRM + WhatsApp auto follow-ups + simple AI bot\n• **AI Custom**: ₹44,999 ($999): AI agent trained on your documents, EN + HI\nDomain, hosting and WhatsApp message charges are billed at actual cost.",
+        "हमारे शुरुआती पैकेज (छोटी कॉल के बाद फिक्स्ड कोट):\n• **Launch**: ₹5,000: 5–7 पेज वेबसाइट, WhatsApp बटन, Google Business Profile, बेसिक SEO\n• **UI/UX Design**: ₹11,999: Figma वेबसाइट/ऐप डिज़ाइन\n• **Growth**: ₹24,999: वेबसाइट + Zoho/CRM + WhatsApp फॉलो-अप + AI बॉट\n• **AI Custom**: ₹44,999: आपके डॉक्यूमेंट्स पर ट्रेन AI एजेंट (हिंदी + English)\nडोमेन, होस्टिंग और WhatsApp मैसेज चार्ज असली लागत पर।",
+        "Hamare starting packages (short call ke baad fixed quote):\n• **Launch**: ₹5,000: 5–7 page website, WhatsApp button, Google Business Profile, basic SEO\n• **UI/UX Design**: ₹11,999: Figma website/app design\n• **Growth**: ₹24,999: website + Zoho/CRM + WhatsApp auto follow-up + AI bot\n• **AI Custom**: ₹44,999: aapke documents par trained AI agent\nDomain, hosting aur WhatsApp message charges actual cost par."),
       qr: ["quote", "timeline", "payment", "whatsapp"] },
     { id: "website", kw: ["website", "site", "web", "landing page", "wordpress", "shopify", "ecommerce site", "वेबसाइट", "webpage", "domain", "hosting"],
-      reply: T("We build fast, mobile-first business websites that load on budget phones, show up on Google and make it one tap to call or WhatsApp you.\n• 5–7 pages, copy help included\n• Live in **7–14 working days** after content\n• From **₹9,999 ($199)** — you own the site and domain",
-        "हम तेज़, मोबाइल-फ्रेंडली बिज़नेस वेबसाइट बनाते हैं जो Google पर दिखे और एक टैप में कॉल/WhatsApp हो।\n• 5–7 पेज, कंटेंट में मदद\n• कंटेंट मिलने के बाद **7–14 वर्किंग डे** में लाइव\n• **₹9,999** से — वेबसाइट और डोमेन आपके नाम",
-        "Hum fast, mobile-first business website banate hain jo Google par dikhe aur ek tap mein call/WhatsApp ho.\n• 5–7 pages, content mein help\n• Content milne ke baad **7–14 working days** mein live\n• **₹9,999** se — website aur domain aapke naam"),
+      reply: T("We build fast, mobile-first business websites that load on budget phones, show up on Google and make it one tap to call or WhatsApp you.\n• 5–7 pages, copy help included\n• Live in **7–14 working days** after content\n• From **₹5,000 ($199)**: you own the site and domain",
+        "हम तेज़, मोबाइल-फ्रेंडली बिज़नेस वेबसाइट बनाते हैं जो Google पर दिखे और एक टैप में कॉल/WhatsApp हो।\n• 5–7 पेज, कंटेंट में मदद\n• कंटेंट मिलने के बाद **7–14 वर्किंग डे** में लाइव\n• **₹5,000** से, वेबसाइट और डोमेन आपके नाम",
+        "Hum fast, mobile-first business website banate hain jo Google par dikhe aur ek tap mein call/WhatsApp ho.\n• 5–7 pages, content mein help\n• Content milne ke baad **7–14 working days** mein live\n• **₹5,000** se, website aur domain aapke naam"),
       link: ["/services/website-development/", "Website development"], qr: ["seo", "pricing", "quote"] },
     { id: "whatsapp", kw: ["whatsapp", "whats app", "wa", "api", "broadcast", "bulk", "green tick", "blue tick", "template", "auto reply", "autoreply", "auto-reply", "व्हाट्सएप", "व्हाट्सऐप", "ban", "block"],
-      reply: T("We set up the **official WhatsApp Business API** — not risky bulk-sender tools — so you can:\n• Auto-reply to every website/ad enquiry in under 60 seconds\n• Let your whole team reply from one verified number\n• Send reminders, catalogues and opt-in broadcasts safely\nMeta charges per template message by category; replies inside the customer-service window are generally free.",
+      reply: T("We set up the **official WhatsApp Business API**: not risky bulk-sender tools, so you can:\n• Auto-reply to every website/ad enquiry in under 60 seconds\n• Let your whole team reply from one verified number\n• Send reminders, catalogues and opt-in broadcasts safely\nMeta charges per template message by category; replies inside the customer-service window are generally free.",
         "हम **ऑफिशियल WhatsApp Business API** सेट करते हैं, ताकि:\n• हर वेबसाइट/ऐड इन्क्वायरी को 60 सेकंड में ऑटो-रिप्लाई जाए\n• पूरी टीम एक वेरिफाइड नंबर से जवाब दे\n• रिमाइंडर, कैटलॉग और ब्रॉडकास्ट सुरक्षित तरीके से जाएँ\nMeta टेम्पलेट मैसेज पर कैटेगरी के हिसाब से चार्ज करता है।",
-        "Hum **official WhatsApp Business API** set karte hain — risky bulk sender nahi — taaki:\n• Har website/ad enquiry ko 60 second mein auto-reply jaaye\n• Puri team ek verified number se reply kare\n• Reminders, catalogue aur broadcasts safely jaayein"),
+        "Hum **official WhatsApp Business API** set karte hain, risky bulk sender nahi, taaki:\n• Har website/ad enquiry ko 60 second mein auto-reply jaaye\n• Puri team ek verified number se reply kare\n• Reminders, catalogue aur broadcasts safely jaayein"),
       link: ["/services/whatsapp-business-api/", "WhatsApp Business API"], qr: ["msgcost", "ai", "quote"] },
     { id: "msgcost", kw: ["message cost", "per message", "message charge", "msg charge", "conversation charge", "meta charge", "message ka charge", "मैसेज चार्ज"],
       reply: T("WhatsApp message charges are set by **Meta**, not by us. Template messages are priced per message by category (marketing, utility, authentication) and the customer's country. When a customer messages you first, replies within the service window are generally free. We share Meta's current rate card and an estimate for your volume before you start.",
         "WhatsApp मैसेज चार्ज **Meta** तय करता है। टेम्पलेट मैसेज की कीमत कैटेगरी (मार्केटिंग, यूटिलिटी, ऑथेंटिकेशन) और देश पर निर्भर है। ग्राहक पहले मैसेज करे तो सर्विस विंडो में जवाब आमतौर पर फ्री होते हैं। शुरू करने से पहले हम अनुमान बता देते हैं।"),
       qr: ["whatsapp", "pricing", "quote"] },
-    { id: "ai", kw: ["ai", "a.i", "chatbot", "chat bot", "bot", "automation", "automate", "agent", "gpt", "chatgpt", "openai", "voice", "एआई", "चैटबॉट", "बॉट", "ऑटोमेशन", "automatic"],
-      reply: T("Our AI assistants know your **prices, timings and policies** and reply on WhatsApp or your website — 24/7, in English, Hindi or Hinglish. They:\n• Answer repeated questions\n• Qualify leads (budget, timeline, location)\n• Book slots and send reminders\n• Hand tricky chats to your team with a summary\nThis demo is a small example of that.",
+    { id: "ai", kw: ["ai", "a.i", "chatbot", "chat bot", "bot", "automation", "automate", "agent", "gpt", "chatgpt", "openai", "एआई", "चैटबॉट", "बॉट", "ऑटोमेशन", "automatic"],
+      reply: T("Our AI assistants know your **prices, timings and policies** and reply on WhatsApp or your website, 24/7, in English, Hindi or Hinglish. They:\n• Answer repeated questions\n• Qualify leads (budget, timeline, location)\n• Book slots and send reminders\n• Hand tricky chats to your team with a summary\nThis demo is a small example of that.",
         "हमारे AI असिस्टेंट आपके **प्राइस, टाइमिंग और नियम** जानते हैं और 24/7 WhatsApp या वेबसाइट पर जवाब देते हैं:\n• बार-बार पूछे जाने वाले सवालों के जवाब\n• लीड क्वालिफाई करना (बजट, टाइमलाइन)\n• स्लॉट बुकिंग और रिमाइंडर\n• मुश्किल सवाल आपकी टीम को सौंपना",
         "Hamare AI assistant aapke **prices, timings aur policies** jaante hain aur 24/7 WhatsApp ya website par reply karte hain:\n• Repeat sawalon ke jawab\n• Lead qualify karna (budget, timeline)\n• Slot booking aur reminders\n• Mushkil chats team ko summary ke saath"),
       link: ["/services/ai-automation/", "AI automation"], qr: ["clinic", "realestate", "quote"] },
+    { id: "voicecrm", kw: ["voice crm", "ai voice crm", "ai voice", "voice", "वॉइस", "वॉइस crm"],
+      reply: T("Our **AI Voice CRM** is still **in development**, so it is not on sale yet. It is a CRM you use by speaking, not typing. Message us on WhatsApp and we will tell you when it can be tried.",
+        "हमारा **AI Voice CRM** अभी **बन रहा है**, इसलिए अभी बिक्री में नहीं है। इसे टाइप करके नहीं, बोलकर इस्तेमाल किया जाएगा। WhatsApp पर मैसेज करें, तैयार होने पर हम बता देंगे।",
+        "Hamara **AI Voice CRM** abhi **development mein hai**, isliye abhi sale par nahi hai. Ise type karke nahi, bolkar use karenge. WhatsApp par message kijiye, ready hone par hum bata denge."),
+      qr: ["crm", "ai", "wa"] },
     { id: "crm", kw: ["crm", "zoho", "hubspot", "salesforce", "pipeline", "lead management", "leads manage", "follow up", "follow-up", "followup", "excel", "spreadsheet", "सीआरएम", "फॉलो"],
       reply: T("We set up **Zoho CRM, HubSpot or a simple custom CRM** around how your team actually sells:\n• Website, ad and WhatsApp leads land automatically\n• Every lead gets an owner and a follow-up task\n• A short daily report you'll actually read\nTypical setup: 2–3 weeks including training.",
         "हम **Zoho, HubSpot या कस्टम CRM** आपकी टीम के काम के हिसाब से सेट करते हैं:\n• वेबसाइट, ऐड और WhatsApp लीड अपने-आप सेव\n• हर लीड का मालिक और फॉलो-अप टास्क\n• रोज़ की छोटी रिपोर्ट\nसेटअप: लगभग 2–3 हफ़्ते।",
         "Hum **Zoho, HubSpot ya custom CRM** aapki team ke kaam ke hisaab se set karte hain:\n• Website, ad aur WhatsApp leads automatic save\n• Har lead ka owner aur follow-up task\n• Roz ki chhoti report"),
       link: ["/services/crm-setup/", "CRM setup"], qr: ["coaching", "pricing", "quote"] },
     { id: "seo", kw: ["seo", "google", "ranking", "rank", "maps", "google maps", "business profile", "gmb", "gbp", "near me", "search", "reviews", "गूगल", "रैंक"],
-      reply: T("For local customers, we set up your **Google Business Profile** completely, fix on-page SEO and schema, and switch on a WhatsApp review request after each sale or visit. Ranking usually takes a few months — we never buy fake reviews or links.",
+      reply: T("For local customers, we set up your **Google Business Profile** completely, fix on-page SEO and schema, and switch on a WhatsApp review request after each sale or visit. Ranking usually takes a few months. We never buy fake reviews or links.",
         "लोकल ग्राहकों के लिए हम आपका **Google Business Profile** पूरा सेट करते हैं, वेबसाइट SEO ठीक करते हैं और हर विज़िट के बाद WhatsApp पर रिव्यू रिक्वेस्ट भेजते हैं। रैंकिंग में आमतौर पर कुछ महीने लगते हैं।"),
       link: ["/services/seo-google-business-profile/", "SEO & Google Business Profile"], qr: ["website", "pricing", "quote"] },
     { id: "clinic", ind: "Clinic / Hospital", kw: ["clinic", "doctor", "hospital", "dental", "dentist", "patient", "opd", "appointment", "physio", "diagnostic", "pathology", "skin", "eye", "क्लिनिक", "डॉक्टर", "अस्पताल", "मरीज़", "मरीज", "अपॉइंटमेंट"],
-      reply: T("**Clinic flow example:**\n1. Patient messages at 11 PM: “Need dental checkup tomorrow”\n2. Bot replies in seconds with free slots for each doctor\n3. Patient taps a slot → saved in CRM, reminder sent 2 hours before\n4. After the visit: thank-you + Google review link\nNo medical advice — those questions go to your staff.",
+      reply: T("**Clinic flow example:**\n1. Patient messages at 11 PM: “Need dental checkup tomorrow”\n2. Bot replies in seconds with free slots for each doctor\n3. Patient taps a slot → saved in CRM, reminder sent 2 hours before\n4. After the visit: thank-you + Google review link\nNo medical advice. Those questions go to your staff.",
         "**क्लिनिक फ्लो:**\n1. मरीज़ रात 11 बजे WhatsApp करता है\n2. बॉट कुछ सेकंड में डॉक्टर के खाली स्लॉट भेजता है\n3. स्लॉट चुनते ही CRM में सेव, विज़िट से 2 घंटे पहले रिमाइंडर\n4. विज़िट के बाद धन्यवाद + Google रिव्यू लिंक",
         "**Clinic flow example:**\n1. Patient raat 11 baje WhatsApp karta hai\n2. Bot kuch second mein doctor ke free slots bhejta hai\n3. Slot choose karte hi CRM mein save, visit se 2 ghante pehle reminder\n4. Visit ke baad thank-you + Google review link"),
-      link: ["/case-studies/dental-clinic-whatsapp-booking/", "Dental clinic case study"], qr: ["pricing", "timeline", "quote"] },
+      link: ["/case-studies/dental-clinic-whatsapp-booking/", "Dental clinic sample project"], qr: ["pricing", "timeline", "quote"] },
     { id: "coaching", ind: "Coaching / Education", kw: ["coaching", "institute", "student", "students", "admission", "admissions", "course", "batch", "jee", "neet", "upsc", "school", "college", "academy", "tuition", "कोचिंग", "एडमिशन", "छात्र"],
       reply: T("**Coaching institute flow:**\n1. Student/parent enquires → brochure, fees and batch timings on WhatsApp in seconds\n2. Lead tagged by exam, class and branch in the CRM\n3. Counsellor gets a same-day call-back task\n4. Demo-class reminders and fee-instalment reminders run automatically",
         "**कोचिंग फ्लो:**\n1. इन्क्वायरी आते ही WhatsApp पर ब्रोशर, फीस और बैच टाइमिंग\n2. CRM में परीक्षा, क्लास और ब्रांच के हिसाब से टैग\n3. काउंसलर को उसी दिन कॉल-बैक टास्क\n4. डेमो क्लास और फीस रिमाइंडर ऑटोमैटिक",
         "**Coaching flow:**\n1. Enquiry aate hi WhatsApp par brochure, fees aur batch timings\n2. CRM mein exam, class aur branch ke hisaab se tag\n3. Counsellor ko same-day call-back task\n4. Demo class aur fee reminders automatic"),
-      link: ["/case-studies/coaching-admission-crm/", "Coaching admission CRM case study"], qr: ["crm", "pricing", "quote"] },
+      link: ["/case-studies/coaching-admission-crm/", "Coaching admission CRM sample project"], qr: ["crm", "pricing", "quote"] },
     { id: "realestate", ind: "Real estate", kw: ["real estate", "realestate", "property", "properties", "flat", "flats", "plot", "plots", "bhk", "builder", "developer", "broker", "site visit", "apartment", "villa", "प्रॉपर्टी", "फ्लैट", "प्लॉट"],
       reply: T("**Real estate flow:**\n1. Buyer clicks your ad → brochure, floor plan and price range on WhatsApp within a minute\n2. Three quick buttons: configuration, budget, timeline\n3. Qualified buyers book a weekend site visit on your rep's calendar\n4. Location pin + reminder on visit day",
         "**रियल एस्टेट फ्लो:**\n1. ऐड क्लिक करते ही WhatsApp पर ब्रोशर, फ्लोर प्लान और प्राइस\n2. तीन बटन: कॉन्फ़िगरेशन, बजट, टाइमलाइन\n3. सही खरीदार वीकेंड साइट विज़िट बुक करते हैं\n4. विज़िट के दिन लोकेशन पिन + रिमाइंडर",
         "**Real estate flow:**\n1. Ad click karte hi WhatsApp par brochure, floor plan aur price\n2. Teen buttons: configuration, budget, timeline\n3. Serious buyers weekend site visit book karte hain\n4. Visit ke din location pin + reminder"),
-      link: ["/case-studies/real-estate-site-visit-bot/", "Real estate case study"], qr: ["crm", "pricing", "quote"] },
+      link: ["/case-studies/real-estate-site-visit-bot/", "Real estate sample project"], qr: ["crm", "pricing", "quote"] },
     { id: "ca", ind: "CA / Tax firm", kw: ["ca", "c.a", "chartered", "accountant", "tax", "gst", "itr", "audit", "tds", "roc", "accounting", "bookkeeping", "सीए", "टैक्स", "जीएसटी"],
       reply: T("**CA firm flow:**\n1. Service-wise document checklists (ITR, GST, ROC) sent automatically on WhatsApp\n2. Reminders before each filing cycle\n3. Pending-document tracker in a simple client CRM\n4. Consultation booking form on your website",
         "**CA फर्म फ्लो:**\n1. ITR, GST, ROC के डॉक्यूमेंट चेकलिस्ट WhatsApp पर ऑटोमैटिक\n2. हर फाइलिंग से पहले रिमाइंडर\n3. CRM में पेंडिंग डॉक्यूमेंट ट्रैकर\n4. वेबसाइट पर कंसल्टेशन बुकिंग"),
@@ -338,7 +334,7 @@
     { id: "ecom", ind: "E-commerce / D2C", kw: ["ecommerce", "e-commerce", "online store", "shop", "store", "d2c", "cod", "cart", "order", "orders", "products", "dukaan", "दुकान", "ऑनलाइन स्टोर"],
       reply: T("**Online store flow:**\n• COD orders confirmed on WhatsApp with one tap before dispatch\n• Missing address details collected early\n• One polite cart-recovery reminder (opt-in)\n• Customers get order status by typing their order number",
         "**ऑनलाइन स्टोर फ्लो:**\n• COD ऑर्डर डिस्पैच से पहले WhatsApp पर एक टैप में कन्फर्म\n• अधूरा पता पहले ही पूछ लिया जाता है\n• कार्ट रिकवरी रिमाइंडर\n• ऑर्डर नंबर भेजकर स्टेटस"),
-      link: ["/case-studies/d2c-store-cod-confirmation/", "D2C store case study"], qr: ["website", "pricing", "quote"] },
+      link: ["/case-studies/d2c-store-cod-confirmation/", "D2C store sample project"], qr: ["website", "pricing", "quote"] },
     { id: "restaurant", ind: "Restaurant / Café", kw: ["restaurant", "cafe", "café", "hotel", "food", "menu", "table booking", "रेस्टोरेंट", "होटल", "कैफे"],
       reply: T("For restaurants and cafés we build fast menu websites, WhatsApp table bookings and order confirmations, and an automatic Google review request after each visit.",
         "रेस्टोरेंट और कैफे के लिए: तेज़ मेनू वेबसाइट, WhatsApp टेबल बुकिंग, ऑर्डर कन्फर्मेशन और हर विज़िट के बाद Google रिव्यू रिक्वेस्ट।"),
@@ -358,22 +354,22 @@
         "**सब कुछ आपका।** फाइनल पेमेंट के बाद वेबसाइट, कोड, डोमेन और सारा डेटा आपके बिज़नेस का।"),
       qr: ["payment", "support", "quote"] },
     { id: "support", kw: ["support", "maintenance", "amc", "update", "updates", "backup", "after launch", "help later", "सपोर्ट", "मेंटेनेंस"],
-      reply: T("Every plan includes free support after launch (1–2 months). After that, optional **monthly care plans** cover updates, backups, security checks and small edits — you just send us a WhatsApp.",
-        "हर प्लान में लॉन्च के बाद 1–2 महीने फ्री सपोर्ट। उसके बाद वैकल्पिक **मंथली केयर प्लान** — अपडेट, बैकअप, सिक्योरिटी और छोटे बदलाव।"),
+      reply: T("Every plan includes free support after launch (1–2 months). After that, optional **monthly care plans** cover updates, backups, security checks and small edits. You just send us a WhatsApp.",
+        "हर प्लान में लॉन्च के बाद 1–2 महीने फ्री सपोर्ट। उसके बाद वैकल्पिक **मंथली केयर प्लान**: अपडेट, बैकअप, सिक्योरिटी और छोटे बदलाव।"),
       qr: ["pricing", "quote"] },
     { id: "zoho", kw: ["zoho", "zoho one", "zoho books", "zoho desk", "zoho creator", "zoho flow", "zoho projects", "zoho people", "zoho mail", "zoho campaigns", "zoho inventory", "deluge", "ज़ोहो", "जोहो"],
       reply: T("Our **Zoho All-Apps Team** implements the complete Zoho One suite:\n• **Zoho CRM & Bigin** (pipelines, blueprints, WhatsApp capture)\n• **Zoho Books & Inventory** (multi-currency & GST/VAT invoicing)\n• **Zoho Desk & SalesIQ** (support tickets & live chat)\n• **Zoho Creator, Flow, Projects, People & Mail** + custom Deluge scripts",
         "हमारी **Zoho All-Apps टीम** पूरा Zoho One सूट सेट करती है:\n• **Zoho CRM व Bigin** (पाइपलाइन व WhatsApp कैप्चर)\n• **Zoho Books व Inventory** (GST/मल्टी-करेंसी बिलिंग)\n• **Zoho Desk, Creator, Flow, Projects, People व Mail**",
-        "Hamari **Zoho All-Apps team** poora Zoho One suite set karti hai — **Zoho CRM, Books, Desk, Creator, Flow, Projects, People aur Mail** + Deluge scripts aur WhatsApp sync."),
+        "Hamari **Zoho All-Apps team** poora Zoho One suite set karti hai, **Zoho CRM, Books, Desk, Creator, Flow, Projects, People aur Mail** + Deluge scripts aur WhatsApp sync."),
       link: ["/services/zoho-all-apps/", "Zoho One & All Apps"], qr: ["crm", "pricing", "quote"] },
     { id: "design", kw: ["design", "designer", "ui", "ux", "ui/ux", "figma", "logo", "brand", "branding", "redesign", "team", "teams", "डिज़ाइन", "डिजाइन", "टीम"],
-      reply: T("Yes — we have **dedicated specialist teams** under one roof:\n• **UI/UX & Brand Design Team** (Figma interfaces, SaaS dashboards, brand identity)\n• **Web & Full-Stack Team** (Next.js, WordPress, Shopify)\n• **Zoho All-Apps & CRM Team**\n• **AI & WhatsApp Automation Team**",
-        "हाँ — हमारे पास अलग-अलग **स्पेशलिस्ट टीमें** हैं:\n• **UI/UX और ब्रांड डिज़ाइन टीम** (Figma, वेबसाइट और डैशबोर्ड)\n• **वेबसाइट और फुल-स्टैक डेवलपमेंट टीम**\n• **Zoho All-Apps व CRM टीम**\n• **AI व WhatsApp ऑटोमेशन टीम**",
-        "Haan — hamare paas dedicated specialist teams hain: **UI/UX & Brand Design, Website Development, Zoho All-Apps & CRM, aur AI + WhatsApp Automation**."),
+      reply: T("Yes. We have **dedicated specialist teams** under one roof:\n• **UI/UX & Brand Design Team** (Figma interfaces, SaaS dashboards, brand identity)\n• **Web & Full-Stack Team** (Next.js, WordPress, Shopify)\n• **Zoho All-Apps & CRM Team**\n• **AI & WhatsApp Automation Team**",
+        "हाँ, हमारे पास अलग-अलग **स्पेशलिस्ट टीमें** हैं:\n• **UI/UX और ब्रांड डिज़ाइन टीम** (Figma, वेबसाइट और डैशबोर्ड)\n• **वेबसाइट और फुल-स्टैक डेवलपमेंट टीम**\n• **Zoho All-Apps व CRM टीम**\n• **AI व WhatsApp ऑटोमेशन टीम**",
+        "Haan, hamare paas dedicated specialist teams hain: **UI/UX & Brand Design, Website Development, Zoho All-Apps & CRM, aur AI + WhatsApp Automation**."),
       link: ["/services/ui-ux-design/", "UI/UX & Brand Design"], qr: ["website", "zoho", "quote"] },
     { id: "intl", kw: ["usa", "us client", "uk", "uae", "dubai", "abroad", "international", "outside india", "foreign", "europe", "canada", "australia", "singapore", "qatar", "saudi", "global", "worldwide", "nri", "विदेश"],
-      reply: T("Yes — we serve clients **worldwide** across India, UAE, Saudi Arabia, UK, Europe, US, Canada, Singapore and Australia over video calls, email and WhatsApp, with quotes in **USD, INR, AED, GBP or EUR**.",
-        "हाँ — हम **भारत, UAE, सऊदी, UK, यूरोप, US, कनाडा, सिंगापुर और ऑस्ट्रेलिया** के क्लाइंट्स के साथ काम करते हैं और USD, INR, AED, GBP व EUR में कोट देते हैं।"),
+      reply: T("Yes. We serve clients **worldwide** across India, UAE, Saudi Arabia, UK, Europe, US, Canada, Singapore and Australia over video calls, email and WhatsApp, with quotes in **USD, INR, AED, GBP or EUR**.",
+        "हाँ, हम **भारत, UAE, सऊदी, UK, यूरोप, US, कनाडा, सिंगापुर और ऑस्ट्रेलिया** के क्लाइंट्स के साथ काम करते हैं और USD, INR, AED, GBP व EUR में कोट देते हैं।"),
       qr: ["design", "zoho", "pricing", "quote"] },
     { id: "where", kw: ["where", "location", "located", "address", "office", "kahan", "kaha", "assam", "guwahati", "hours", "timing", "timings", "open", "कहाँ", "पता", "ऑफिस", "असम"],
       reply: T("We're based in **Assam, India**, working with businesses across Northeast India, pan-India and abroad.\nHours: **Mon–Sat, 10 AM – 7 PM IST**.\nWhatsApp/Call: +91 93959 71997",
@@ -394,9 +390,9 @@
         "मैं एक **डेमो असिस्टेंट** हूँ जो आपके ब्राउज़र में चल रहा है। आपके बिज़नेस का लाइव वर्ज़न आपकी प्राइस लिस्ट और FAQ पर ट्रेन होगा और WhatsApp व CRM से जुड़ा होगा।"),
       qr: ["ai", "quote"] },
     { id: "thanks", kw: ["thanks", "thank you", "thank", "ty", "ok thanks", "great", "nice", "awesome", "shukriya", "dhanyawad", "धन्यवाद", "शुक्रिया", "bye", "goodbye"],
-      reply: T("You're welcome! If you'd like a proposal, tap **Get a quote** and I'll collect a few details — it takes 30 seconds.",
-        "आपका स्वागत है! प्रपोज़ल चाहिए तो **कोट पाएं** पर टैप करें — सिर्फ़ 30 सेकंड लगेंगे।",
-        "Welcome! Proposal chahiye to **Get a quote** par tap kijiye — sirf 30 second lagenge."),
+      reply: T("You're welcome! If you'd like a proposal, tap **Get a quote** and I'll collect a few details, it takes 30 seconds.",
+        "आपका स्वागत है! प्रपोज़ल चाहिए तो **कोट पाएं** पर टैप करें, सिर्फ़ 30 सेकंड लगेंगे।",
+        "Welcome! Proposal chahiye to **Get a quote** par tap kijiye, sirf 30 second lagenge."),
       qr: ["quote", "wa"] },
     { id: "quote", lead: true, kw: ["quote", "quotation", "proposal", "get started", "start", "interested", "i want", "need a", "i need", "hire", "book", "sign up", "chahiye", "chaiye", "banwana", "banwani", "karwana", "lena hai", "चाहिए", "बनवाना", "कोटेशन", "शुरू"],
       reply: T("", "") }
@@ -409,12 +405,12 @@
   const MAIN_CHIPS = ["pricing", "zoho", "design", "clinic", "whatsapp", "ai", "quote"];
 
   const FALLBACK = T(
-    "I'm not sure I got that. In a live setup I'd answer from your own FAQs and price list. Try one of these — or tap **Get a quote** and our team will reply personally.",
+    "I'm not sure I got that. In a live setup I'd answer from your own FAQs and price list. Try one of these, or tap **Get a quote** and our team will reply personally.",
     "माफ़ कीजिए, यह मैं ठीक से नहीं समझ पाया। लाइव सिस्टम में मैं आपके FAQ और प्राइस लिस्ट से जवाब देता। नीचे से कोई विषय चुनें या **कोट पाएं** दबाएँ।",
     "Sorry, yeh main theek se samajh nahi paaya. Live system mein main aapke FAQ aur price list se jawab deta. Neeche se koi topic chuniye ya **Get a quote** dabaiye."
   );
   const LEAD = {
-    name: T("Great — let's get you a quote. What's your **name**?", "बढ़िया — आपका कोट तैयार करते हैं। आपका **नाम** क्या है?", "Badhiya — aapka quote ready karte hain. Aapka **naam** kya hai?"),
+    name: T("Great, let's get you a quote. What's your **name**?", "बढ़िया, आपका कोट तैयार करते हैं। आपका **नाम** क्या है?", "Badhiya, aapka quote ready karte hain. Aapka **naam** kya hai?"),
     biz: T("Thanks, {name}! What kind of **business** do you run?", "धन्यवाद, {name}! आपका **बिज़नेस** किस तरह का है?", "Thanks, {name}! Aapka **business** kis type ka hai?"),
     need: T("What would you like help with?", "आपको किस चीज़ में मदद चाहिए?", "Aapko kis cheez mein help chahiye?"),
     phone: T("Last step: your **WhatsApp number** so our team can send the proposal.", "आख़िरी स्टेप: आपका **WhatsApp नंबर**, ताकि टीम प्रपोज़ल भेज सके।", "Last step: aapka **WhatsApp number**, taaki team proposal bhej sake."),
@@ -522,7 +518,7 @@
         t.innerHTML = "<span></span><span></span><span></span>";
         log.appendChild(t); scroll();
         if (status) status.textContent = mode === "hi" ? "टाइप कर रहा है…" : "typing…";
-        setTimeout(() => { t.remove(); if (status) status.textContent = mode === "hi" ? "ऑनलाइन · तुरंत जवाब" : "Online · replies instantly"; res(); }, ms);
+        setTimeout(() => { t.remove(); if (status) status.textContent = mode === "hi" ? "ऑनलाइन · तुरंत जवाब" : "Demo, replies instantly"; res(); }, ms);
       });
     }
     async function botSay(text, style, extraHTML) {
@@ -596,10 +592,10 @@
       if (it.ind) ctx.industry = it.ind;
       if (it.lead) { await startLead(style); return; }
       let extra = "";
-      if (it.link) extra = `<p><a class="msg-link" href="${it.link[0]}">${style === "hi" ? "और जानें" : "Learn more"}: ${esc(it.link[1])} →</a></p>`;
+      if (it.link) extra = `<p><a class="msg-link" href="${it.link[0]}">${style === "hi" ? "और जानें" : "Learn more"}: ${esc(it.link[1])}</a></p>`;
       let text2 = pick(it.reply, style);
       if (it.id === "pricing" && ctx.industry) {
-        text2 += style === "hi" ? `\n\n${ctx.industry} के लिए ज़्यादातर क्लाइंट **Growth** प्लान से शुरू करते हैं।` : style === "hn" ? `\n\n${ctx.industry} ke liye zyada clients **Growth** plan se shuru karte hain.` : `\n\nFor ${ctx.industry.toLowerCase()} businesses, most clients start with the **Growth** plan.`;
+        text2 += style === "hi" ? `\n\n${ctx.industry} के लिए आमतौर पर **Growth** प्लान सही रहता है।` : style === "hn" ? `\n\n${ctx.industry} ke liye **Growth** plan aam taur par sahi rehta hai.` : `\n\nFor ${ctx.industry.toLowerCase()} businesses, most clients start with the **Growth** plan.`;
       }
       await botSay(text2, style, extra);
       if (it.qr) addQR(it.qr, style);
@@ -621,8 +617,8 @@
       langBtns.forEach(b => b.classList.toggle("act", b.dataset.lang === mode));
       log.innerHTML = `<div class="day-tag">${mode === "hi" ? "आज" : "Today"}</div>`;
       addBot(fmt(mode === "hi"
-        ? "नमस्ते! मैं Webkosh का डेमो AI असिस्टेंट हूँ। प्राइसिंग, WhatsApp ऑटोमेशन, AI चैटबॉट या CRM के बारे में पूछें — हिंदी, English या Hinglish में।"
-        : "Hi! I'm Webkosh's demo AI assistant. Ask me about **pricing, WhatsApp automation, AI chatbots or CRM** — in English, हिंदी or Hinglish. Or pick an industry demo below."));
+        ? "नमस्ते! मैं Webkosh का डेमो AI असिस्टेंट हूँ। प्राइसिंग, WhatsApp ऑटोमेशन, AI चैटबॉट या CRM के बारे में पूछें, हिंदी, English या Hinglish में।"
+        : "Hi! I'm Webkosh's demo AI assistant. Ask me about **pricing, WhatsApp automation, AI chatbots or CRM** in English, हिंदी or Hinglish. Or pick an industry demo below."));
       renderChips();
     }
 

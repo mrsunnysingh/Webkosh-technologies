@@ -10,14 +10,13 @@ from data_posts import POSTS
 from icons import icon
 
 SITE = "https://www.webkoshtechnologies.com"
-BUILD_DATE = "2026-12-20"
+BUILD_DATE = "2026-12-28"
 PUBLISHED_DATE = "2026-12-09"
-ASSET_V = "20261210"
+ASSET_V = "20261228g"
 WHATSAPP = "919395971997"
 EMAIL = "info@webkoshtechnologies.com"
-ORG_DESC = ("Full-service tech & design studio in Assam, India with specialist teams for UI/UX & web design, "
-            "website development, Zoho One & all Zoho apps implementation, HubSpot/custom CRMs, official WhatsApp "
-            "Business API workflows and bilingual (English + Hindi) AI automation for clients worldwide.")
+ORG_DESC = ("Technology company in Assam, India. Builds business websites, sets up Zoho, HubSpot and custom CRMs, official "
+            "WhatsApp Business API and English + Hindi chat assistants, and designs in Figma, for clients in India and abroad.")
 SOCIAL = [
     ("LinkedIn", "https://www.linkedin.com/company/webkoshtechnologies", "linkedin"),
     ("Instagram", "https://www.instagram.com/webkoshtech/", "instagram"),
@@ -29,7 +28,7 @@ FORM_SERVICES = ["Website Development", "UI/UX & Brand Design", "Zoho One / All 
                  "AI Automation / AI Chatbot", "WhatsApp Business API", "CRM Setup (HubSpot / Custom)",
                  "SEO & Global Search Presence", "Website + CRM + WhatsApp (Growth)", "Not sure yet"]
 PLANS = [
-    ("Launch", "For businesses getting online properly", "₹9,999", "$199",
+    ("Launch", "For businesses getting online properly", "₹5,000", "$199",
      ["Modern 5–7 page website", "Mobile-first, fast loading", "WhatsApp button & enquiry form", "Google Business Profile setup",
       "Basic SEO setup", "1 month free support"], "Start with Launch", False),
     ("Growth", "Website + CRM + automation", "₹24,999", "$499",
@@ -60,184 +59,322 @@ def esc(s):
     return escape(s, quote=True)
 
 
-def plans_html(g):
+def plans_html(g, heading="Starting prices, in writing", full=False):
     out = []
     for name, for_, inr, usd, items, cta, hot in PLANS:
         lis = "".join(f"<li>{esc(i)}</li>" for i in items)
         btn = "btn-p" if hot else "btn-g"
-        out.append(f'''<div class="plan{' hot' if hot else ''} rv"><h3>{name}</h3><p class="for">{for_}</p>
+        out.append(f'''<div class="plan{' hot' if hot else ''}"><h3>{name}</h3><p class="for">{for_}</p>
  <div class="price" data-inr="{inr}" data-usd="{usd}">{inr}<small> onwards</small></div>
  <ul>{lis}</ul><a href="/contact/?plan={name.replace(' ', '%20')}" class="btn {btn}">{cta}</a></div>''')
+    head = "" if full else f'<div class="head"><h2>{heading}</h2><p>After a short call you get a fixed quote for exactly what you need, before any work starts.</p></div>'
     return f'''<section id="pricing">
  <div class="wrap">
-  <div class="head rv"><span class="eyebrow">Pricing</span><h2>Starting prices, <span class="grad">in writing.</span></h2><p>These are starting points. After a short call, we send a fixed quote for exactly what you need.</p></div>
-  <div class="toggle rv" role="group" aria-label="Currency"><button type="button" class="act" data-cur="inr" aria-pressed="true">₹ INR</button><button type="button" data-cur="usd" aria-pressed="false">$ USD</button></div>
+  <div class="price-top">{head}
+  <div class="toggle" role="group" aria-label="Currency"><button type="button" class="act" data-cur="inr" aria-pressed="true">₹ INR</button><button type="button" data-cur="usd" aria-pressed="false">$ USD</button></div></div>
   <div class="plans">{"".join(out)}</div>
-  <p class="note rv">Monthly care plans available. Outside costs like domain, hosting, paid APIs and WhatsApp message charges are billed at actual cost, and we tell you about them before you pay anything.</p>
+  <p class="note">Domain, hosting, paid APIs and WhatsApp message charges are billed at actual cost, and we tell you about them before you pay anything.</p>
  </div>
 </section>'''
-
-
-def svc_cards(g, big_first=True):
-    out = []
-    for i, s in enumerate(SERVICES):
-        big = " big" if (i == 0 and big_first) else ""
-        out.append(f'''<a href="/services/{s["slug"]}/" class="card{big} rv"><span class="num">0{i + 1}</span>
- <div class="icon">{icon(s["icon"], 24)}</div><h3>{esc(s["name"])}</h3><p>{esc(s["lead"])}</p>
- {g["tags"](s["stack"][:5])}<span class="read-more">Explore {esc(s["name"])} {icon("arrow", 16)}</span></a>''')
-    out.append(f'''<a href="/contact/" class="card rv"><span class="num">0{len(SERVICES) + 1}</span>
- <div class="icon">{icon("wrench", 24)}</div><h3>Care &amp; Maintenance</h3><p>Updates, backups, security checks and small edits every month. You send us a message, we fix it.</p>
- {g["tags"](["AMC plans", "Priority support", "Backups"])}<span class="read-more">Ask about care plans {icon("arrow", 16)}</span></a>''')
-    return "".join(out)
 
 
 def ind_tiles():
     tiles = "".join(
-        f'<a href="/industries/{s["slug"]}/" class="ind-t">{icon(s["icon"], 22)}<b>{esc(s["name"])}</b><span>{esc(s["short"])}</span><small>View solution {icon("arrow", 14)}</small></a>'
+        f'<a href="/industries/{s["slug"]}/" class="ind-t"><b>{esc(s["name"])}</b><span>{esc(s["short"])}</span></a>'
         for s in INDUSTRIES)
-    more = [("utensils", "Restaurants & Cafés", "Digital menus, table orders, review automation"),
-            ("cart", "D2C & E-commerce", "Online stores, COD confirmation, cart recovery"),
-            ("school", "Schools", "Admission portals, parent WhatsApp updates"),
-            ("factory", "Manufacturers & Traders", "Product catalogues, dealer & B2B enquiry CRM")]
-    tiles += "".join(f'<div class="ind-t muted">{icon(ic, 22)}<b>{esc(n)}</b><span>{esc(t)}</span></div>' for ic, n, t in more)
-    return f'<div class="ind rv">{tiles}</div>'
+    return (f'<div class="ind">{tiles}</div>'
+            '<p class="note">We also build for restaurants, online stores, schools, manufacturers and traders. '
+            '<a href="/contact/">Tell us how your enquiries come in.</a></p>')
 
 
 # ---------- HOME ----------
+REGISTER = [
+    ("9:12 PM", "Fee and batch details for NEET 2027", "Instagram ad", "Replied in 9 sec",
+     "NEET 2027 batch ki fees kitni hai?",
+     "Namaste! NEET 2027 ka brochure aur fee structure yeh raha. Kya counsellor aapko kal call karein?",
+     "Brochure sent", "Counsellor call, 11 AM"),
+    ("10:40 PM", "Dental checkup tomorrow evening", "Website form", "Replied in 14 sec",
+     "Hi, I need a dental checkup tomorrow evening.",
+     "Hello! Two slots are free tomorrow: 5:30 PM and 6:15 PM. Which one suits you?",
+     "Slot booked, 5:30 PM", "Reminder, 3:30 PM"),
+    ("11:25 PM", "Price of a 3BHK, budget ₹80 lakh", "WhatsApp", "Replied in 11 sec",
+     "Price of 3BHK?",
+     "3BHK homes start at ₹74 lakh. Here is the floor plan. Would Saturday 11 AM work for a visit?",
+     "Budget and flat type noted", "Site visit, Sat 11 AM"),
+    ("12:08 AM", "Documents needed for ITR filing", "Website chat", "Replied in 8 sec",
+     "What documents do you need for ITR?",
+     "Please keep your PAN, Form 16, bank statements and investment proofs ready. Shall I send the full checklist?",
+     "ITR filing enquiry", "Document follow-up, Friday"),
+]
+
+
+def register_html():
+    rows = []
+    for i, (t, ask, src, rep, u, b, saved, nxt) in enumerate(REGISTER):
+        rows.append(f'''<details name="register"{" open" if i == 1 else ""}>
+ <summary><time>{t}</time><span class="r-ask">{ask}<small>{src}</small></span><span class="r-ok">{rep}</span></summary>
+ <div class="r-body"><p class="r-u">{u}</p><p class="r-b">{b}</p>
+ <dl><div><dt>Saved in CRM</dt><dd>{saved}</dd></div><div><dt>Next step</dt><dd>{nxt}</dd></div></dl></div>
+</details>''')
+    return f'''<div class="register" aria-label="Example of an enquiry register">
+ <div class="r-head"><b>Enquiry register</b><span>Example of one evening, after closing time</span></div>
+ {"".join(rows)}
+ <p class="r-foot">Open an entry to see the reply.</p>
+</div>'''
+
+
+def founder_photo(cls="photo"):
+    # Shown only when a real photo is saved as assets/sanjay.jpg
+    if os.path.exists(os.path.join(ROOT_DIR, "assets", "sanjay.jpg")):
+        return f'<img class="{cls}" src="/assets/sanjay.jpg" alt="Sanjay Kumar Singh, founder of Webkosh Technologies" width="480" height="560" loading="lazy" />'
+    return ""
+
+
+def rate_card():
+    order = ["website-development", "whatsapp-business-api", "zoho-all-apps", "crm-setup", "ai-automation", "ui-ux-design", "seo-google-business-profile"]
+    about = {
+        "website-development": "A 5 to 7 page site that opens fast on a phone, with call and WhatsApp buttons.",
+        "whatsapp-business-api": "Automatic replies, reminders and one shared number for your whole staff.",
+        "zoho-all-apps": "CRM, Books, Desk, Creator and the rest, set up and connected.",
+        "crm-setup": "Zoho, HubSpot or a small custom CRM, so leads stop living in Excel.",
+        "ai-automation": "An assistant that answers common questions in English and Hindi.",
+        "ui-ux-design": "Website, app and logo design in Figma.",
+        "seo-google-business-profile": "Google Maps listing, page titles and the basics Google needs.",
+    }
+    rows = "".join(f'<li><a href="/services/{x}/"><b>{esc(SVC[x]["name"])}</b><span>{about[x]}</span><em>from {SVC[x]["price"][0]}</em></a></li>' for x in order)
+    return f'<ul class="rate">{rows}</ul>'
+
+
+# Sample website designs made by Webkosh; the businesses are invented
+SAMPLES = [("tea", "Tea shop", "Dikhow Tea"), ("clinic", "Clinic", "Luit Dental"),
+           ("coaching", "Coaching", "Agni Classes"), ("stay", "Homestay", "Bokul Homestay")]
+
+
+def showcase_html():
+    tabs = "".join(f'<button type="button" data-sample="{k}" data-name="{n}" aria-pressed="{"true" if i == 0 else "false"}">{t}</button>' for i, (k, t, n) in enumerate(SAMPLES))
+    k, t, n = SAMPLES[0]
+    return f'''<div class="showcase" data-showcase>
+ <div class="sc-tabs" role="group" aria-label="Choose a type of business"><span>Show me one for a</span>{tabs}</div>
+ <div class="sc-stage">
+  <img class="sc-desk" src="/assets/samples/{k}.webp" width="1200" height="760" alt="Sample website design for {n}, on a computer" fetchpriority="high" />
+  <img class="sc-phone" src="/assets/samples/{k}-m.webp" width="390" height="760" alt="Sample website design for {n}, on a phone" />
+ </div>
+ <p class="sc-note">Sample designs we made. The businesses are not real, yours will be.</p>
+</div>'''
+
+
+def samples_grid(heading="Designs we made to show the range"):
+    items = "".join(f'<figure><img src="/assets/samples/{k}.webp" width="1200" height="760" loading="lazy" alt="Sample website design for {n}" /><figcaption>{t}</figcaption></figure>' for k, t, n in SAMPLES)
+    return f'''<section class="tight"><div class="wrap"><div class="head"><h2>{heading}</h2><p>These are sample designs for invented businesses. Yours starts from your own colours, photos and customers.</p></div><div class="samples">{items}</div></div></section>'''
+
+
+def voice_crm(g):
+    # Upcoming product: keep the status visible until it launches
+    heights = [18, 34, 58, 92, 64, 120, 150, 96, 138, 72, 108, 60, 84, 44, 66, 30, 48, 22]
+    bars = "".join(f'<rect x="{i * 20}" y="{80 - h / 2:g}" width="10" height="{h}" rx="5"/>' for i, h in enumerate(heights))
+    link = g["wa_link"]("Hi Webkosh, please tell me when the AI Voice CRM is ready.")
+    return f'''<section id="voice-crm" class="voice">
+ <div class="wrap voice-grid">
+  <div>
+   <p class="status">In development</p>
+   <h2>AI Voice CRM</h2>
+   <p class="lead">We are building our own CRM that you use by speaking, not typing. It is not ready to buy yet. Leave your name and we will message you when it can be tried.</p>
+   <div class="cta-row"><a href="{link}" target="_blank" rel="noopener" class="btn btn-dark">{icon("whatsapp", 20)} Tell me when it is ready</a></div>
+  </div>
+  <svg class="wave" viewBox="0 0 350 160" aria-hidden="true">{bars}</svg>
+ </div>
+</section>'''
+
+
 def build_home(g):
-    flow = [("globe", "Someone enquires", "A visitor fills your website form at 11:40 PM"),
-            ("bot", "AI reads it", "Understands what they need and marks how serious the lead is"),
-            ("database", "CRM updated", "Contact saved, follow-up task set for your team"),
-            ("whatsapp", "WhatsApp reply", "The customer gets a personal reply in under a minute")]
-    flow_html = "".join(f'<div class="node"><div class="ic">{icon(i, 18)}</div><h3>{t}</h3><p>{p}</p></div>' for i, t, p in flow)
-    tools = ["Zoho One", "Zoho CRM", "Zoho Books", "Zoho Creator", "Zoho Desk", "Zoho Flow", "Figma",
-             "Next.js", "WordPress", "Shopify", "OpenAI", "Claude", "Gemini", "n8n", "HubSpot",
-             "WhatsApp Business API", "Supabase"]
-    track = "".join(f"<span>{t}</span>" for t in tools) * 2
-    steps = [("Discover", "A free 30-minute call across your timezone. We map your design, website, Zoho/CRM and automation goals."),
-             ("Plan", "You get a written proposal: deliverables, timeline and a fixed quote in USD, INR, AED, GBP or EUR."),
-             ("Build", "Our design, web, Zoho and AI teams build in weekly sprints with staging previews so you review early."),
-             ("Launch & support", "We go live, train your staff on a short call and stay reachable after. Monthly care plans are optional.")]
-    steps_html = "".join(f'<div class="step rv"><h3>{t}</h3><p>{p}</p></div>' for t, p in steps)
-    why = [("users", "Dedicated teams, direct founder contact", "Specialist teams for UI/UX design, web engineering, Zoho all-apps and AI — with direct founder accountability."),
-           ("file", "Fixed price, written down", "Scope and quote in USD, INR, AED, GBP or EUR agreed before work starts. No surprise bills halfway through."),
-           ("shield", "Honest tool advice", "If a simple Zoho or off-the-shelf setup solves your problem, we recommend that instead of an expensive custom build."),
-           ("globe", "Global delivery from India", "Serving clients in India, UAE, Saudi Arabia, UK, Europe, US, Canada, Singapore & Australia (Mon–Sat, 10 AM – 7 PM IST).")]
-    why_html = "".join(f'<div class="rv">{icon(i, 20)}<div><h3>{t}</h3><p>{p}</p></div></div>' for i, t, p in why)
     faq_items = "".join(f'<details><summary>{esc(q)}</summary><div class="ans"><p>{a}</p></div></details>' for q, a in HOME_FAQS)
-    body = f'''<section class="hero">
- <div class="wrap">
-  <span class="pill rv"><b>{icon("sparkles", 13)} GLOBAL TECH &amp; DESIGN TEAMS</b> Design · Websites · Zoho All Apps · AI Automation</span>
-  <h1 class="rv">Design, Web, Zoho &amp; <span class="grad rot" id="rot">AI automations</span><br/>built for global growth.</h1>
-  <p class="lead rv">Webkosh Technologies has dedicated specialist teams for UI/UX design, high-speed websites, Zoho One (all Zoho apps), CRMs and WhatsApp + AI automation. Headquartered in Assam, India — delivering for clients across India, UAE, UK, US, Europe, Singapore and Australia.</p>
-  <div class="cta-row rv">
-   <a href="/contact/" class="btn btn-p">Get a free strategy call {icon("arrow", 18)}</a>
-   <a href="{g["wa_link"]("Hi Webkosh, I would like to discuss a project.")}" target="_blank" rel="noopener" class="btn btn-wa">{icon("whatsapp", 18)} Chat on WhatsApp</a>
-   <a href="#demo" class="btn btn-g">{icon("bot", 18)} Try the live AI bot</a>
-  </div>
-  <ul class="trust rv"><li>{icon("check", 16)} Design, Web, Zoho &amp; AI teams</li><li>{icon("check", 16)} All Zoho One apps</li><li>{icon("check", 16)} Serving clients worldwide</li><li>{icon("check", 16)} Fixed written quotes</li></ul>
-  <div class="flow rv" id="flow">{flow_html}</div>
- </div>
-</section>
-
-<div class="marquee" aria-hidden="true"><div class="track">{track}</div></div>
-
-<section id="services">
- <div class="wrap">
-  <div class="head rv"><span class="eyebrow">What we do</span><h2>Design, Website, Zoho &amp; AI. <span class="grad">Specialist teams, one roof.</span></h2><p>Whether you need a high-converting Figma website, the full Zoho One suite (CRM, Books, Desk, Creator, Flow), or 24/7 WhatsApp + AI automation — our teams build and connect everything under one roof.</p></div>
-  <div class="svc">{svc_cards(g)}</div>
- </div>
-</section>
-
-<section id="work" class="tight">
- <div class="wrap">
-  <div class="head rv"><span class="eyebrow">Case studies</span><h2>What we build: <span class="grad">before vs. after.</span></h2><p>Sample projects showing how a website + CRM + WhatsApp stack replaces manual spreadsheet chasing — the problem, what we build and the targets each system is designed to hit.</p></div>
-  <div class="grid-2">{"".join(g["case_card"](c) for c in CASES)}</div>
-  <div class="center rv"><a href="/case-studies/" class="btn btn-g">View all case studies {icon("arrow", 18)}</a></div>
- </div>
-</section>
-
-<section id="demo" class="tight">
- <div class="wrap">
-  <div class="live-box rv">
-   <div>
-    <span class="eyebrow">Try it yourself</span>
-    <h2 class="live-h">Test our <span class="grad">English + Hindi</span> WhatsApp AI assistant.</h2>
-    <p class="muted">This is how an AI assistant handles enquiries on your WhatsApp number or website at 11 PM. Ask about pricing, pick an industry flow, type in Hinglish — or ask it for a quote and watch it qualify you as a lead.</p>
-    <ul class="checklist">
-     <li>Understands English, हिंदी and Hinglish</li>
-     <li>Answers from your prices, timings and policies</li>
-     <li>Qualifies the lead, then hands over on WhatsApp with a summary</li>
-     <li>Works on your website, WhatsApp and Instagram</li>
-    </ul>
-    <a href="{g["wa_link"]("Hi Webkosh, I tried your live demo and want something similar for my business.")}" target="_blank" rel="noopener" class="btn btn-p">{icon("whatsapp", 18)} Get this bot for your business</a>
+    work = "".join(f'<li><a href="/case-studies/{c["slug"]}/"><b>{esc(c["title"])}</b><span>{esc(c["summary"])}</span></a></li>' for c in CASES)
+    posts = "".join(f'<li><a href="/blog/{x}/">{esc(POST[x]["title"])}</a></li>' for x in
+                    ("website-cost-india", "google-business-profile-checklist", "whatsapp-business-api-guide", "crm-setup-small-business-india", "hindi-english-chatbot"))
+    ind = {s["slug"]: f'<a href="/industries/{s["slug"]}/">{t}</a>' for s, t in zip(INDUSTRIES, ("clinics", "coaching institutes", "real estate", "CA firms"))}
+    wa = g["wa_link"]("Hi Webkosh, I would like to discuss a project.")
+    body = f'''<section class="hero s-tea" data-hero>
+ <div class="wrap hero-grid">
+  <div>
+   <h1>A website your customers will remember, from ₹5,000</h1>
+   <p class="lead">We design it, build it, connect your WhatsApp and put you on Google. Zoho and CRM too, when you are ready for them.</p>
+   <div class="cta-row">
+    <a href="{wa}" target="_blank" rel="noopener" class="btn btn-p">{icon("whatsapp", 20)} Get my website</a>
+    <a href="tel:+919395971997" class="btn btn-g">Call +91 93959 71997</a>
    </div>
-   {g["chat_shell"]()}
+   <p class="hours">Live in 7 to 14 working days. The first call is free.</p>
+  </div>
+  {showcase_html()}
+ </div>
+</section>
+
+<section id="services" class="ruled">
+ <div class="wrap">
+  <h2>What we do, and what it costs</h2>
+  {rate_card()}
+  <p class="note">These are starting prices. You get the exact figure in writing before we begin. <a href="/pricing/">See what each plan includes</a></p>
+  <p class="note">We have ready setups for {ind["clinics"]}, {ind["coaching-institutes"]}, {ind["real-estate"]} and {ind["ca-firms"]}, but any business that gets enquiries can use these services.</p>
+ </div>
+</section>
+
+<section id="replies" class="ruled">
+ <div class="wrap reg-grid">
+  <div>
+   <h2>Then make sure every message gets a reply</h2>
+   <p class="lead">Customers write at night, on Sundays, while you are busy with someone else. With WhatsApp automation they get an answer in seconds, and you wake up to a list of who wants what.</p>
+   <div class="cta-row"><a href="/services/whatsapp-business-api/" class="btn btn-g">See how WhatsApp replies work</a></div>
+  </div>
+  {register_html()}
+ </div>
+</section>
+
+<section id="demo" class="deep">
+ <div class="wrap live-box">
+  <div>
+   <h2>Try the chat assistant</h2>
+   <p>This is a demo of what we set up on WhatsApp and websites. Type the way your customers do, for example “website kitne ka hai?”</p>
+   <p>On your business it would use your own prices, timings and rules, and pass the chat to your staff when it isn't sure.</p>
+  </div>
+  {g["chat_shell"]()}
+ </div>
+</section>
+
+{voice_crm(g)}
+
+<section id="about" class="mist">
+ <div class="wrap two letter">
+  <div><h2>Why we started Webkosh</h2>{founder_photo()}</div>
+  <div>
+   <p>We kept seeing the same thing. A good business, with real demand, losing customers because the website looked old, the CRM was half set up, and messages that came at night were answered the next afternoon.</p>
+   <p>Fixing that is most of what we do. If a basic Zoho setup is enough for you, we will say so and not sell you something bigger. The website, the domain and the data are yours once the final payment is made.</p>
+   <p>“Kosh” is Hindi for treasury. That is where the name comes from.</p>
+   <p class="sign"><b>Sanjay Kumar Singh</b><br/>Founder. You will be speaking to him, not to a sales team.</p>
   </div>
  </div>
 </section>
 
-<section id="industries" class="tight">
- <div class="wrap">
-  <div class="head rv"><span class="eyebrow">Who we work with</span><h2>Setups built around <span class="grad">your industry.</span></h2><p>Every business handles enquiries differently. Explore dedicated workflows for the industries we build for most often, or message us for a custom setup.</p></div>
-  {ind_tiles()}
+<section id="work">
+ <div class="wrap two">
+  <div><h2>Sample projects</h2><p class="muted">These are worked examples, not client stories. Each one shows the problem, what we would build and how long it takes.</p></div>
+  <ul class="rows">{work}</ul>
  </div>
 </section>
 
 <section id="process">
- <div class="wrap">
-  <div class="head rv"><span class="eyebrow">How we work</span><h2>Four steps. <span class="grad">No jargon.</span></h2><p>You will always know what is being built, when it goes live and what it costs.</p></div>
-  <div class="steps">{steps_html}</div>
+ <div class="wrap two">
+  <div><h2>How a project goes</h2><p class="muted">A normal website takes 7 to 14 working days once we have your text and photos.</p></div>
+  <table class="flow-t"><tbody>
+   <tr><th scope="row">First call</th><td>About 30 minutes. You show us where enquiries come from and what goes wrong.</td><td>Free</td></tr>
+   <tr><th scope="row">Written quote</th><td>What we will make, by when, and a fixed price.</td><td>50% to start</td></tr>
+   <tr><th scope="row">Building</th><td>You get a link to check the work as it happens and tell us what to change.</td><td>40% when you approve</td></tr>
+   <tr><th scope="row">Going live</th><td>We put it online and show your staff how to use it.</td><td>10%</td></tr>
+  </tbody></table>
  </div>
 </section>
 
-{plans_html(g)}
-
-<section id="blog" class="tight">
- <div class="wrap">
-  <div class="head rv"><span class="eyebrow">From the blog</span><h2>Practical guides for <span class="grad">growing businesses.</span></h2><p>Plain-language playbooks on WhatsApp automation, CRMs, local SEO and turning late-night enquiries into booked calls.</p></div>
-  <div class="grid-3">{"".join(g["post_card"](p) for p in POSTS[:3])}</div>
-  <div class="center rv"><a href="/blog/" class="btn btn-g">Read all articles {icon("arrow", 18)}</a></div>
+<section id="faq" class="ruled">
+ <div class="wrap two">
+  <div><h2>Common questions</h2></div>
+  <div class="faq">{faq_items}</div>
  </div>
 </section>
 
-<section id="about">
- <div class="wrap">
-  <div class="why">
-   <div class="rv">
-    <span class="eyebrow">Why Webkosh</span>
-    <p class="big-quote">In Hindi, “kosh” means <em>treasury</em>. We want every system we build to keep paying you back, <em>long after our invoice is paid.</em></p>
-    <a href="/about/" class="btn btn-g" style="margin-top:26px">About Webkosh {icon("arrow", 18)}</a>
-   </div>
-   <div class="why-list">{why_html}</div>
+<section id="blog" class="ruled">
+ <div class="wrap two">
+  <div><h2>From our blog</h2><p class="muted"><a class="u" href="/blog/">All articles</a></p></div>
+  <ul class="links-list">{posts}</ul>
+ </div>
+</section>
+
+<section id="contact" class="mist">
+ <div class="wrap contact">
+  <div>
+   <h2>Send us a message</h2>
+   <p class="muted">Write in English or Hindi. We reply within 24 hours on working days.</p>
+   {contact_info(g)}
   </div>
- </div>
-</section>
-
-<section id="faq" class="tight">
- <div class="wrap">
-  <div class="head rv"><span class="eyebrow">FAQ</span><h2>Questions people usually ask us.</h2></div>
-  <div class="faq rv">{faq_items}</div>
- </div>
-</section>
-
-<section id="contact" class="tight">
- <div class="wrap">
-  <div class="contact rv">
-   <div>
-    <span class="eyebrow">Let's talk</span>
-    <h2>What's eating up your team's time?</h2>
-    <p class="muted">Tell us a little about your business. We reply within 24 hours with a few practical ideas. It's free, and there's no pressure to sign up.</p>
-    {contact_info(g)}
-   </div>
-   {g["contact_form"]("form", "Homepage")}
-  </div>
+  {g["contact_form"]("form", "Homepage")}
  </div>
 </section>'''
     faq = g["faq_node"]("/", HOME_FAQS)
-    g["page"]("/", "Webkosh Technologies | Websites, UI/UX Design, Zoho All Apps & AI Automation Worldwide",
-              "Webkosh Technologies builds fast websites, Figma UI/UX designs, Zoho One (all Zoho apps), CRMs and WhatsApp + AI automations for businesses in India, UAE, UK, US & worldwide.",
+    g["page"]("/", "Webkosh Technologies: Websites, Zoho & WhatsApp Automation, Assam",
+              "Webkosh Technologies builds business websites and sets up Zoho, CRM and WhatsApp replies for small businesses. Based in Assam. Websites from ₹5,000.",
               body, crumbs=None, graph=[faq], priority="1.0", home=True)
+
+
+# ---------- PRICING ----------
+PRICING_FAQS = [
+    ("Why do the prices say “onwards”?", "Because the number of pages, integrations and languages changes the work. After a short call you get a fixed price in writing, and that price does not change unless you change the scope."),
+    ("What is not included in these prices?", "Domain, hosting, CRM licences, AI usage and WhatsApp message charges are paid at the provider's actual price. We tell you the expected amount before you pay anything."),
+    ("When do I pay?", "Usually 50% to start, 40% when you approve the work and 10% at launch."),
+    ("Can I start small and add more later?", "Yes. Many projects can begin with a website and add CRM or WhatsApp automation later, without rebuilding the site."),
+]
+
+
+def build_pricing(g):
+    rows = "".join(f'<tr><th scope="row"><a href="/services/{s["slug"]}/">{esc(s["name"])}</a></th><td>{s["price"][0]}</td><td>{s["price"][1]}</td><td>{esc(s["price"][2])}</td></tr>' for s in SERVICES)
+    body = hero("", "Website, CRM and automation pricing",
+                "Starting prices for the work people ask us for most. Your final quote is fixed and written down before we begin.") + \
+        plans_html(g, full=True) + f'''
+<section class="ruled"><div class="wrap">
+ <div class="head"><h2>Starting price by service</h2></div>
+ <div class="tbl"><table><thead><tr><th>Service</th><th>India</th><th>International</th><th>What it covers</th></tr></thead><tbody>{rows}</tbody></table></div>
+ <p class="note">Comparing quotes? Read <a href="/blog/website-cost-india/">what a business website costs in India</a> and where people overpay.</p>
+</div></section>
+''' + g["faq_html"]([(q, f"<p>{a}</p>") for q, a in PRICING_FAQS], "Pricing questions") + g["cta_band"]("Get a fixed quote", "Tell us what you need. You will have a written price before any work starts.")
+    g["page"]("/pricing/", "Website, CRM & WhatsApp Automation Pricing | Webkosh",
+              "Clear starting prices: business websites from ₹5,000 / $199, website + CRM + WhatsApp from ₹24,999 / $499, custom AI assistants from ₹44,999 / $999.",
+              body, crumbs=[("Home", "/"), ("Pricing", "/pricing/")], active="pricing",
+              graph=[g["faq_node"]("/pricing/", PRICING_FAQS)], priority="0.9")
+
+
+# ---------- LOCAL LANDING PAGE ----------
+ASSAM_FAQS = [
+    ("How much does a business website cost in Assam?", "Our Launch plan starts at ₹5,000 for a 5–7 page website with a WhatsApp button, enquiry form, Google Business Profile setup and basic SEO. Domain and hosting are billed at actual cost."),
+    ("Do we need to meet in person?", "No. Planning, reviews and training happen over phone, video call and WhatsApp, so it makes no difference which district you are in."),
+    ("How long will it take?", "Usually 7 to 14 working days after we receive your text, photos and logo. If you do not have text ready, we can write it from a short interview."),
+    ("Will my business appear on Google Maps?", "We set up or correct your Google Business Profile as part of the Launch plan. Google decides verification and ranking, and results depend on your competition and reviews."),
+]
+
+
+def build_assam(g):
+    path = "/website-development-assam/"
+    body = hero("", "Website development company in Assam",
+                "We build websites for clinics, coaching centres, shops, builders and service firms across Assam. Your customers can find you on Google, see what you offer and message you on WhatsApp in one tap.",
+                f'''<div class="cta-row"><a href="{g["wa_link"]("Hi Webkosh, I need a website for my business in Assam.")}" target="_blank" rel="noopener" class="btn btn-p">{icon("whatsapp", 20)} Ask on WhatsApp</a>
+ <a href="tel:+919395971997" class="btn btn-g">Call +91 93959 71997</a></div><p class="from">Websites from <b>₹5,000</b></p>''') + f'''
+<section><div class="wrap split">
+ <article class="article">
+  <h2>What a local business website has to do</h2>
+  <p>Most people will open your site on a phone, often on a patchy connection, after searching for a service near them. They want four things: what you do, what it costs, where you are and how to reach you. We put those first and keep the pages light, so they open without a wait.</p>
+  <h2>What you get</h2>
+  <ul class="checklist">
+   <li>5–7 pages written in plain language, with help on the text</li>
+   <li>WhatsApp and call buttons on every page</li>
+   <li>Google Business Profile set up with correct hours, services and photos</li>
+   <li>Page titles, sitemap and Search Console set up so Google can find you</li>
+   <li>Domain registered in your name, not ours</li>
+   <li>One month of free support after launch</li>
+  </ul>
+  <h2>Where we work</h2>
+  <p>Webkosh is based in Assam. We work with businesses anywhere in the state, including Guwahati, Dibrugarh, Jorhat, Silchar, Tezpur, Nagaon and Tinsukia, and in the rest of the Northeast. Calls, previews and training all happen online, Monday to Saturday, 10 AM to 7 PM.</p>
+  <h2>When a website is not enough</h2>
+  <p>If you already get enquiries but lose track of them, start with <a href="/services/crm-setup/">CRM setup</a>. If customers message after you close, look at <a href="/services/whatsapp-business-api/">WhatsApp auto-replies</a>. If people nearby cannot find you, begin with your <a href="/services/seo-google-business-profile/">Google Business Profile</a>.</p>
+ </article>
+ {g["contact_form"]("form", "Assam page")}
+</div></section>
+{samples_grid("What your website could look like")}
+<section class="ruled"><div class="wrap"><div class="head"><h2>Set up for your kind of business</h2></div>{ind_tiles()}</div></section>
+''' + g["faq_html"]([(q, f"<p>{a}</p>") for q, a in ASSAM_FAQS], "Questions from local businesses") + \
+        g["related_posts"](["website-cost-india", "google-business-profile-checklist", "whatsapp-60-second-reply"], "Read before you choose a developer")
+    service = {"@type": "Service", "@id": g["url"](path) + "#service", "name": "Website development in Assam",
+               "serviceType": "Website development", "provider": {"@id": g["ORG_ID"]}, "url": g["url"](path),
+               "areaServed": [{"@type": "State", "name": "Assam"}] + [{"@type": "City", "name": n} for n in ("Guwahati", "Dibrugarh", "Jorhat", "Silchar", "Tezpur", "Nagaon", "Tinsukia")],
+               "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "5000", "url": g["url"](path)}}
+    g["page"](path, "Website Development Company in Assam, from ₹5,000 | Webkosh",
+              "Mobile-first business websites in Guwahati and across Assam, with WhatsApp enquiries and Google Business Profile setup. From ₹5,000, live in 7–14 working days.",
+              body, crumbs=[("Home", "/"), ("Services", "/services/"), ("Website development in Assam", path)], active="services",
+              graph=[service, g["faq_node"](path, ASSAM_FAQS)], priority="0.9")
 
 
 def contact_info(g):
@@ -252,9 +389,10 @@ def contact_info(g):
 
 
 def hero(eyebrow, h1, lead, ctas=""):
+    h1 = h1.rstrip(".")
+    # eyebrow is kept in the signature for existing callers but no longer shown
     return f'''<section class="page-hero">
  <div class="wrap">
-  <span class="eyebrow">{eyebrow}</span>
   <h1>{h1}</h1>
   <p class="lead">{lead}</p>
   {ctas}
@@ -264,30 +402,29 @@ def hero(eyebrow, h1, lead, ctas=""):
 
 # ---------- ABOUT ----------
 def build_about(g):
-    teams = [("palette", "UI/UX & Brand Design Team", "Crafts Figma interfaces, high-converting landing pages, SaaS dashboards, brand identities and marketing creatives."),
-             ("monitor", "Website & App Engineering Team", "Builds fast, responsive Next.js, WordPress, Shopify and custom full-stack web applications engineered for Google speed."),
-             ("grid", "Zoho All-Apps & CRM Team", "Implements Zoho One, Zoho CRM, Books, Desk, Creator, Projects, People, Flow and Deluge alongside HubSpot and custom CRMs."),
-             ("bot", "AI & WhatsApp Automation Team", "Deploys English/Hindi AI assistants, official WhatsApp Business API flows, n8n/Make pipelines and document automation.")]
-    team_cards = "".join(f'<div class="card rv"><div class="icon">{icon(i, 22)}</div><h3>{t}</h3><p>{p}</p></div>' for i, t, p in teams)
+    teams = [("monitor", "Websites", "Business sites and online stores, in plain code, WordPress, Shopify or Next.js."),
+             ("palette", "Design", "Website and app screens in Figma, logos and basic brand guidelines."),
+             ("grid", "Zoho and CRM", "Zoho CRM, Books, Desk, Creator and Flow, Deluge scripts, HubSpot and small custom CRMs."),
+             ("bot", "WhatsApp and AI", "Official WhatsApp Business API, chat assistants in English and Hindi, and automations in n8n or Make.")]
+    team_cards = "".join(f'<div class="card"><div class="icon">{icon(i, 22)}</div><h3>{t}</h3><p>{p}</p></div>' for i, t, p in teams)
     stack = ["Zoho One", "Zoho CRM", "Zoho Books", "Zoho Creator", "Zoho Desk", "Zoho Flow", "Figma", "OpenAI", "Claude",
              "Gemini", "n8n", "Make", "Zapier", "HubSpot", "WhatsApp Cloud API", "Supabase", "Next.js", "WordPress",
              "Shopify", "Cloudflare", "Google Workspace"]
-    body = hero("About us", 'Specialist teams building <span class="grad">systems that keep paying back.</span>',
-                "Webkosh Technologies is a tech &amp; design studio headquartered in Assam, India, serving clients worldwide. Our dedicated design, web, Zoho all-apps and AI teams help businesses across India, UAE, UK, US, Europe, Singapore and Australia launch faster and never lose an enquiry.") + f'''
+    body = hero("About us", 'About Webkosh',
+                "We are a small technology company in Assam. We build websites, set up Zoho and CRMs, and automate WhatsApp replies for businesses in India and abroad.") + f'''
 <section class="tight">
  <div class="wrap">
   <div class="split">
-   <div class="article rv">
+   <div class="article">
     <h2>Why we started Webkosh</h2>
-    <p>Across India and international markets, we kept seeing the same problem: ambitious businesses with real demand losing customers because their website looked outdated, their Zoho or CRM tools were half-configured, and enquiries arrived at night with nobody replying until the next afternoon.</p>
-    <p>So we assembled specialist teams under one roof: UI/UX &amp; brand designers, full-stack web engineers, Zoho One &amp; CRM specialists, and AI + WhatsApp automation builders — working together so design, software, finance and customer replies move as one system.</p>
-    <p>In Hindi, “kosh” means <em>treasury</em>. We want every system we build to keep paying you back long after our invoice is paid.</p>
+    <p>We kept seeing the same thing. A good business, with real demand, losing customers because the website looked old, the CRM was half set up, and messages that came at night were answered the next afternoon.</p>
+    <p>The website, the CRM and WhatsApp are often handled by three different people who never talk to each other. We do all three, so a message from your website reaches your CRM and gets a reply on WhatsApp without anyone copying it across.</p>
+    <p>“Kosh” is Hindi for treasury. That is where the name comes from.</p>
    </div>
-   <div class="facts rv">
-    <div><b>Worldwide</b><span>India, UAE, UK, US, EU &amp; APAC</span></div>
-    <div><b>4 Teams</b><span>Design, Web, Zoho &amp; AI</span></div>
-    <div><b>Zoho One</b><span>All Zoho apps connected</span></div>
-    <div><b>100%</b><span>Your ownership of site &amp; data</span></div>
+   <div class="facts">
+    <div><b>Assam, India</b><span>Clients in India and abroad</span></div>
+    <div><b>Monday to Saturday</b><span>10 AM to 7 PM IST</span></div>
+    <div><b>English and Hindi</b><span>Calls, chat and training</span></div>
    </div>
   </div>
  </div>
@@ -295,31 +432,31 @@ def build_about(g):
 
 <section class="tight">
  <div class="wrap">
-  <div class="head rv"><span class="eyebrow">Our teams</span><h2>Dedicated specialists for every part of your build.</h2></div>
+  <div class="head"><h2>What we work on</h2></div>
   <div class="grid-2">{team_cards}</div>
  </div>
 </section>
 
 <section class="tight">
  <div class="wrap">
-  <div class="head rv"><span class="eyebrow">The founder</span><h2>Run by someone who listens before he sells.</h2></div>
-  <div class="member rv"><div class="avatar">SK</div><div><h3>Sanjay Kumar Singh</h3><div class="role">Founder · Webkosh Technologies</div><p>Sanjay started Webkosh after years of working with customers and running business relationships. He leads client meetings and partnerships, and makes sure what we promise on a call actually gets delivered. You speak to him directly — not to a sales team.</p>
+  <div class="head"><h2>Who you will speak to</h2></div>
+  <div class="member">{founder_photo("photo sm")}<div><h3>Sanjay Kumar Singh</h3><div class="role">Founder, Webkosh Technologies</div><p>Sanjay started Webkosh after years of working with customers and running business relationships. He leads client meetings and partnerships, and makes sure what we promise on a call actually gets delivered. You speak to him directly, not to a sales team.</p>
   <div class="social-ic"><a href="https://www.linkedin.com/company/webkoshtechnologies" target="_blank" rel="noopener" aria-label="LinkedIn">{icon("linkedin", 18)}</a><a href="{g["wa_link"]("Hi Sanjay, I would like to discuss a project.")}" target="_blank" rel="noopener" aria-label="WhatsApp">{icon("whatsapp", 18)}</a></div></div></div>
  </div>
 </section>
 
 <section class="tight">
  <div class="wrap">
-  <div class="head rv"><span class="eyebrow">Tools we use</span><h2>Proven platforms, chosen for your needs.</h2><p>We are tool-agnostic: we pick what fits your budget and team, and we make sure you own the accounts.</p></div>
-  <div class="rv">{g["tags"](stack)}</div>
+  <div class="head"><h2>Tools we use</h2><p>We pick what suits your budget. The accounts stay in your name.</p></div>
+  <div >{g["tags"](stack)}</div>
  </div>
 </section>
 ''' + g["cta_band"]()
     about = {"@type": "AboutPage", "@id": g["url"]("/about/") + "#webpage", "url": g["url"]("/about/"),
              "name": "About Webkosh Technologies", "isPartOf": {"@id": g["WEBSITE_ID"]}, "about": {"@id": g["ORG_ID"]},
              "mainEntity": {"@id": g["ORG_ID"]}, "breadcrumb": {"@id": g["url"]("/about/") + "#breadcrumb"}}
-    g["page"]("/about/", "About Webkosh Technologies — Design, Web, Zoho & AI Teams Worldwide",
-              "Meet Webkosh Technologies: dedicated UI/UX design, website development, Zoho One (all apps), CRM and AI automation teams serving clients in India and worldwide.",
+    g["page"]("/about/", "About Webkosh Technologies, Assam | Founder Sanjay Kumar Singh",
+              "Meet Webkosh Technologies: a small technology company in Assam building websites, Zoho and CRM setups and WhatsApp automation. Run by founder Sanjay Kumar Singh.",
               body, crumbs=[("Home", "/"), ("About", "/about/")], active="about", graph=[about], priority="0.7")
 
 
@@ -328,11 +465,11 @@ def build_contact(g):
     faqs = [("How quickly will you reply?", "Within 24 hours on working days, usually much sooner. WhatsApp is the fastest way to reach us."),
             ("Is the first call really free?", "Yes. The 30-minute discovery call is free and there is no obligation to sign up."),
             ("What should I prepare for the call?", "Just tell us where your enquiries come from today, who replies to them and what you would like to fix. Screenshots of your current website or forms help.")]
-    body = hero("Contact", 'Let\'s fix how your business <span class="grad">handles enquiries.</span>',
-                "Tell us a little about your business. We reply within 24 hours with practical ideas — free, with no pressure to sign up.") + f'''
+    body = hero("Contact", 'Contact us',
+                "Tell us a little about your business. We reply within 24 hours with practical ideas, free, with no pressure to sign up.") + f'''
 <section class="tight" style="padding-top:0">
  <div class="wrap">
-  <div class="contact rv">
+  <div class="contact">
    <div>
     <h2 class="h-sm">Reach us directly</h2>
     <p class="muted">WhatsApp is the fastest. Prefer a call? Pick a time on WhatsApp and we will call you back.</p>
@@ -346,7 +483,7 @@ def build_contact(g):
     cp = {"@type": "ContactPage", "@id": g["url"]("/contact/") + "#webpage", "url": g["url"]("/contact/"),
           "name": "Contact Webkosh Technologies", "isPartOf": {"@id": g["WEBSITE_ID"]}, "about": {"@id": g["ORG_ID"]},
           "breadcrumb": {"@id": g["url"]("/contact/") + "#breadcrumb"}}
-    g["page"]("/contact/", "Contact Webkosh Technologies — Book a Free Call",
+    g["page"]("/contact/", "Contact Webkosh Technologies | Book a Free Call",
               "Contact Webkosh Technologies on WhatsApp (+91 93959 71997), email or the enquiry form. Free 30-minute call for websites, CRM, WhatsApp API and AI automation.",
               body, crumbs=[("Home", "/"), ("Contact", "/contact/")], active="contact",
               graph=[cp, g["faq_node"]("/contact/", faqs)], priority="0.8")
@@ -354,15 +491,16 @@ def build_contact(g):
 
 # ---------- SERVICES ----------
 def build_services(g):
-    body = hero("Services", 'Design, Websites, Zoho &amp; AI <span class="grad">under one roof.</span>',
-                "Dedicated teams across UI/UX &amp; brand design, fast websites, Zoho One (all Zoho apps), CRMs, official WhatsApp Business API, AI agents and global SEO.") + f'''
-<section class="tight" style="padding-top:0"><div class="wrap"><div class="svc">{svc_cards(g)}</div></div></section>
+    body = hero("Services", 'Services and starting prices',
+                "Pick one service or connect several. Every project starts with a free call and a fixed written quote.") + f'''
+<section class="tight" style="padding-top:0"><div class="wrap">{rate_card()}</div></section>
+{voice_crm(g)}
 {plans_html(g)}
 {g["cta_band"]()}'''
     items = {"@type": "ItemList", "@id": g["url"]("/services/") + "#list", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": g["url"](f"/services/{s['slug']}/"), "name": s["name"]}
         for i, s in enumerate(SERVICES)]}
-    g["page"]("/services/", "Services — Design, Websites, Zoho All Apps, AI & SEO | Webkosh",
+    g["page"]("/services/", "Services: Websites, Zoho, CRM, WhatsApp API & AI | Webkosh",
               "UI/UX design, website development, Zoho One & all Zoho apps, AI chatbots, CRM setup, WhatsApp API and global SEO. Fixed quotes in USD, INR, AED, GBP & EUR.",
               body, crumbs=[("Home", "/"), ("Services", "/services/")], active="services", graph=[items], priority="0.9")
 
@@ -370,43 +508,44 @@ def build_services(g):
         path = f"/services/{s['slug']}/"
         inr, usd, plan = s["price"]
         probs = "".join(f"<li>{esc(p)}</li>" for p in s["problems"])
-        feats = "".join(f'<div class="card rv"><div class="icon">{icon(i, 22)}</div><h3>{esc(t)}</h3><p>{esc(p)}</p></div>' for i, t, p in s["features"])
-        proc = "".join(f'<div class="step rv"><h3>{esc(t)}</h3><p>{esc(p)}</p></div>' for t, p in s["process"])
+        feats = "".join(f'<div class="card"><div class="icon">{icon(i, 22)}</div><h3>{esc(t)}</h3><p>{esc(p)}</p></div>' for i, t, p in s["features"])
+        proc = "".join(f'<div class="step"><h3>{esc(t)}</h3><p>{esc(p)}</p></div>' for t, p in s["process"])
         inds = "".join(f'<a href="/industries/{x}/" class="ind-t">{icon(IND[x]["icon"], 22)}<b>{esc(IND[x]["name"])}</b><span>{esc(IND[x]["short"])}</span></a>' for x in s["industries"])
         cases = [c for c in CASES if s["slug"] in c["services"]][:2]
         case_html = ""
         if cases:
-            case_html = f'''<section class="tight"><div class="wrap"><div class="head rv"><span class="eyebrow">Case studies</span><h2>See it in a real workflow.</h2></div>
+            case_html = f'''<section class="tight"><div class="wrap"><div class="head"><h2>See it in a real workflow.</h2></div>
 <div class="grid-2">{"".join(g["case_card"](c) for c in cases)}</div></div></section>'''
-        ctas = f'''<div class="cta-row left">
- <a href="/contact/?service={s['slug']}" class="btn btn-p">Get a fixed quote {icon("arrow", 18)}</a>
+        ctas = f'''<div class="cta-row">
+ <a href="/contact/?service={s['slug']}" class="btn btn-p">Get a fixed quote</a>
  <a href="{g["wa_link"]("Hi Webkosh, I am interested in " + s["name"] + ".")}" target="_blank" rel="noopener" class="btn btn-g">{icon("whatsapp", 18)} Ask on WhatsApp</a>
 </div>
-<p class="from">Starting from <b>{inr}</b> / {usd} · {esc(plan)}</p>'''
+<p class="from">Starting from <b>{inr}</b> / {usd}, {esc(plan)}</p>'''
         body = hero(esc(s["eyebrow"]), s["h1"], esc(s["lead"]), ctas) + f'''
 <section class="tight" style="padding-top:10px">
  <div class="wrap">
-  <div class="pain rv"><div><span class="eyebrow">Sound familiar?</span><h2 class="h-sm">Problems we fix</h2></div><ul class="x-list">{probs}</ul></div>
+  <div class="pain"><div><h2 class="h-sm">Problems we fix</h2></div><ul class="x-list">{probs}</ul></div>
  </div>
 </section>
+{samples_grid() if s["slug"] in ("website-development", "ui-ux-design") else ""}
 <section class="tight">
  <div class="wrap">
-  <div class="head rv"><span class="eyebrow">What's included</span><h2>What you get with {esc(s["name"])}.</h2></div>
+  <div class="head"><h2>What you get with {esc(s["name"])}.</h2></div>
   <div class="grid-3">{feats}</div>
  </div>
 </section>
 <section class="tight">
  <div class="wrap">
-  <div class="head rv"><span class="eyebrow">Process</span><h2>How the project runs.</h2></div>
+  <div class="head"><h2>How the project runs.</h2></div>
   <div class="steps">{proc}</div>
-  <div class="rv" style="margin-top:34px"><p class="muted small">Tools we commonly use:</p>{g["tags"](s["stack"])}</div>
+  <div  style="margin-top:34px"><p class="muted small">Tools we commonly use:</p>{g["tags"](s["stack"])}</div>
  </div>
 </section>
 {case_html}
 <section class="tight">
  <div class="wrap">
-  <div class="head rv"><span class="eyebrow">Industries</span><h2>Built for businesses like yours.</h2></div>
-  <div class="ind ind-4 rv">{inds}</div>
+  <div class="head"><h2>Built for businesses like yours.</h2></div>
+  <div class="ind ind-4">{inds}</div>
  </div>
 </section>
 {g["faq_html"]([(q, f"<p>{a}</p>") for q, a in s["faqs"]], f"{esc(s['name'])}: common questions")}
@@ -426,14 +565,14 @@ def build_services(g):
 
 # ---------- INDUSTRIES ----------
 def build_industries(g):
-    body = hero("Industries", 'Automation built around <span class="grad">how your industry works.</span>',
+    body = hero("Industries", 'Automation built around how your industry works.',
                 "Clinics, coaching institutes, real estate and CA firms each lose enquiries in different places. We build around those exact moments.") + f'''
 <section class="tight" style="padding-top:0"><div class="wrap">{ind_tiles()}</div></section>
 {g["cta_band"]("Don't see your industry?", "We also work with restaurants, D2C brands, schools, manufacturers and traders. Tell us how your enquiries come in.")}'''
     items = {"@type": "ItemList", "@id": g["url"]("/industries/") + "#list", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": g["url"](f"/industries/{s['slug']}/"), "name": s["name"]}
         for i, s in enumerate(INDUSTRIES)]}
-    g["page"]("/industries/", "Industries We Serve — Clinics, Coaching, Real Estate, CA Firms | Webkosh",
+    g["page"]("/industries/", "Automation for Clinics, Coaching, Real Estate & CA Firms | Webkosh",
               "WhatsApp automation, CRM and websites tailored for clinics, coaching institutes, real estate developers, CA firms, D2C brands and schools across India.",
               body, crumbs=[("Home", "/"), ("Industries", "/industries/")], active="industries", graph=[items], priority="0.8")
 
@@ -441,17 +580,17 @@ def build_industries(g):
         path = f"/industries/{s['slug']}/"
         bt, bl = s["before"]
         at, al = s["after"]
-        stack = "".join(f'<div class="card rv"><div class="icon">{icon(i, 22)}</div><h3>{esc(t)}</h3><p>{esc(p)}</p></div>' for i, t, p in s["stack"])
-        svcs = "".join(f'<a href="/services/{x}/" class="svc-link rv">{icon(SVC[x]["icon"], 20)}<span><b>{esc(SVC[x]["name"])}</b><small>{esc(SVC[x]["short"])}</small></span>{icon("arrow", 16)}</a>' for x in s["services"])
+        stack = "".join(f'<div class="card"><div class="icon">{icon(i, 22)}</div><h3>{esc(t)}</h3><p>{esc(p)}</p></div>' for i, t, p in s["stack"])
+        svcs = "".join(f'<a href="/services/{x}/" class="svc-link">{icon(SVC[x]["icon"], 20)}<span><b>{esc(SVC[x]["name"])}</b><small>{esc(SVC[x]["short"])}</small></span>{icon("arrow", 16)}</a>' for x in s["services"])
         case_html = ""
         if s["case"]:
             c = CASE[s["case"]]
-            case_html = f'''<section class="tight"><div class="wrap"><div class="feature-case rv">
- <div><span class="eyebrow">Case study</span><h2 class="h-sm">{esc(c["title"])}</h2><p class="muted">{esc(c["summary"])}</p>
- <a href="/case-studies/{c["slug"]}/" class="btn btn-g">Read the case study {icon("arrow", 18)}</a></div>
- {g["chat_mock"](c["chat"], "WhatsApp · " + c["industry"])}
+            case_html = f'''<section class="tight"><div class="wrap"><div class="feature-case">
+ <div><h2 class="h-sm">{esc(c["title"])}</h2><p class="muted">{esc(c["summary"])}</p>
+ <a href="/case-studies/{c["slug"]}/" class="btn btn-g">See the sample project</a></div>
+ {g["chat_mock"](c["chat"], "WhatsApp chat, " + c["industry"].lower())}
 </div></div></section>'''
-        ctas = f'''<div class="cta-row left">
+        ctas = f'''<div class="cta-row">
  <a href="{g["wa_link"](s["wa"])}" target="_blank" rel="noopener" class="btn btn-p">{icon("whatsapp", 18)} Discuss on WhatsApp</a>
  <a href="/#demo" class="btn btn-g">{icon("bot", 18)} Try the live AI demo</a>
 </div>'''
@@ -459,21 +598,21 @@ def build_industries(g):
 <section class="tight" style="padding-top:10px">
  <div class="wrap">
   <div class="grid-2">
-   <div class="card ba-card before rv"><span class="num">BEFORE</span><h3>{esc(bt)}</h3><ul class="x-list">{"".join(f"<li>{esc(x)}</li>" for x in bl)}</ul></div>
-   <div class="card ba-card after rv"><span class="num">AFTER WEBKOSH</span><h3>{esc(at)}</h3><ul class="checklist">{"".join(f"<li>{esc(x)}</li>" for x in al)}</ul></div>
+   <div class="card ba-card before"><p class="ba-l">Before</p><h3>{esc(bt)}</h3><ul class="x-list">{"".join(f"<li>{esc(x)}</li>" for x in bl)}</ul></div>
+   <div class="card ba-card after"><p class="ba-l">After</p><h3>{esc(at)}</h3><ul class="checklist">{"".join(f"<li>{esc(x)}</li>" for x in al)}</ul></div>
   </div>
  </div>
 </section>
 <section class="tight">
  <div class="wrap">
-  <div class="head rv"><span class="eyebrow">Included</span><h2>{esc(s["stack_head"])}</h2></div>
+  <div class="head"><h2>{esc(s["stack_head"])}</h2></div>
   <div class="grid-3">{stack}</div>
  </div>
 </section>
 {case_html}
 <section class="tight">
  <div class="wrap">
-  <div class="head rv"><span class="eyebrow">Services</span><h2>Services used in this setup.</h2></div>
+  <div class="head"><h2>Services used in this setup.</h2></div>
   <div class="svc-links">{svcs}</div>
  </div>
 </section>
@@ -491,42 +630,42 @@ def build_industries(g):
 
 # ---------- CASE STUDIES ----------
 SAMPLE_NOTE = ("Sample project: this case study describes a typical system we build for this type of business. "
-               "Business names and figures are illustrative, and the numbers shown are what the build is designed to achieve — "
+               "Business names and figures are illustrative, and the numbers shown are what the build is designed to achieve, "
                "not a guarantee. Ask us for references from live projects.")
 
 
 def build_cases(g):
-    body = hero("Case studies", 'Real workflows. <span class="grad">Clear before and after.</span>',
-                "How we turn missed calls, cold spreadsheets and manual follow-ups into systems that reply in seconds and remind your team what to do next.") + f'''
+    body = hero("Case studies", 'Sample projects',
+                "Worked examples of the systems we build, with the problem, the steps and the time each one takes.") + f'''
 <section class="tight" style="padding-top:0">
  <div class="wrap">
-  <p class="disclaimer rv">{icon("info", 16)} {SAMPLE_NOTE}</p>
+  <p class="disclaimer">{icon("info", 16)} {SAMPLE_NOTE}</p>
   <div class="grid-2">{"".join(g["case_card"](c) for c in CASES)}</div>
  </div>
 </section>
-{g["cta_band"]("Want a system like this?", "Tell us where your enquiries get stuck. We will map the workflow on a free call.")}'''
+{g["cta_band"]("Need something like this?", "Tell us where your enquiries get stuck. We will map the workflow on a free call.")}'''
     items = {"@type": "ItemList", "@id": g["url"]("/case-studies/") + "#list", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": g["url"](f"/case-studies/{c['slug']}/"), "name": c["title"]}
         for i, c in enumerate(CASES)]}
     cp = {"@type": "CollectionPage", "@id": g["url"]("/case-studies/") + "#webpage", "url": g["url"]("/case-studies/"),
-          "name": "Case Studies — Webkosh Technologies", "isPartOf": {"@id": g["WEBSITE_ID"]},
+          "name": "Sample projects by Webkosh Technologies", "isPartOf": {"@id": g["WEBSITE_ID"]},
           "breadcrumb": {"@id": g["url"]("/case-studies/") + "#breadcrumb"}, "mainEntity": {"@id": g["url"]("/case-studies/") + "#list"}}
-    g["page"]("/case-studies/", "Case Studies — WhatsApp, CRM & AI Automation Projects | Webkosh",
-              "Case studies of WhatsApp booking bots, admission CRMs, real estate lead qualification and D2C order automation built by Webkosh Technologies.",
-              body, crumbs=[("Home", "/"), ("Case Studies", "/case-studies/")], active="cases", graph=[cp, items], priority="0.9")
+    g["page"]("/case-studies/", "Sample Projects: WhatsApp, CRM & AI Automation | Webkosh",
+              "Sample projects showing how we build WhatsApp booking, admission CRMs, real estate lead qualification and COD order confirmation, step by step.",
+              body, crumbs=[("Home", "/"), ("Sample projects", "/case-studies/")], active="cases", graph=[cp, items], priority="0.9")
 
     for c in CASES:
         path = f"/case-studies/{c['slug']}/"
         chal = "".join(f"<p>{esc(p)}</p>" for p in c["challenge"])
         goals = "".join(f"<li>{esc(x)}</li>" for x in c["goals"])
         sol = "".join(f'<li><b>{esc(t)}</b><span>{esc(p)}</span></li>' for t, p in c["solution"])
-        tg = "".join(f'<div class="rv"><b>{esc(v)}</b><span>{esc(l)}</span></div>' for v, l in c["targets"])
-        svcs = "".join(f'<a href="/services/{x}/" class="svc-link rv">{icon(SVC[x]["icon"], 20)}<span><b>{esc(SVC[x]["name"])}</b><small>{esc(SVC[x]["short"])}</small></span>{icon("arrow", 16)}</a>' for x in c["services"])
+        tg = "".join(f'<div ><b>{esc(v)}</b><span>{esc(l)}</span></div>' for v, l in c["targets"])
+        svcs = "".join(f'<a href="/services/{x}/" class="svc-link">{icon(SVC[x]["icon"], 20)}<span><b>{esc(SVC[x]["name"])}</b><small>{esc(SVC[x]["short"])}</small></span>{icon("arrow", 16)}</a>' for x in c["services"])
         ind_link = f'<a href="/industries/{c["industry_slug"]}/">{esc(c["industry"])}</a>' if c["industry_slug"] else esc(c["industry"])
         others = [x for x in CASES if x["slug"] != c["slug"]][:2]
         body = f'''<section class="page-hero case-hero">
  <div class="wrap">
-  <span class="eyebrow">Case study · {esc(c["industry"])}</span>
+  
   <h1>{esc(c["title"])}</h1>
   <p class="lead">{esc(c["summary"])}</p>
   <dl class="case-facts">
@@ -539,33 +678,33 @@ def build_cases(g):
 </section>
 <section class="tight" style="padding-top:0">
  <div class="wrap">
-  <p class="disclaimer rv">{icon("info", 16)} {SAMPLE_NOTE}</p>
+  <p class="disclaimer">{icon("info", 16)} {SAMPLE_NOTE}</p>
   <div class="case-grid">
    <article class="article">
     <h2>The challenge</h2>{chal}
     <h2>Goals</h2><ul class="checklist">{goals}</ul>
-    <h2>What we built</h2><ol class="sol-list">{sol}</ol>
+    <h2>What we build</h2><ol class="sol-list">{sol}</ol>
     <h2>Key takeaway</h2><div class="callout">{esc(c["lesson"])}</div>
    </article>
-   <aside class="case-side">{g["chat_mock"](c["chat"], "WhatsApp · " + c["industry"])}</aside>
+   <aside class="case-side">{g["chat_mock"](c["chat"], "WhatsApp chat, " + c["industry"].lower())}</aside>
   </div>
  </div>
 </section>
 <section class="tight">
  <div class="wrap">
-  <div class="head rv"><span class="eyebrow">Build targets</span><h2>What the system is designed to do.</h2></div>
+  <div class="head"><h2>What the system is designed to do.</h2></div>
   <div class="targets">{tg}</div>
  </div>
 </section>
 <section class="tight">
  <div class="wrap">
-  <div class="head rv"><span class="eyebrow">Services used</span><h2>The services behind this build.</h2></div>
+  <div class="head"><h2>The services behind this build.</h2></div>
   <div class="svc-links">{svcs}</div>
  </div>
 </section>
 <section class="tight">
  <div class="wrap">
-  <div class="head rv"><span class="eyebrow">More case studies</span><h2>Other workflows we build.</h2></div>
+  <div class="head"><h2>Other sample projects</h2></div>
   <div class="grid-2">{"".join(g["case_card"](x) for x in others)}</div>
  </div>
 </section>
@@ -576,7 +715,7 @@ def build_cases(g):
                "mainEntityOfPage": {"@id": g["url"](path) + "#webpage"}, "articleSection": "Case studies",
                "about": c["industry"], "inLanguage": "en"}
         g["page"](path, c["meta_title"], c["desc"], body,
-                  crumbs=[("Home", "/"), ("Case Studies", "/case-studies/"), (c["title"].split(" for ")[0], path)],
+                  crumbs=[("Home", "/"), ("Sample projects", "/case-studies/"), (c["title"].split(" for ")[0], path)],
                   active="cases", graph=[art], og_type="article", priority="0.8")
 
 
@@ -586,25 +725,24 @@ def build_blog(g):
     chips = '<button type="button" class="chip act" data-filter="all">All</button>' + "".join(
         f'<button type="button" class="chip" data-filter="{esc(c)}">{esc(c)}</button>' for c in cats)
     feat = POSTS[0]
-    cards = "".join(g["post_card"](p).replace('class="post-card rv"', f'class="post-card rv" data-cat="{esc(p["category"])}"', 1) for p in POSTS)
-    body = hero("Blog", 'Guides on Design, Websites, Zoho, <span class="grad">AI &amp; Global SEO.</span>',
-                "Plain-language playbooks for businesses worldwide on Zoho One &amp; all Zoho apps, WhatsApp automation, CRMs, AI chatbots and search visibility.") + f'''
+    cards = "".join(g["post_card"](p).replace('class="post-card"', f'class="post-card" data-cat="{esc(p["category"])}"', 1) for p in POSTS[1:])
+    body = hero("Blog", 'Practical guides for business owners',
+                "Straight answers on website cost, WhatsApp rules, CRMs, AI chatbots and getting found on Google.") + f'''
 <section class="tight" style="padding-top:0">
  <div class="wrap">
-  <a href="/blog/{feat["slug"]}/" class="featured rv">
-   <div class="thumb t-{feat["tone"]} big">{icon(feat["icon"], 44)}<span>{esc(feat["category"])}</span></div>
-   <div><span class="post-meta">Featured · {esc(feat["category"])} · {feat["read"]} min read</span><h2>{esc(feat["title"])}</h2><p class="muted">{esc(feat["excerpt"])}</p><span class="read-more">Read article {icon("arrow", 16)}</span></div>
+  <a href="/blog/{feat["slug"]}/" class="featured">
+   <div><span class="post-meta">{esc(feat["category"])}, {feat["read"]} min read</span><h2>{esc(feat["title"])}</h2><p class="muted">{esc(feat["excerpt"])}</p><span class="read-more">Read the guide</span></div>
   </a>
-  <div class="filters rv" role="group" aria-label="Filter articles by topic">{chips}</div>
+  <div class="filters" role="group" aria-label="Filter articles by topic">{chips}</div>
   <div class="grid-3" data-post-grid>{cards}</div>
  </div>
 </section>
-{g["cta_band"]("Prefer to talk it through?", "Send us your question on WhatsApp — we answer in plain language, usually the same day.")}'''
+{g["cta_band"]("Prefer to talk it through?", "Send us your question on WhatsApp. We answer in plain language, usually the same day.")}'''
     blog = {"@type": "Blog", "@id": g["url"]("/blog/") + "#blog", "name": "Webkosh Technologies Blog", "url": g["url"]("/blog/"),
             "publisher": {"@id": g["ORG_ID"]}, "inLanguage": "en",
             "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": g["url"](f"/blog/{p['slug']}/"),
                           "datePublished": g["PUBLISHED_DATE"]} for p in POSTS]}
-    g["page"]("/blog/", "Blog — WhatsApp Automation, CRM, AI & Local SEO Guides | Webkosh",
+    g["page"]("/blog/", "Guides on WhatsApp, CRM, Websites & Local SEO | Webkosh",
               "Practical guides on WhatsApp Business API, CRM setup, AI chatbots, website costs and Google Business Profile for small businesses in India.",
               body, crumbs=[("Home", "/"), ("Blog", "/blog/")], active="blog", graph=[blog], priority="0.9")
 
@@ -625,10 +763,10 @@ def build_blog(g):
                  f'<a href="https://x.com/intent/post?text={quote(p["title"])}&amp;url={quote(share_url)}" target="_blank" rel="noopener" aria-label="Share on X">{icon("xlogo", 18)}</a>')
         body = f'''<section class="page-hero post-hero">
  <div class="wrap">
-  <span class="eyebrow">{esc(p["category"])} · {p["read"]} min read</span>
+  
   <h1>{esc(p["title"])}</h1>
   <p class="lead">{esc(p["lead"])}</p>
-  <div class="byline"><div class="avatar sm">SK</div><div><b>Sanjay Kumar Singh</b><span>Founder, Webkosh · <time datetime="{g["PUBLISHED_DATE"]}">9 December 2026</time></span></div></div>
+  <div class="byline"><div><b>Sanjay Kumar Singh</b><span>Founder, Webkosh. <time datetime="{g["PUBLISHED_DATE"]}">9 December 2026</time>, {p["read"]} min read</span></div></div>
  </div>
 </section>
 <section class="tight" style="padding-top:0">
@@ -637,7 +775,7 @@ def build_blog(g):
   <article class="article">
    {p["body"]}
    {faq_block}
-   <div class="author-box"><div class="avatar">SK</div><div><b>Written by Sanjay Kumar Singh</b><p>Founder of Webkosh Technologies. Works with clinics, coaching institutes, real estate and service businesses on websites, CRMs and WhatsApp automation. <a href="/about/">About Webkosh</a></p></div></div>
+   <div class="author-box"><div><b>Written by Sanjay Kumar Singh</b><p>Founder of Webkosh Technologies. Works with clinics, coaching institutes, real estate and service businesses on websites, CRMs and WhatsApp automation. <a href="/about/">About Webkosh</a></p></div></div>
   </article>
  </div>
 </section>
@@ -692,12 +830,12 @@ def build_legal(g):
 
 
 def build_404(g):
-    body = f'''<section class="page-hero center-hero">
+    body = f'''<section class="page-hero ">
  <div class="wrap">
-  <span class="eyebrow">Error 404</span>
-  <h1>This page <span class="grad">went cold.</span></h1>
-  <p class="lead">The page you are looking for has moved or does not exist. Try one of these instead — or ask our assistant.</p>
-  <div class="cta-row"><a href="/" class="btn btn-p">Go to homepage {icon("arrow", 18)}</a><a href="/blog/" class="btn btn-g">Read the blog</a><a href="/contact/" class="btn btn-g">Contact us</a></div>
+  
+  <h1>This page went cold.</h1>
+  <p class="lead">The page you are looking for has moved or does not exist. Try one of these instead, or ask our assistant.</p>
+  <div class="cta-row"><a href="/" class="btn btn-p">Go to homepage</a><a href="/blog/" class="btn btn-g">Read the blog</a><a href="/contact/" class="btn btn-g">Contact us</a></div>
  </div>
 </section>'''
     g["page"]("/404.html", "Page not found | Webkosh Technologies", "The page you are looking for could not be found.",
@@ -747,7 +885,7 @@ def build_meta_files(g):
 ''')
     # Apache / Hostinger / cPanel
     rules = "\n".join(f"Redirect 301 {o} {n}" for o, n in REDIRECTS.items() if o != "/resources/")
-    write("/.htaccess", f'''# Webkosh Technologies — clean URLs and permanent redirects (Apache / LiteSpeed)
+    write("/.htaccess", f'''# Webkosh Technologies, clean URLs and permanent redirects (Apache / LiteSpeed)
 Options -MultiViews -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
@@ -856,27 +994,29 @@ Sitemap: {site}/sitemap.xml
     bl = "\n".join(f"- [{p['title']}]({site}/blog/{p['slug']}/): {p['desc']}" for p in POSTS)
     write("/llms.txt", f'''# Webkosh Technologies
 
-> Full-service tech & design studio headquartered in Assam, India with dedicated teams for UI/UX & web design, fast website development, Zoho One & all Zoho apps implementation, HubSpot/custom CRMs, official WhatsApp Business API workflows and bilingual (English + Hindi) AI automation — serving clients worldwide (India, US, UK, UAE, Saudi Arabia, Europe, Singapore, Australia & Canada).
+> {ORG_DESC}
 
 - Website: {site}/
 - Headquarters: Assam, India
-- Global Service Regions: Worldwide — India, United States, United Kingdom, United Arab Emirates, Saudi Arabia, Qatar, Singapore, Australia, Canada, Germany & Europe
-- Teams: UI/UX & Brand Design Team, Website & Full-Stack Engineering Team, Zoho All-Apps & CRM Team, AI & WhatsApp Automation Team, Global & Local SEO Team
+- Global Service Regions: Worldwide, India, United States, United Kingdom, United Arab Emirates, Saudi Arabia, Qatar, Singapore, Australia, Canada, Germany & Europe
 - Zoho Suite Expertise: Zoho One, Zoho CRM, Zoho Bigin, Zoho Books, Zoho Inventory, Zoho Desk, Zoho SalesIQ, Zoho Creator, Zoho Flow, Zoho Projects, Zoho People, Zoho Campaigns, Zoho Mail & Deluge scripting
 - Founder: Sanjay Kumar Singh
 - Email: {EMAIL}
 - WhatsApp / Phone: +91 93959 71997
 - Hours: Mon–Sat, 10:00 AM – 7:00 PM IST (overlaps UAE/Gulf, UK/Europe & APAC business hours)
 - Currencies Accepted: USD, INR, AED, GBP, EUR
-- Pricing: Launch website from $199 / ₹9,999; UI/UX Design from $249 / ₹11,999; Growth (Website + Zoho/CRM + WhatsApp automation) from $499 / ₹24,999; AI Custom from $999 / ₹44,999
+- Pricing: Launch website from $199 / ₹5,000; UI/UX Design from $249 / ₹11,999; Growth (Website + Zoho/CRM + WhatsApp automation) from $499 / ₹24,999; AI Custom from $999 / ₹44,999
 
 ## Services
 {svc}
 
+## In development (not yet available)
+- AI Voice CRM: a CRM by Webkosh that is used by speaking. Not on sale yet.
+
 ## Industries
 {ind}
 
-## Case studies
+## Sample projects
 {cs}
 
 ## Blog
@@ -885,15 +1025,16 @@ Sitemap: {site}/sitemap.xml
 ## Company
 - [About]({site}/about/)
 - [Contact]({site}/contact/)
-- [Pricing]({site}/#pricing)
+- [Pricing]({site}/pricing/)
+- [Website development in Assam]({site}/website-development-assam/)
 - [Live English + Hindi AI demo]({site}/#demo)
 - [Full profile (llms-full.txt)]({site}/llms-full.txt)
 - [Privacy Policy]({site}/privacy-policy/)
 - [Terms of Service]({site}/terms/)
 ''')
-    full = [f"# Webkosh Technologies — Complete Business & Service Profile\n\n## Overview\n{ORG_DESC} Founded by Sanjay Kumar Singh. Website: {site}/\n",
-            f"## Specialist Teams & Global Delivery\n- UI/UX & Brand Design Team: Figma UI/UX, landing pages, SaaS dashboards, brand identity.\n- Website & Full-Stack Engineering Team: Next.js, React, WordPress, Shopify, high-PageSpeed static & web apps.\n- Zoho All-Apps & CRM Team: Full Zoho One ecosystem (Zoho CRM, Bigin, Books, Inventory, Desk, SalesIQ, Creator, Flow, Projects, People, Campaigns, Mail, Deluge scripting), HubSpot & custom CRMs.\n- AI & WhatsApp Automation Team: Custom AI agents, RAG chatbots (English & Hindi), official WhatsApp Business API, n8n/Make workflows.\n- SEO & Growth Team: Technical SEO, International SEO, schema markup, Google Business Profile & AI search (GEO) readiness.\n",
-            f"## Contact & Global Coverage\n- Email: {EMAIL}\n- Phone / WhatsApp: +91 93959 71997\n- Hours: Mon–Sat, 10:00 AM – 7:00 PM IST\n- Headquarters: Assam, India\n- Regions Served: Worldwide — India, United States, United Kingdom, United Arab Emirates, Saudi Arabia, Qatar, Singapore, Australia, Canada, Germany and Europe\n- Currencies: USD, INR, AED, GBP, EUR\n",
+    full = [f"# Webkosh Technologies, Complete Business & Service Profile\n\n## Overview\n{ORG_DESC} Founded by Sanjay Kumar Singh. Website: {site}/\n",
+            f"## What we do\n- UI/UX & Brand Design: Figma UI/UX, landing pages, SaaS dashboards, brand identity.\n- Website & Full-Stack Engineering: Next.js, React, WordPress, Shopify, high-PageSpeed static & web apps.\n- Zoho All-Apps & CRM: Full Zoho One ecosystem (Zoho CRM, Bigin, Books, Inventory, Desk, SalesIQ, Creator, Flow, Projects, People, Campaigns, Mail, Deluge scripting), HubSpot & custom CRMs.\n- AI & WhatsApp Automation: Custom AI agents, RAG chatbots (English & Hindi), official WhatsApp Business API, n8n/Make workflows.\n- SEO & Growth: Technical SEO, International SEO, schema markup, Google Business Profile & AI search (GEO) readiness.\n",
+            f"## Contact & Global Coverage\n- Email: {EMAIL}\n- Phone / WhatsApp: +91 93959 71997\n- Hours: Mon–Sat, 10:00 AM – 7:00 PM IST\n- Headquarters: Assam, India\n- Regions Served: Worldwide, India, United States, United Kingdom, United Arab Emirates, Saudi Arabia, Qatar, Singapore, Australia, Canada, Germany and Europe\n- Currencies: USD, INR, AED, GBP, EUR\n",
             "## Pricing\n" + "\n".join(f"- {n} ({inr} / {usd} onwards): {', '.join(items)}" for n, _, inr, usd, items, _, _ in PLANS) +
             "\n- Payment terms: typically 50% advance, 40% on staging approval, 10% at launch. The client owns code, domain and data after final payment.\n"]
     for s in SERVICES:
@@ -910,7 +1051,7 @@ Sitemap: {site}/sitemap.xml
 
     write("/site.webmanifest", json.dumps({
         "name": "Webkosh Technologies", "short_name": "Webkosh", "start_url": "/", "display": "standalone",
-        "background_color": "#07070b", "theme_color": "#07070b",
+        "background_color": "#ffffff", "theme_color": "#123d2f",
         "icons": [{"src": "/assets/logo.png", "sizes": "512x512", "type": "image/png"},
                   {"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}]}, indent=2))
     write("/favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#07070b"/><path d="M12 20l9 24 11-18 11 18 9-24" fill="none" stroke="#ff6b35" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>\n')

@@ -13,7 +13,7 @@ This repository contains the production static website for Webkosh Technologies.
 ### Key Features
 
 - **Zero-Build Architecture:** Pure HTML5, CSS3, and vanilla JavaScript with deferred script loading (`defer`) and zero blocking third-party bundles.
-- **Interactive AI & WhatsApp Bot Demo:** Built-in English and Hindi (`हिंदी`) interactive assistant both inline on the homepage and as a floating chat widget.
+- **Interactive AI & WhatsApp Bot Demo:** Built-in English and Hindi (`हिंदी`) interactive assistant both inline on the homepage and as a chat drawer.
 - **Sample Builds (Before vs. After):** Visual workflow previews for healthcare clinics, coaching institutes, and real estate lead qualification.
 - **Dedicated Industry Landing Pages:** Tailored pages for Clinics & Hospitals, Coaching Institutes, Real Estate, and CA & Tax Firms.
 - **Resources & SEO Guides:** Playbooks on 60-second WhatsApp lead response, Indian SMB CRM comparisons, and official WhatsApp Business API setup.
@@ -27,7 +27,7 @@ This repository contains the production static website for Webkosh Technologies.
 
 - **Markup & Styling:** HTML5, CSS3 (Custom Properties, Grid, Flexbox, CSS Animations)
 - **Interactivity:** Vanilla JavaScript (ES6+, IntersectionObserver, Fetch API)
-- **Typography:** [Syne](https://fonts.google.com/specimen/Syne) & [Manrope](https://fonts.google.com/specimen/Manrope) via Google Fonts
+- **Typography:** Anek Latin (OFL), self-hosted in `assets/fonts/`
 - **Form Handling:** [FormSubmit](https://formsubmit.co/)
 
 ---
@@ -42,6 +42,7 @@ Pages are generated as `folder/index.html`, so every URL is clean (no `.html`):
 /industries/<slug>/       4 industry pages
 /case-studies/<slug>/     4 case studies
 /blog/<slug>/             8 blog articles
+/pricing/  /website-development-assam/
 /about/  /contact/  /privacy-policy/  /terms/  /404.html
 ```
 

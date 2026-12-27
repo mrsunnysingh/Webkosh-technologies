@@ -1,4 +1,4 @@
-# Webkosh Technologies — clean URLs and permanent redirects (Apache / LiteSpeed)
+# Webkosh Technologies, clean URLs and permanent redirects (Apache / LiteSpeed)
 Options -MultiViews -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html

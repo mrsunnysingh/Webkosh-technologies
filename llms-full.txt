@@ -1,25 +1,25 @@
-# Webkosh Technologies — Complete Business & Service Profile
+# Webkosh Technologies, Complete Business & Service Profile
 
 ## Overview
-Full-service tech & design studio in Assam, India with specialist teams for UI/UX & web design, website development, Zoho One & all Zoho apps implementation, HubSpot/custom CRMs, official WhatsApp Business API workflows and bilingual (English + Hindi) AI automation for clients worldwide. Founded by Sanjay Kumar Singh. Website: https://www.webkoshtechnologies.com/
+Technology company in Assam, India. Builds business websites, sets up Zoho, HubSpot and custom CRMs, official WhatsApp Business API and English + Hindi chat assistants, and designs in Figma, for clients in India and abroad. Founded by Sanjay Kumar Singh. Website: https://www.webkoshtechnologies.com/
 
-## Specialist Teams & Global Delivery
-- UI/UX & Brand Design Team: Figma UI/UX, landing pages, SaaS dashboards, brand identity.
-- Website & Full-Stack Engineering Team: Next.js, React, WordPress, Shopify, high-PageSpeed static & web apps.
-- Zoho All-Apps & CRM Team: Full Zoho One ecosystem (Zoho CRM, Bigin, Books, Inventory, Desk, SalesIQ, Creator, Flow, Projects, People, Campaigns, Mail, Deluge scripting), HubSpot & custom CRMs.
-- AI & WhatsApp Automation Team: Custom AI agents, RAG chatbots (English & Hindi), official WhatsApp Business API, n8n/Make workflows.
-- SEO & Growth Team: Technical SEO, International SEO, schema markup, Google Business Profile & AI search (GEO) readiness.
+## What we do
+- UI/UX & Brand Design: Figma UI/UX, landing pages, SaaS dashboards, brand identity.
+- Website & Full-Stack Engineering: Next.js, React, WordPress, Shopify, high-PageSpeed static & web apps.
+- Zoho All-Apps & CRM: Full Zoho One ecosystem (Zoho CRM, Bigin, Books, Inventory, Desk, SalesIQ, Creator, Flow, Projects, People, Campaigns, Mail, Deluge scripting), HubSpot & custom CRMs.
+- AI & WhatsApp Automation: Custom AI agents, RAG chatbots (English & Hindi), official WhatsApp Business API, n8n/Make workflows.
+- SEO & Growth: Technical SEO, International SEO, schema markup, Google Business Profile & AI search (GEO) readiness.
 
 ## Contact & Global Coverage
 - Email: info@webkoshtechnologies.com
 - Phone / WhatsApp: +91 93959 71997
 - Hours: Mon–Sat, 10:00 AM – 7:00 PM IST
 - Headquarters: Assam, India
-- Regions Served: Worldwide — India, United States, United Kingdom, United Arab Emirates, Saudi Arabia, Qatar, Singapore, Australia, Canada, Germany and Europe
+- Regions Served: Worldwide, India, United States, United Kingdom, United Arab Emirates, Saudi Arabia, Qatar, Singapore, Australia, Canada, Germany and Europe
 - Currencies: USD, INR, AED, GBP, EUR
 
 ## Pricing
-- Launch (₹9,999 / $199 onwards): Modern 5–7 page website, Mobile-first, fast loading, WhatsApp button & enquiry form, Google Business Profile setup, Basic SEO setup, 1 month free support
+- Launch (₹5,000 / $199 onwards): Modern 5–7 page website, Mobile-first, fast loading, WhatsApp button & enquiry form, Google Business Profile setup, Basic SEO setup, 1 month free support
 - Growth (₹24,999 / $499 onwards): Everything in Launch, CRM with your sales pipeline, Website leads go straight into the CRM, WhatsApp & email auto follow-ups, Simple AI chatbot for common questions, Training session for your team, 2 months free support
 - AI Custom (₹44,999 / $999 onwards): Custom AI agent or workflow, Trained on your documents & FAQs, Connected to the tools you already use, English + Hindi support, Dashboard & reports, Priority support
 - Payment terms: typically 50% advance, 40% on staging approval, 10% at launch. The client owns code, domain and data after final payment.
@@ -45,7 +45,7 @@ A: You do. After the final payment, the code, domain and all content belong to y
 ## Service: AI Automation & Chatbots
 URL: https://www.webkoshtechnologies.com/services/ai-automation/
 We build AI assistants that know your prices, timings and policies, reply on WhatsApp or your website in English, Hindi or Hinglish, and hand serious leads to your team with the full conversation attached.
-- AI chat assistant: Answers FAQs from your own documents, price lists and policies — on WhatsApp, website chat or Instagram.
+- AI chat assistant: Answers FAQs from your own documents, price lists and policies, on WhatsApp, website chat or Instagram.
 - Lead qualification: Asks the right questions (budget, timeline, location) and scores each lead before your team calls.
 - Booking & reminders: Offers available slots, confirms bookings and sends reminders to cut no-shows.
 - English, Hindi & Hinglish: Understands mixed-language messages and replies in the customer's language.
@@ -80,9 +80,9 @@ A: The verified badge is decided by Meta based on brand notability. We prepare a
 
 ## Service: CRM Setup
 URL: https://www.webkoshtechnologies.com/services/crm-setup/
-We set up Zoho, HubSpot or a lightweight custom CRM around your real sales steps — so every lead from your website, ads and WhatsApp lands in one place, gets a follow-up task and shows up in a report you will read.
+We set up Zoho, HubSpot or a lightweight custom CRM around your real sales steps, so every lead from your website, ads and WhatsApp lands in one place, gets a follow-up task and shows up in a report you will read.
 - Right CRM for your size: Honest advice on Zoho, HubSpot or a custom build based on team size and budget.
-- Pipeline that fits: Stages that match how you sell — not 40 fields nobody fills.
+- Pipeline that fits: Stages that match how you sell, not 40 fields nobody fills.
 - Automatic lead capture: Website forms, Meta and Google ad leads and WhatsApp chats create contacts automatically.
 - Follow-up tasks: Each new lead gets an owner and a due task, with reminders when it slips.
 - Simple daily report: A short report or dashboard: new leads, follow-ups due, deals won, by source.
@@ -98,7 +98,7 @@ A: A typical setup with lead capture and WhatsApp follow-ups takes 2–3 weeks, 
 
 ## Service: SEO & Google Business Profile
 URL: https://www.webkoshtechnologies.com/services/seo-google-business-profile/
-Whether a buyer searches locally on Google Maps or asks an AI assistant for a specialist agency across the US, UK, UAE, India or Singapore — clean technical SEO, structured schema and useful content make sure you show up.
+When someone nearby searches for what you do, your business should show up with the right hours, real reviews and a page that answers their question. We set up your Google Business Profile, fix the technical SEO and add the service pages you are missing.
 - Google Business Profile: Categories, services, hours, photos, posts and Q&A set up completely and correctly.
 - On-page SEO: Titles, headings, internal links and service pages written around real searches.
 - Schema markup: Structured data for your business, services, FAQs and articles so search engines understand you.
@@ -116,15 +116,15 @@ A: The Launch plan includes basic SEO and Google Business Profile setup. Ongoing
 
 ## Service: Zoho One & All Zoho Apps
 URL: https://www.webkoshtechnologies.com/services/zoho-all-apps/
-Our dedicated Zoho team sets up, customises and connects the entire Zoho suite — Zoho One, CRM, Books, Inventory, Desk, Creator, Projects, People, Campaigns, Flow and Mail — so sales, finance, support and operations stay in sync.
+We set up Zoho CRM, Books, Desk, Creator and the other apps, and connect them, so a sale entered once shows up in the invoice and the support desk too.
 - Zoho CRM & Zoho Bigin: Custom modules, blueprints, lead scoring, multi-currency pipelines and WhatsApp/ad auto-capture.
 - Zoho Books & Inventory: Automated quotes-to-invoices, GST/VAT tax rules, multi-currency billing and payment reminders.
-- Zoho Desk & SalesIQ: Omnichannel customer support tickets, SLAs, live website chat and automated triage.
+- Zoho Desk & SalesIQ: Support tickets from email, chat and phone in one place, with time limits and live website chat.
 - Zoho Creator & Deluge: Custom low-code internal apps, approval portals and Deluge scripting for unique business logic.
 - Zoho Flow & API integrations: Two-way sync between Zoho apps, WhatsApp Business API, Shopify, Stripe, Razorpay, n8n and AI agents.
 - Projects, People, Mail & Campaigns: Task delivery in Zoho Projects, HR/attendance in People, custom domain Zoho Mail and email campaigns.
 Q: Do you work on all Zoho apps or only Zoho CRM?
-A: We work across the full Zoho One ecosystem — CRM, Bigin, Books, Inventory, Invoice, Desk, SalesIQ, Creator, Projects, People, Recruit, Campaigns, Forms, Flow, Analytics and Zoho Mail.
+A: All of them: CRM, Bigin, Books, Inventory, Invoice, Desk, SalesIQ, Creator, Projects, People, Recruit, Campaigns, Forms, Flow, Analytics and Zoho Mail.
 Q: Can you connect Zoho with WhatsApp and AI chatbots?
 A: Yes. We connect Zoho CRM, Books and Desk with the official WhatsApp Business API and AI assistants so leads, order updates, invoices and support tickets update automatically.
 Q: Do you support international multi-currency Zoho setups?
@@ -134,23 +134,23 @@ A: Yes. We audit existing Zoho setups, clean duplicate records, simplify overloa
 
 ## Service: UI/UX, Web & Brand Design
 URL: https://www.webkoshtechnologies.com/services/ui-ux-design/
-First impressions decide whether an international buyer books a call or closes the tab. Our dedicated design team crafts clear Figma UI/UX, conversion-focused landing pages, SaaS dashboards and brand systems built to convert.
+We design websites, apps and dashboards in Figma. You see and approve every screen before anything is built.
 - Figma UI/UX systems: Clean wireframes, interactive prototypes, component libraries and mobile-first responsive layouts.
-- High-converting web design: Landing pages and corporate sites structured around buyer psychology and clear calls to action.
+- Website and landing pages: Landing pages and corporate sites that say clearly what you do and what to do next.
 - SaaS & web app dashboards: Intuitive portals, admin panels, client dashboards and CRM/AI tool interfaces.
 - Brand identity & guidelines: Logo systems, typography, colour palettes, pitch decks and social media templates.
-- Design-to-code handoff: Our design and web development teams sit together — what gets approved in Figma ships pixel-accurate.
+- Design-to-code handoff: The same people design and build, so the finished site matches what you approved.
 - Built for global audiences: Accessibility, contrast, multi-currency clarity and clean typography tailored for international buyers.
 Q: Can we hire you only for UI/UX design without development?
-A: Yes. We deliver complete, developer-ready Figma files with components, tokens and responsive breakpoints, or our web engineering team can build it end-to-end.
+A: Yes. We deliver complete, developer-ready Figma files with components, tokens and responsive breakpoints, or we can build it for you.
 Q: Do you redesign existing websites or SaaS dashboards?
-A: Yes. Most clients come to us with a working product or website that looks dated or converts poorly, and we redesign it without disrupting live traffic.
+A: Yes. We can redesign a live website or product in stages, so your current traffic and users are not disrupted.
 Q: How many design revisions are included?
 A: We share wireframes and visual direction early so revisions stay quick, and include structured revision rounds until you are happy with every screen.
 
 ## Industry: Clinics & Hospitals
 URL: https://www.webkoshtechnologies.com/industries/clinics/
-Patients message clinics late at night and during busy OPD hours. We connect your clinic website, Google Business Profile and a WhatsApp assistant so patients book slots, get reminders and leave reviews — without extra reception work.
+Patients message clinics late at night and during busy OPD hours. We connect your clinic website, Google Business Profile and a WhatsApp assistant so patients book slots, get reminders and leave reviews, without extra reception work.
 - English/Hindi WhatsApp assistant shares doctor timings and fees
 - Patients pick an available slot and get instant confirmation
 - Automatic WhatsApp reminder 2 hours before the visit
@@ -182,19 +182,19 @@ Every filing deadline brings a flood of WhatsApp messages and missing PDFs. We s
 
 ## Case study (sample project): 24/7 WhatsApp appointment booking for a multi-doctor dental clinic
 URL: https://www.webkoshtechnologies.com/case-studies/dental-clinic-whatsapp-booking/
-Missed evening calls and no-shows were costing appointments. The build: a bilingual WhatsApp booking assistant, automatic reminders and a review request after each visit.
+Missed evening calls and no-shows were costing appointments. What we build: a bilingual WhatsApp booking assistant, automatic reminders and a review request after each visit.
 
 ## Case study (sample project): Admission CRM and brochure bot for a JEE/NEET coaching institute
 URL: https://www.webkoshtechnologies.com/case-studies/coaching-admission-crm/
-Enquiries from the website, Instagram and walk-ins lived in three different spreadsheets. The build: one admission pipeline, an instant brochure on WhatsApp and daily follow-up tasks.
+Enquiries from the website, Instagram and walk-ins lived in three different spreadsheets. What we build: one admission pipeline, an instant brochure on WhatsApp and daily follow-up tasks.
 
 ## Case study (sample project): Lead qualification and site-visit booking for a residential project
 URL: https://www.webkoshtechnologies.com/case-studies/real-estate-site-visit-bot/
-Sales reps were calling every ad lead, most of whom only wanted the price. The build: instant brochure and floor plans, budget qualification and calendar-booked site visits.
+Sales reps were calling every ad lead, most of whom only wanted the price. What we build: instant brochure and floor plans, budget qualification and calendar-booked site visits.
 
 ## Case study (sample project): COD order confirmation and cart recovery on WhatsApp for a D2C store
 URL: https://www.webkoshtechnologies.com/case-studies/d2c-store-cod-confirmation/
-Unconfirmed cash-on-delivery orders led to returns and wasted shipping. The build: WhatsApp COD confirmation, address checks and polite cart-recovery messages.
+Unconfirmed cash-on-delivery orders led to returns and wasted shipping. What we build: WhatsApp COD confirmation, address checks and polite cart-recovery messages.
 
 ## FAQ
 Q: How long does a website take?

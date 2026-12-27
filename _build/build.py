@@ -53,7 +53,7 @@ def org_node():
         "email": C.EMAIL,
         "telephone": "+91-93959-71997",
         "description": C.ORG_DESC,
-        "priceRange": "$199 / ₹9,999 onwards",
+        "priceRange": "$199 / ₹5,000 onwards",
         "currenciesAccepted": "USD, INR, AED, GBP, EUR",
         "openingHoursSpecification": [{
             "@type": "OpeningHoursSpecification",
@@ -105,7 +105,7 @@ def faq_node(path, faqs):
 
 # ---------- layout pieces ----------
 def logo_svg(size=34):
-    return (f'<svg width="{size}" height="{size}" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#16161f"/>'
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#07070b"/>'
             '<path d="M12 20l9 24 11-18 11 18 9-24" fill="none" stroke="#ff6b35" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
@@ -125,22 +125,23 @@ def header(active):
 <header class="site-head">
  <div class="wrap">
   <div class="nav">
-   <a href="/" class="logo" aria-label="Webkosh Technologies home">{logo_svg()}<span class="logo-t">Webkosh<small>TECHNOLOGIES</small></span></a>
+   <a href="/" class="logo" aria-label="Webkosh Technologies home">{logo_svg()}<span class="logo-t">Webkosh<small>Technologies</small></span></a>
    <nav class="links" aria-label="Main">
     <div class="dd"><a href="/services/"{cls("services")}>Services {icon("chevron", 14)}</a><div class="dd-menu">{svc_items}<a href="/services/" class="dd-all">All services {icon("arrow", 14)}</a></div></div>
     <div class="dd"><a href="/industries/"{cls("industries")}>Industries {icon("chevron", 14)}</a><div class="dd-menu">{ind_items}<a href="/industries/" class="dd-all">All industries {icon("arrow", 14)}</a></div></div>
-    <a href="/case-studies/"{cls("cases")}>Case Studies</a>
+    <a href="/case-studies/"{cls("cases")}>Sample projects</a>
     <a href="/blog/"{cls("blog")}>Blog</a>
-    <a href="/#pricing">Pricing</a>
+    <a href="/pricing/"{cls("pricing")}>Pricing</a>
     <a href="/about/"{cls("about")}>About</a>
    </nav>
+   <a href="tel:+919395971997" class="nav-tel">+91 93959 71997</a>
    <a href="/contact/" class="btn btn-p nav-cta">Book a free call</a>
    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile" id="burger">{icon("menu", 26)}</button>
   </div>
   <div class="mobile" id="mobile">
    <p class="m-h">Services</p>{mob}
    <p class="m-h">Industries</p>{mob_ind}
-   <p class="m-h">Company</p><a href="/case-studies/">Case Studies</a><a href="/blog/">Blog</a><a href="/#pricing">Pricing</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+   <p class="m-h">Company</p><a href="/case-studies/">Sample projects</a><a href="/blog/">Blog</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/contact/">Contact</a>
    <a href="/contact/" class="btn btn-p" style="justify-content:center;margin-top:8px">Book a free call</a>
   </div>
  </div>
@@ -157,7 +158,7 @@ def footer():
  <div class="wrap">
   <div class="foot-grid">
    <div>
-    <a href="/" class="logo" aria-label="Webkosh Technologies home">{logo_svg(30)}<span class="logo-t">Webkosh<small>TECHNOLOGIES</small></span></a>
+    <a href="/" class="logo" aria-label="Webkosh Technologies home">{logo_svg(30)}<span class="logo-t">Webkosh<small>Technologies</small></span></a>
     <p class="foot-about">Websites, CRMs and WhatsApp + AI automation for businesses that run on enquiries. Based in Assam, India, working with clients across India and abroad.</p>
     <ul class="foot-contact">
      <li><a href="{wa_link("Hi Webkosh, I found you on your website.")}" target="_blank" rel="noopener">{icon("whatsapp", 18)}+91 93959 71997</a></li>
@@ -169,9 +170,8 @@ def footer():
    </div>
    <div class="foot-col"><h2>Services</h2>{svc}</div>
    <div class="foot-col"><h2>Industries</h2>{ind}</div>
-   <div class="foot-col"><h2>Company</h2><a href="/about/">About</a><a href="/case-studies/">Case Studies</a><a href="/blog/">Blog</a><a href="/#pricing">Pricing</a><a href="/#demo">Live AI Bot</a><a href="/contact/">Contact</a></div>
+   <div class="foot-col"><h2>Company</h2><a href="/about/">About</a><a href="/case-studies/">Sample projects</a><a href="/blog/">Blog</a><a href="/pricing/">Pricing</a><a href="/#demo">Live AI demo</a><a href="/website-development-assam/">Websites in Assam</a><a href="/contact/">Contact</a></div>
   </div>
-  <div class="mega" aria-hidden="true">WEBKOSH</div>
   <div class="legal-bar">
    <span>© <span data-year>{BUILD_DATE[:4]}</span> Webkosh Technologies. All rights reserved.</span>
    <span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <a href="/sitemap.xml">Sitemap</a></span>
@@ -186,7 +186,7 @@ def chat_shell(compact=False, title="Webkosh AI Assistant"):
  <div class="chat-head">
   <div class="chat-agent">
    <div class="chat-avatar">{icon("bot", 18)}</div>
-   <div><div class="chat-name">{title}</div><div class="chat-status"><span class="live-dot"></span><span data-status>Online · replies instantly</span></div></div>
+   <div><div class="chat-name">{title}</div><div class="chat-status"><span class="live-dot"></span><span data-status>Demo, replies instantly</span></div></div>
   </div>
   <div class="chat-tools">
    <div class="lang-sw" role="group" aria-label="Bot language"><button type="button" data-lang="en" class="act">EN</button><button type="button" data-lang="hi">हिंदी</button></div>
@@ -204,21 +204,23 @@ def chat_shell(compact=False, title="Webkosh AI Assistant"):
 
 
 def drawer():
-    return f'''<div class="fab-stack">
- <a href="{wa_link("Hi Webkosh, I would like to discuss a project.")}" target="_blank" rel="noopener" class="fab fab-wa" aria-label="Chat on WhatsApp">{icon("whatsapp", 20)}<span>WhatsApp Chat</span></a>
- <button class="fab fab-ai" id="chatFab" type="button" aria-expanded="false" aria-controls="chatDrawer">{icon("bot", 20)}<span>Chat with AI</span></button>
-</div>
+    return f'''<button class="fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatDrawer">{icon("message", 20)}<span>Ask our assistant</span></button>
+<nav class="action-bar" aria-label="Quick contact">
+ <a href="tel:+919395971997">{icon("phone", 20)}Call</a>
+ <a href="{wa_link("Hi Webkosh, I would like to discuss a project.")}" target="_blank" rel="noopener">{icon("whatsapp", 20)}WhatsApp</a>
+ <a href="/contact/" class="main">Free call</a>
+</nav>
 <div class="drawer" id="chatDrawer" role="dialog" aria-label="Webkosh AI assistant">{chat_shell(compact=True, title="Webkosh AI Bot")}</div>'''
 
 
-def cta_band(title="Want this working for your business?", text="Tell us how enquiries reach you today. We reply within 24 hours with a few practical ideas — free, no pressure."):
+def cta_band(title="Want to talk about your business?", text="Tell us how customers reach you today and what goes wrong. The first call is free."):
     return f'''<section class="cta-sec">
  <div class="wrap">
   <div class="cta-band">
    <div><h2>{title}</h2><p>{text}</p></div>
    <div class="cta-row">
-    <a href="/contact/" class="btn btn-p">Book a free call {icon("arrow", 18)}</a>
-    <a href="{wa_link("Hi Webkosh, I would like to discuss a project.")}" target="_blank" rel="noopener" class="btn btn-g">{icon("whatsapp", 18)} WhatsApp us</a>
+    <a href="/contact/" class="btn btn-p">Book a free call</a>
+    <a href="{wa_link("Hi Webkosh, I would like to discuss a project.")}" target="_blank" rel="noopener" class="btn btn-g">{icon("whatsapp", 18)} Chat on WhatsApp</a>
    </div>
   </div>
  </div>
@@ -262,12 +264,6 @@ def page(path, title, desc, body, crumbs=None, active="", graph=None, og_type="w
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WVT2ZNS7"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){{dataLayer.push(arguments);}}
-  gtag('js', new Date());
-</script>
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}" />
 <meta name="robots" content="{robots}" />
@@ -286,29 +282,38 @@ def page(path, title, desc, body, crumbs=None, active="", graph=None, og_type="w
 <meta property="og:image" content="{SITE}/assets/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Webkosh Technologies — websites, CRMs and WhatsApp AI automation" />
+<meta property="og:image:alt" content="Webkosh Technologies: websites, Zoho, CRM and WhatsApp automation" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@webkoshtech" />
 <meta name="twitter:title" content="{esc(title)}" />
 <meta name="twitter:description" content="{esc(desc)}" />
 <meta name="twitter:image" content="{SITE}/assets/og-image.png" />
-<meta name="theme-color" content="#07070b" />
+<meta name="theme-color" content="#123d2f" />
 <meta name="geo.region" content="IN-AS" />
 <meta name="geo.placename" content="Assam, India" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="preload" href="/assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/styles.css?v={ASSET_V}" />
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){{dataLayer.push(arguments);}}
+gtag('js', new Date());
+dataLayer.push({{'gtm.start': Date.now(), event: 'gtm.js'}});
+addEventListener('load', function () {{
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WVT2ZNS7';
+  document.head.appendChild(s);
+}});
+</script>
 {extra_head}<script type="application/ld+json">
 {ld}
 </script>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><div class="gridlines"></div><div class="orb o1"></div><div class="orb o2"></div></div>
 {header(active)}
 <main id="main">
 {crumb_html and '<div class="wrap crumb-wrap">' + crumb_html + '</div>'}
@@ -320,6 +325,7 @@ def page(path, title, desc, body, crumbs=None, active="", graph=None, og_type="w
 </body>
 </html>
 '''
+    html = html.replace('.</h2>', '</h2>')
     out = os.path.join(ROOT, path.strip("/"), "index.html") if path != "/" else os.path.join(ROOT, "index.html")
     if path.endswith(".html"):
         out = os.path.join(ROOT, path.strip("/"))
@@ -334,9 +340,9 @@ def page(path, title, desc, body, crumbs=None, active="", graph=None, og_type="w
 def faq_html(faqs, heading="Frequently asked questions"):
     items = "".join(f'<details><summary>{esc(q)}</summary><div class="ans">{a}</div></details>' for q, a in faqs)
     return f'''<section id="faq">
- <div class="wrap">
-  <div class="head rv"><span class="eyebrow">FAQ</span><h2>{heading}</h2></div>
-  <div class="faq rv">{items}</div>
+ <div class="wrap faq-split">
+  <div class="head"><h2>{heading}</h2></div>
+  <div class="faq">{items}</div>
  </div>
 </section>'''
 
@@ -346,23 +352,20 @@ def tags(lst):
 
 
 def post_card(p):
-    return f'''<a href="/blog/{p["slug"]}/" class="post-card rv">
- <div class="thumb t-{p["tone"]}">{icon(p["icon"], 30)}<span>{esc(p["category"])}</span></div>
- <span class="post-meta">{esc(p["category"])} · {p["read"]} min read</span>
+    return f'''<a href="/blog/{p["slug"]}/" class="post-card">
  <h3>{esc(p["title"])}</h3>
  <p>{esc(p["excerpt"])}</p>
- <span class="read-more">Read article {icon("arrow", 16)}</span>
+ <span class="post-meta">{esc(p["category"])}, {p["read"]} min read</span>
 </a>'''
 
 
 def case_card(c):
-    metrics = "".join(f'<div><b>{esc(v)}</b><span>{esc(l)}</span></div>' for v, l in c["targets"][:3])
-    return f'''<a href="/case-studies/{c["slug"]}/" class="case-card rv">
- <div class="case-top"><span class="demo-badge">{icon(c["icon"], 14)}{esc(c["industry"])}</span><span class="sample-tag">Sample project</span></div>
+    metrics = "".join(f'<li><b>{esc(v)}</b> {esc(l)}</li>' for v, l in c["targets"][:3])
+    return f'''<a href="/case-studies/{c["slug"]}/" class="case-card">
+ <span class="post-meta">{esc(c["industry"])}, sample project</span>
  <h3>{esc(c["title"])}</h3>
  <p>{esc(c["summary"])}</p>
- <div class="case-metrics">{metrics}</div>
- <span class="read-more">Read case study {icon("arrow", 16)}</span>
+ <ul class="case-metrics">{metrics}</ul>
 </a>'''
 
 
@@ -385,7 +388,7 @@ def related_posts(slugs, heading="Related reading"):
         return ""
     return f'''<section class="tight">
  <div class="wrap">
-  <div class="head rv"><span class="eyebrow">From the blog</span><h2>{heading}</h2></div>
+  <div class="head"><h2>{heading}</h2></div>
   <div class="grid-3">{"".join(post_card(p) for p in ps[:3])}</div>
  </div>
 </section>'''
@@ -405,9 +408,9 @@ def contact_form(fid="form", source="Website"):
  </div>
  <label class="fld"><span>What do you need?</span><select name="service">{opts}</select></label>
  <label class="fld"><span>Tell us about your business</span><textarea name="msg" maxlength="2000" placeholder="What does your business do, and what would you like to fix?"></textarea></label>
- <label class="consent"><input type="checkbox" name="consent" checked /> <span>You can contact me on WhatsApp or email about this enquiry. See our <a href="/privacy-policy/">privacy policy</a>.</span></label>
+ <p class="consent">We use these details only to reply to your enquiry, by WhatsApp, phone or email. See our <a href="/privacy-policy/">privacy policy</a>.</p>
  <div class="form-actions">
-  <button class="btn btn-p" type="submit">Send enquiry {icon("arrow", 18)}</button>
+  <button class="btn btn-p" type="submit">Send enquiry</button>
   <a href="{wa_link("Hi Webkosh, I would like to discuss a project.")}" target="_blank" rel="noopener" class="btn btn-wa">{icon("whatsapp", 18)} Chat on WhatsApp</a>
  </div>
  <p class="fmsg" role="status" aria-live="polite"></p>
@@ -420,7 +423,7 @@ def build_home():
 
 
 def build_all():
-    for name in ["build_home", "build_about", "build_contact", "build_services", "build_industries",
+    for name in ["build_home", "build_about", "build_contact", "build_pricing", "build_assam", "build_services", "build_industries",
                  "build_cases", "build_blog", "build_legal", "build_404"]:
         getattr(C, name)(globals())
     C.build_meta_files(globals())
