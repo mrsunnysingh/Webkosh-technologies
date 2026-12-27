@@ -63,26 +63,6 @@ All pages are generated from `_build/`:
 After editing, run `python3 _build/build.py` from the repository root and upload the whole folder
 (the `_build/` folder does not need to be uploaded).
 
-## Configuration
-
-Contact details, FormSubmit endpoints, and analytics IDs are centralized in `assets/app.js`:
-
-```javascript
-const CONFIG = {
-  whatsapp: "919395971997",
-  email: "info@webkoshtechnologies.com",
-  formEndpoint: "https://formsubmit.co/ajax/info@webkoshtechnologies.com", // confirm FormSubmit activation email once
-  ccEmail: "sunnysinghauli@gmail.com",
-  analytics: {
-    ga4Id: "",            // e.g. "G-XXXXXXXXXX"
-    metaPixelId: "",      // e.g. "123456789012345"
-    linkedinPartnerId: "" // e.g. "1234567"
-  }
-};
-```
-
----
-
 ## Deployment
 
 ### Vercel (recommended)
