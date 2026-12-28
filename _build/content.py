@@ -357,7 +357,7 @@ def build_assam(g):
    <li>One month of free support after launch</li>
   </ul>
   <h2>Where we work</h2>
-  <p>Webkosh is based in Assam. We work with businesses anywhere in the state, including Guwahati, Dibrugarh, Jorhat, Silchar, Tezpur, Nagaon and Tinsukia, and in the rest of the Northeast. Calls, previews and training all happen online, Monday to Saturday, 10 AM to 7 PM.</p>
+  <p>Webkosh is based in Assam. We work with businesses anywhere in the state, including Guwahati, Dibrugarh, Jorhat, Silchar, Tezpur, Nagaon and Tinsukia, and in the rest of the Northeast. Calls, previews and training all happen online, Friday to Wednesday, 10 AM to 7 PM (Thursday closed).</p>
   <h2>When a website is not enough</h2>
   <p>If you already get enquiries but lose track of them, start with <a href="/services/crm-setup/">CRM setup</a>. If customers message after you close, look at <a href="/services/whatsapp-business-api/">WhatsApp auto-replies</a>. If people nearby cannot find you, begin with your <a href="/services/seo-google-business-profile/">Google Business Profile</a>.</p>
  </article>
@@ -382,7 +382,7 @@ def contact_info(g):
  <a href="{g["wa_link"]("Hi Webkosh, I would like to discuss a project.")}" target="_blank" rel="noopener"><span>{icon("whatsapp", 20)}</span><div>WhatsApp<small>+91 93959 71997</small></div></a>
  <a href="tel:+919395971997"><span>{icon("phone", 20)}</span><div>Call<small>+91 93959 71997</small></div></a>
  <a data-mail-link href="mailto:{EMAIL}"><span>{icon("mail", 20)}</span><div>Email<small data-mail-text>{EMAIL}</small></div></a>
- <div class="citem"><span>{icon("clock", 20)}</span><div>Working hours<small>Mon – Sat, 10:00 AM – 7:00 PM IST</small></div></div>
+ <div class="citem"><span>{icon("clock", 20)}</span><div>Working hours<small>Fri – Wed, 10:00 AM – 7:00 PM IST (Thu closed)</small></div></div>
  <div class="citem"><span>{icon("pin", 20)}</span><div>Location<small>Assam, India · serving Northeast India, pan-India, UAE, UK, US &amp; Europe</small></div></div>
 </div>
 <div class="social-ic">{"".join(f'<a href="{u}" target="_blank" rel="noopener me" aria-label="{n}">{icon(ic, 18)}</a>' for n, u, ic in SOCIAL)}</div>'''
@@ -423,7 +423,7 @@ def build_about(g):
    </div>
    <div class="facts">
     <div><b>Assam, India</b><span>Clients in India and abroad</span></div>
-    <div><b>Monday to Saturday</b><span>10 AM to 7 PM IST</span></div>
+    <div><b>Friday to Wednesday</b><span>10 AM to 7 PM IST (Thursday closed)</span></div>
     <div><b>English and Hindi</b><span>Calls, chat and training</span></div>
    </div>
   </div>

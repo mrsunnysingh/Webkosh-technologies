@@ -57,7 +57,7 @@ def org_node():
         "currenciesAccepted": "USD, INR, AED, GBP, EUR",
         "openingHoursSpecification": [{
             "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Friday", "Saturday", "Sunday"],
             "opens": "10:00", "closes": "19:00"}],
         "address": {"@type": "PostalAddress", "addressRegion": "Assam", "addressCountry": "IN"},
         "areaServed": [
@@ -163,7 +163,7 @@ def footer():
     <ul class="foot-contact">
      <li><a href="{wa_link("Hi Webkosh, I found you on your website.")}" target="_blank" rel="noopener">{icon("whatsapp", 18)}+91 93959 71997</a></li>
      <li><a href="mailto:{C.EMAIL}" data-mail-link>{icon("mail", 18)}<span data-mail-text>{C.EMAIL}</span></a></li>
-     <li>{icon("clock", 18)}Mon–Sat, 10 AM – 7 PM IST</li>
+     <li>{icon("clock", 18)}Fri–Wed, 10 AM – 7 PM IST (Thu closed)</li>
      <li>{icon("pin", 18)}Assam, India</li>
     </ul>
     <div class="social-ic">{social}</div>

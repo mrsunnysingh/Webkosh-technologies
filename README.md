@@ -88,7 +88,7 @@ After editing, run `python3 _build/build.py` from the repository root and upload
 - **Email:** [info@webkoshtechnologies.com](mailto:info@webkoshtechnologies.com)
 - **WhatsApp / Phone:** +91 93959 71997
 - **Location:** Assam, India (Serving Northeast India, Pan-India, UAE, UK, US & Europe)
-- **Hours:** Mon – Sat, 10:00 AM – 7:00 PM IST
+- **Hours:** Fri – Wed, 10:00 AM – 7:00 PM IST (Thu closed)
 - **Social:** [LinkedIn](https://www.linkedin.com/company/webkoshtechnologies) · [Instagram (@webkoshtech)](https://www.instagram.com/webkoshtech/) · [X (@webkoshtech)](https://x.com/webkoshtech) · [Facebook (@webkoshtech)](https://www.facebook.com/webkoshtech)
 
 ---
